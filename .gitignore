@@ -1,0 +1,40 @@
+# Entorno virtual Python
+.venv/
+venv/
+env/
+
+# Variables de entorno y credenciales
+.env
+.env.*
+!.env.example
+
+# Caché de Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Pruebas y herramientas
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Archivos de IDE
+.vscode/
+.idea/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+*:Zone.Identifier
+
+# Archivos temporales
+*.log
+*.tmp
+*.bak
+*.swp
+
+# Compilaciones Python
+build/
+dist/
+*.egg-info/

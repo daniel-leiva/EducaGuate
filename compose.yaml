@@ -1,0 +1,47 @@
+name: educaguate
+
+services:
+  db:
+    image: ${ORACLE_IMAGE:-container-registry.oracle.com/database/free:latest}
+    restart: unless-stopped
+    environment:
+      ORACLE_PWD: ${ORACLE_ADMIN_PASSWORD:?Configura ORACLE_ADMIN_PASSWORD}
+    ports:
+      - "127.0.0.1:1521:1521"
+    volumes:
+      - oracle_data:/opt/oracle/oradata
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          printf 'SELECT 1 FROM dual;\nEXIT;\n' |
+          sqlplus -L -s / as sysdba |
+          grep -Eq '^[[:space:]]*1[[:space:]]*$'
+      interval: 30s
+      timeout: 20s
+      retries: 10
+      start_period: 120s
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      DB_HOST: db
+      DB_PORT: "1521"
+      DB_SERVICE: FREEPDB1
+      FLASK_DEBUG: ${FLASK_DEBUG:-0}
+    ports:
+      - "127.0.0.1:5000:5000"
+    volumes:
+      - ./app:/app/app
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  oracle_data:
+    name: ${ORACLE_VOLUME_NAME:-educaguate-oracle-data}
