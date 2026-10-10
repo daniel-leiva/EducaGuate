@@ -1,0 +1,11 @@
+SET LINESIZE 200;
+SET PAGESIZE 100;
+SELECT COUNT(*) AS total_tables FROM user_tables;
+SELECT COUNT(*) AS total_pks FROM user_constraints WHERE constraint_type = 'P';
+SELECT COUNT(*) AS total_fks FROM user_constraints WHERE constraint_type = 'R';
+SELECT COUNT(*) AS total_triggers FROM user_triggers WHERE status = 'ENABLED';
+SELECT object_name, object_type, status FROM user_objects WHERE object_name = 'SP_PROCESARASIGNACIONESTUDIANTE';
+SELECT COUNT(*) AS estudiantes FROM estudiante;
+SELECT COUNT(*) AS asignaciones FROM asignacion;
+SELECT COUNT(*) AS intentos FROM intento_asignacion;
+EXIT;

@@ -1,0 +1,22 @@
+name: educaguate_test_env
+
+services:
+  db_test:
+    image: container-registry.oracle.com/database/free@sha256:f988b0c04c4c386cd306a2a914c0d7a9702d83acc31b064a28ad8eb6278a8fba
+    container_name: oracle_test_db
+    environment:
+      - ORACLE_PWD=${TEST_DB_ADMIN_PASSWORD:?Debe proveer password admin para test}
+    ports:
+      - "127.0.0.1:1522:1521"
+    # Almacenamiento exclusivamente efímero
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          printf 'SELECT 1 FROM dual;\nEXIT;\n' |
+          sqlplus -L -s / as sysdba |
+          grep -Eq '^[[:space:]]*1[[:space:]]*$'
+      interval: 10s
+      timeout: 10s
+      retries: 20
+      start_period: 30s

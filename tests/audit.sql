@@ -1,0 +1,15 @@
+SET LINESIZE 200;
+SET PAGESIZE 100;
+SELECT COUNT(*) AS tables FROM user_tables;
+SELECT COUNT(*) AS pks FROM user_constraints WHERE constraint_type = 'P';
+SELECT COUNT(*) AS fks FROM user_constraints WHERE constraint_type = 'R';
+SELECT COUNT(*) AS triggers FROM user_triggers WHERE status = 'ENABLED';
+SELECT object_name FROM user_objects WHERE object_type = 'TRIGGER' AND object_name = 'TRG_TEST_FAIL_P13';
+SELECT object_name, status FROM user_objects WHERE object_name = 'SP_PROCESARASIGNACIONESTUDIANTE';
+SELECT COUNT(*) AS estudiantes FROM estudiante;
+SELECT COUNT(*) AS asignaciones FROM asignacion;
+SELECT COUNT(*) AS intentos FROM intento_asignacion;
+SELECT codigo, cupo_disponible FROM seccion WHERE id_periodo = (SELECT id_periodo FROM periodo_academico WHERE anio = 2026 AND ciclo = 'SEGUNDO');
+SELECT MAX(id_asignacion) as max_asig FROM asignacion;
+SELECT MAX(id_intento) as max_intento FROM intento_asignacion;
+EXIT;
