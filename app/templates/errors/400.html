@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block title %}400 — Solicitud Inválida{% endblock %}
+
+{% block header %}{% endblock %}
+
+{% block content %}
+<div class="min-h-[50vh] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-md w-full text-center space-y-6">
+    <div class="w-20 h-20 bg-amber-100 text-amber-600 rounded-3xl mx-auto flex items-center justify-center font-black text-2xl shadow-inner border border-amber-200">
+      400
+    </div>
+    <div>
+      <h2 class="text-2xl font-bold text-gray-900 tracking-tight">Solicitud No Válida</h2>
+      <p class="text-sm text-gray-500 mt-2 leading-relaxed">
+        {{ mensaje or "La solicitud enviada no pudo ser procesada debido a parámetros inválidos o a un fallo en la validación de seguridad (token CSRF)." }}
+      </p>
+    </div>
+    <div class="pt-4 flex justify-center gap-3">
+      <a href="{{ url_for('main.inicio') }}" class="btn btn-primary">
+        &larr; Volver al Inicio
+      </a>
+      <a href="javascript:history.back()" class="btn btn-secondary">
+        Regresar al Formulario
+      </a>
+    </div>
+  </div>
+</div>
+{% endblock %}

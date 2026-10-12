@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block title %}404 — Página No Encontrada{% endblock %}
+
+{% block header %}{% endblock %}
+
+{% block content %}
+<div class="min-h-[50vh] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-md w-full text-center space-y-6">
+    <div class="w-20 h-20 bg-rose-100 text-rose-600 rounded-3xl mx-auto flex items-center justify-center font-black text-2xl shadow-inner border border-rose-200">
+      404
+    </div>
+    <div>
+      <h2 class="text-2xl font-bold text-gray-900 tracking-tight">Recurso No Encontrado</h2>
+      <p class="text-sm text-gray-500 mt-2 leading-relaxed">
+        El registro, pantalla o módulo solicitado no existe en el sistema EducaGuate o ha sido reubicado.
+      </p>
+    </div>
+    <div class="pt-4 flex justify-center gap-3">
+      <a href="{{ url_for('main.inicio') }}" class="btn btn-primary">
+        &larr; Volver al Inicio
+      </a>
+      <a href="javascript:history.back()" class="btn btn-secondary">
+        Regresar
+      </a>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,33 @@
+<!-- Componente de Paginación Reutilizable -->
+{% macro render_pagination(pagina_actual=1, total_paginas=1, ruta_endpoint='', params={}) %}
+{% if total_paginas > 1 %}
+<nav class="flex items-center justify-between border-t border-gray-200 px-4 sm:px-0 py-3 mt-4" aria-label="Paginación de resultados">
+  <div class="hidden sm:block">
+    <p class="text-sm text-gray-700">
+      Mostrando página <span class="font-semibold text-gray-900">{{ pagina_actual }}</span> de <span class="font-semibold text-gray-900">{{ total_paginas }}</span>
+    </p>
+  </div>
+  <div class="flex flex-1 justify-between sm:justify-end gap-2">
+    {% if pagina_actual > 1 %}
+      <a href="{{ url_for(ruta_endpoint, page=pagina_actual - 1, **params) }}" class="btn btn-secondary btn-sm">
+        &larr; Anterior
+      </a>
+    {% else %}
+      <span class="btn btn-secondary btn-sm opacity-50 cursor-not-allowed">
+        &larr; Anterior
+      </span>
+    {% endif %}
+
+    {% if pagina_actual < total_paginas %}
+      <a href="{{ url_for(ruta_endpoint, page=pagina_actual + 1, **params) }}" class="btn btn-secondary btn-sm">
+        Siguiente &rarr;
+      </a>
+    {% else %}
+      <span class="btn btn-secondary btn-sm opacity-50 cursor-not-allowed">
+        Siguiente &rarr;
+      </span>
+    {% endif %}
+  </div>
+</nav>
+{% endif %}
+{% endmacro %}

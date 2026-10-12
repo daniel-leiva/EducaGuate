@@ -1,0 +1,135 @@
+<nav class="bg-blue-900 border-b border-blue-800 text-white shadow-md sticky top-0 z-40">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16">
+      
+      <!-- Marca institucional / Logotipo -->
+      <div class="flex items-center gap-3">
+        <a href="{{ url_for('main.inicio') }}" class="flex items-center gap-2 group">
+          <div class="w-9 h-9 rounded-lg bg-amber-500 flex items-center justify-center text-blue-950 font-bold text-lg shadow-inner group-hover:bg-amber-400 transition-colors">
+            EG
+          </div>
+          <div>
+            <span class="text-lg font-bold tracking-tight text-white block leading-tight">EducaGuate</span>
+            <span class="text-[10px] text-blue-200 tracking-wider uppercase block">Campus Virtual & Académico</span>
+          </div>
+        </a>
+      </div>
+
+      <!-- Navegación de Escritorio (Desktop) -->
+      <div class="hidden md:flex items-center space-x-1 lg:space-x-2">
+        <a href="{{ url_for('main.inicio') }}" class="px-3 py-2 rounded-md text-sm font-medium hover:bg-blue-800 transition-colors">
+          Inicio
+        </a>
+
+        <!-- Grupo 1: Académico -->
+        <a href="#estudiantes" class="px-3 py-2 rounded-md text-sm font-medium hover:bg-blue-800 transition-colors">
+          Estudiantes & Carreras
+        </a>
+
+        <!-- Grupo 2: Curricular -->
+        <a href="#cursos" class="px-3 py-2 rounded-md text-sm font-medium hover:bg-blue-800 transition-colors">
+          Cursos & Pensums
+        </a>
+
+        <!-- Grupo 3: Programación -->
+        <a href="#programacion" class="px-3 py-2 rounded-md text-sm font-medium hover:bg-blue-800 transition-colors">
+          Programación & Asignaciones
+        </a>
+
+        <!-- Grupo 4: Evaluación -->
+        <a href="#evaluacion" class="px-3 py-2 rounded-md text-sm font-medium hover:bg-blue-800 transition-colors">
+          Notas & Actas
+        </a>
+
+        <!-- Grupo 5: Finanzas -->
+        <a href="#finanzas" class="px-3 py-2 rounded-md text-sm font-medium hover:bg-blue-800 transition-colors">
+          Finanzas & Certificaciones
+        </a>
+
+        <!-- Desplegable de Reportes SQL -->
+        <div class="relative">
+          <button id="reports-dropdown-btn" type="button" class="flex items-center gap-1.5 px-3 py-2 rounded-md text-sm font-medium hover:bg-blue-800 transition-colors focus:outline-none">
+            <span>Reportes SQL</span>
+            <svg class="w-4 h-4 text-blue-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          
+          <div id="reports-dropdown-menu" class="hidden absolute right-0 mt-2 w-64 rounded-xl shadow-xl bg-white text-gray-800 border border-gray-100 py-1.5 z-50 ring-1 ring-black/5 animate-fade-in">
+            <div class="px-4 py-2 border-b border-gray-100 text-xs font-semibold text-gray-500 uppercase tracking-wider">
+              Consultas Oficiales
+            </div>
+            <a href="#reporte-c1" class="block px-4 py-2.5 text-xs text-gray-700 hover:bg-blue-50 hover:text-blue-900 transition-colors">
+              <span class="font-semibold block">C1. Certificación de Estudios</span>
+              <span class="text-gray-500 text-[11px]">Kardex oficial por carné</span>
+            </a>
+            <a href="#reporte-c2" class="block px-4 py-2.5 text-xs text-gray-700 hover:bg-blue-50 hover:text-blue-900 transition-colors">
+              <span class="font-semibold block">C2. Top 10 Promedios</span>
+              <span class="text-gray-500 text-[11px]">Mejores alumnos por carrera</span>
+            </a>
+            <a href="#reporte-c3" class="block px-4 py-2.5 text-xs text-gray-700 hover:bg-blue-50 hover:text-blue-900 transition-colors">
+              <span class="font-semibold block">C3. Ocupación de Secciones &gt; 90%</span>
+              <span class="text-gray-500 text-[11px]">Control de capacidad activa</span>
+            </a>
+            <a href="#reporte-c7" class="block px-4 py-2.5 text-xs text-gray-700 hover:bg-blue-50 hover:text-blue-900 transition-colors">
+              <span class="font-semibold block">C7. Promedio Alto e Insolvencia</span>
+              <span class="text-gray-500 text-[11px]">Alumnos &gt; 85 pts con mora</span>
+            </a>
+            <a href="#reporte-c9" class="block px-4 py-2.5 text-xs text-gray-700 hover:bg-blue-50 hover:text-blue-900 transition-colors">
+              <span class="font-semibold block">C9. Top 5 Cursos Reprobados</span>
+              <span class="text-gray-500 text-[11px]">Ranking histórico de reprobación</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Estado de Salud de la BD / Indicador -->
+      <div class="hidden lg:flex items-center gap-2 border-l border-blue-800 pl-4">
+        <a href="{{ url_for('main.health_db') }}" target="_blank" title="Comprobar salud de Oracle" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-950/60 text-emerald-300 border border-emerald-700/50 hover:bg-emerald-900/60 transition-colors">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span>Oracle DB</span>
+        </a>
+      </div>
+
+      <!-- Botón Menú Móvil -->
+      <div class="flex md:hidden items-center">
+        <button id="mobile-menu-btn" type="button" aria-expanded="false" class="p-2 rounded-lg text-blue-200 hover:text-white hover:bg-blue-800 focus:outline-none" aria-label="Abrir menú de navegación">
+          <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Menú Desplegable Móvil -->
+  <div id="mobile-menu" class="hidden md:hidden bg-blue-950 border-t border-blue-800 px-4 pt-2 pb-4 space-y-1">
+    <a href="{{ url_for('main.inicio') }}" class="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-blue-800">
+      Inicio
+    </a>
+    <a href="#estudiantes" class="block px-3 py-2 rounded-md text-base font-medium text-blue-100 hover:bg-blue-800">
+      Estudiantes & Carreras
+    </a>
+    <a href="#cursos" class="block px-3 py-2 rounded-md text-base font-medium text-blue-100 hover:bg-blue-800">
+      Cursos & Pensums
+    </a>
+    <a href="#programacion" class="block px-3 py-2 rounded-md text-base font-medium text-blue-100 hover:bg-blue-800">
+      Programación & Asignaciones
+    </a>
+    <a href="#evaluacion" class="block px-3 py-2 rounded-md text-base font-medium text-blue-100 hover:bg-blue-800">
+      Notas & Actas
+    </a>
+    <a href="#finanzas" class="block px-3 py-2 rounded-md text-base font-medium text-blue-100 hover:bg-blue-800">
+      Finanzas & Certificaciones
+    </a>
+    <div class="pt-2 border-t border-blue-800">
+      <div class="px-3 py-1 text-xs font-semibold text-amber-400 uppercase">Reportes SQL</div>
+      <a href="#reporte-c1" class="block px-3 py-1.5 text-sm text-blue-200 hover:text-white">C1. Certificación de Estudios</a>
+      <a href="#reporte-c2" class="block px-3 py-1.5 text-sm text-blue-200 hover:text-white">C2. Top 10 Promedios</a>
+      <a href="#reporte-c3" class="block px-3 py-1.5 text-sm text-blue-200 hover:text-white">C3. Ocupación &gt; 90%</a>
+      <a href="#reporte-c7" class="block px-3 py-1.5 text-sm text-blue-200 hover:text-white">C7. Promedio Alto e Insolvencia</a>
+      <a href="#reporte-c9" class="block px-3 py-1.5 text-sm text-blue-200 hover:text-white">C9. Top 5 Cursos Reprobados</a>
+    </div>
+  </div>
+</nav>
