@@ -25,6 +25,11 @@ def create_app(config_class=Config):
 
     # Registrar Blueprints
     from app.routes.main import main_bp
+    from app.routes.students import students_bp
+    from app.routes.careers import careers_bp
+
     app.register_blueprint(main_bp)
+    app.register_blueprint(students_bp, url_prefix="/estudiantes")
+    app.register_blueprint(careers_bp, url_prefix="/carreras")
 
     return app

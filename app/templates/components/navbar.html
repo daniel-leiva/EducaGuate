@@ -22,8 +22,11 @@
         </a>
 
         <!-- Grupo 1: Académico -->
-        <a href="#estudiantes" class="px-3 py-2 rounded-md text-sm font-medium hover:bg-blue-800 transition-colors">
-          Estudiantes & Carreras
+        <a href="{{ url_for('students.list_students_view') }}" class="px-3 py-2 rounded-md text-sm font-medium hover:bg-blue-800 transition-colors">
+          Estudiantes
+        </a>
+        <a href="{{ url_for('careers.list_careers_view') }}" class="px-3 py-2 rounded-md text-sm font-medium hover:bg-blue-800 transition-colors">
+          Carreras
         </a>
 
         <!-- Grupo 2: Curricular -->
@@ -108,8 +111,11 @@
     <a href="{{ url_for('main.inicio') }}" class="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-blue-800">
       Inicio
     </a>
-    <a href="#estudiantes" class="block px-3 py-2 rounded-md text-base font-medium text-blue-100 hover:bg-blue-800">
-      Estudiantes & Carreras
+    <a href="{{ url_for('students.list_students_view') }}" class="block px-3 py-2 rounded-md text-base font-medium text-blue-100 hover:bg-blue-800">
+      Estudiantes
+    </a>
+    <a href="{{ url_for('careers.list_careers_view') }}" class="block px-3 py-2 rounded-md text-base font-medium text-blue-100 hover:bg-blue-800">
+      Carreras
     </a>
     <a href="#cursos" class="block px-3 py-2 rounded-md text-base font-medium text-blue-100 hover:bg-blue-800">
       Cursos & Pensums

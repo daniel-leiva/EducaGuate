@@ -1,29 +1,54 @@
 <!-- Componente de Paginación Reutilizable -->
 {% macro render_pagination(pagina_actual=1, total_paginas=1, ruta_endpoint='', params={}) %}
 {% if total_paginas > 1 %}
+{% set clean_params = {} %}
+{% for k, v in params.items() %}
+  {% if k != 'page' and v is not none and v != '' %}
+    {% set _ = clean_params.update({k: v}) %}
+  {% endif %}
+{% endfor %}
 <nav class="flex items-center justify-between border-t border-gray-200 px-4 sm:px-0 py-3 mt-4" aria-label="Paginación de resultados">
   <div class="hidden sm:block">
     <p class="text-sm text-gray-700">
       Mostrando página <span class="font-semibold text-gray-900">{{ pagina_actual }}</span> de <span class="font-semibold text-gray-900">{{ total_paginas }}</span>
     </p>
   </div>
-  <div class="flex flex-1 justify-between sm:justify-end gap-2">
+  <div class="flex flex-1 justify-between sm:justify-end items-center gap-1.5">
     {% if pagina_actual > 1 %}
-      <a href="{{ url_for(ruta_endpoint, page=pagina_actual - 1, **params) }}" class="btn btn-secondary btn-sm">
+      <a href="{{ url_for(ruta_endpoint, page=pagina_actual - 1, **clean_params) }}" class="btn btn-secondary btn-sm">
         &larr; Anterior
       </a>
     {% else %}
-      <span class="btn btn-secondary btn-sm opacity-50 cursor-not-allowed">
+      <span class="btn btn-secondary btn-sm opacity-50 cursor-not-allowed" aria-disabled="true">
         &larr; Anterior
       </span>
     {% endif %}
 
+    <!-- Indicadores numéricos de página para vista de escritorio -->
+    <div class="hidden md:flex items-center gap-1">
+      {% for p in range(1, total_paginas + 1) %}
+        {% if p == pagina_actual %}
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg text-xs font-bold bg-blue-800 text-white shadow-sm" aria-current="page">
+            {{ p }}
+          </span>
+        {% elif p <= 3 or p > total_paginas - 3 or (p >= pagina_actual - 1 and p <= pagina_actual + 1) %}
+          <a href="{{ url_for(ruta_endpoint, page=p, **clean_params) }}" class="inline-flex items-center justify-center w-8 h-8 rounded-lg text-xs font-medium text-gray-700 hover:bg-gray-100 transition-colors">
+            {{ p }}
+          </a>
+        {% elif p == 4 and pagina_actual > 5 %}
+          <span class="text-gray-400 px-1 text-xs">&hellip;</span>
+        {% elif p == total_paginas - 3 and pagina_actual < total_paginas - 4 %}
+          <span class="text-gray-400 px-1 text-xs">&hellip;</span>
+        {% endif %}
+      {% endfor %}
+    </div>
+
     {% if pagina_actual < total_paginas %}
-      <a href="{{ url_for(ruta_endpoint, page=pagina_actual + 1, **params) }}" class="btn btn-secondary btn-sm">
+      <a href="{{ url_for(ruta_endpoint, page=pagina_actual + 1, **clean_params) }}" class="btn btn-secondary btn-sm">
         Siguiente &rarr;
       </a>
     {% else %}
-      <span class="btn btn-secondary btn-sm opacity-50 cursor-not-allowed">
+      <span class="btn btn-secondary btn-sm opacity-50 cursor-not-allowed" aria-disabled="true">
         Siguiente &rarr;
       </span>
     {% endif %}

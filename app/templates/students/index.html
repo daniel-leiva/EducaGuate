@@ -1,0 +1,187 @@
+{% extends "base.html" %}
+
+{% block title %}Estudiantes{% endblock %}
+
+{% block page_title %}Estudiantes{% endblock %}
+{% block page_subtitle %}Catálogo oficial y consulta de expedientes de estudiantes matriculados{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+
+  <!-- Formulario de Búsqueda y Filtros GET -->
+  <div class="card">
+    <div class="card-body">
+      <form method="GET" action="{{ url_for('students.list_students_view') }}" class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+
+        <!-- Búsqueda textual -->
+        <div class="md:col-span-5">
+          <label for="search" class="form-label">Buscar Estudiante</label>
+          <div class="relative">
+            <input
+              type="text"
+              name="search"
+              id="search"
+              value="{{ search }}"
+              placeholder="Carné, nombres, apellidos o correo..."
+              class="form-input"
+              aria-label="Buscar por carné, nombres, apellidos o correo institucional"
+            >
+          </div>
+          <span class="form-hint">Búsqueda insensible a mayúsculas y minúsculas</span>
+        </div>
+
+        <!-- Filtro por Carrera/Programa -->
+        <div class="md:col-span-4">
+          <label for="id_programa" class="form-label">Carrera o Programa</label>
+          <select name="id_programa" id="id_programa" class="form-select">
+            <option value="">Todas las carreras</option>
+            {% for c in carreras %}
+              <option value="{{ c.id_programa }}" {% if id_programa == c.id_programa %}selected{% endif %}>
+                {{ c.codigo }} — {{ c.nombre }}
+              </option>
+            {% endfor %}
+          </select>
+          <span class="form-hint">Filtro por programa académico</span>
+        </div>
+
+        <!-- Filtro por Estado de Matrícula (Restringido al DDL oficial) -->
+        <div class="md:col-span-3">
+          <label for="estado_matricula" class="form-label">Estado de Matrícula</label>
+          <select name="estado_matricula" id="estado_matricula" class="form-select">
+            <option value="">Todos los estados</option>
+            {% for est in valid_estados %}
+              <option value="{{ est }}" {% if estado_matricula == est %}selected{% endif %}>
+                {{ est }}
+              </option>
+            {% endfor %}
+          </select>
+          <span class="form-hint">Estado en el pensum actual</span>
+        </div>
+
+        <!-- Botones de Acción -->
+        <div class="md:col-span-12 flex items-center justify-end gap-2 pt-2 border-t border-gray-100">
+          <a href="{{ url_for('students.list_students_view') }}" class="btn btn-secondary btn-sm">
+            Limpiar Filtros
+          </a>
+          <button type="submit" class="btn btn-primary btn-sm">
+            Aplicar Filtros
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- Encabezado de Resultados -->
+  <div class="flex items-center justify-between">
+    <div class="text-sm text-gray-700">
+      Se encontraron <span class="font-bold text-gray-900">{{ total }}</span> estudiante{{ 's' if total != 1 else '' }} registrado{{ 's' if total != 1 else '' }}.
+    </div>
+  </div>
+
+  <!-- Tabla de Estudiantes -->
+  {% if students %}
+    <div class="table-container">
+      <table class="table-base">
+        <thead>
+          <tr>
+            <th scope="col" class="table-th">Carné</th>
+            <th scope="col" class="table-th">Estudiante</th>
+            <th scope="col" class="table-th">Correo Institucional</th>
+            <th scope="col" class="table-th">Carrera & Pensum</th>
+            <th scope="col" class="table-th">Estado</th>
+            <th scope="col" class="table-th text-right">Acciones</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-100 bg-white">
+          {% for estudiante in students %}
+            {% set mat_activa = estudiante.matricula_activa %}
+            <tr class="table-tr-hover">
+
+              <!-- Carné -->
+              <td class="table-td font-semibold text-blue-900">
+                <a href="{{ url_for('students.student_detail_view', id_estudiante=estudiante.id_estudiante) }}" class="hover:underline focus:outline-none focus:ring-1 focus:ring-blue-700 rounded">
+                  {{ estudiante.carne }}
+                </a>
+              </td>
+
+              <!-- Nombre Completo -->
+              <td class="table-td font-medium text-gray-900">
+                {{ estudiante.nombre_completo }}
+              </td>
+
+              <!-- Correo -->
+              <td class="table-td text-gray-600 font-mono text-xs">
+                {{ estudiante.correo_institucional }}
+              </td>
+
+              <!-- Carrera y Pensum (Identificación de Matrícula Activa) -->
+              <td class="table-td text-gray-800">
+                {% if mat_activa %}
+                  <div class="font-medium text-gray-900">
+                    {{ mat_activa.pensum.programa.nombre }}
+                  </div>
+                  <div class="text-xs text-gray-500">
+                    Versión {{ mat_activa.pensum.version }} ({{ mat_activa.pensum.anio_vigencia }})
+                  </div>
+                {% elif estudiante.matriculas %}
+                  {% set ult_mat = estudiante.matriculas[0] %}
+                  <div class="text-xs text-gray-500">
+                    <span class="font-medium text-gray-700">{{ ult_mat.pensum.programa.nombre }}</span>
+                    <span class="text-gray-400 block">(Histórico: {{ ult_mat.estado }})</span>
+                  </div>
+                {% else %}
+                  <span class="text-xs text-gray-400 italic">Sin asignación</span>
+                {% endif %}
+              </td>
+
+              <!-- Estado de Matrícula -->
+              <td class="table-td">
+                {% if mat_activa %}
+                  <span class="badge badge-success">ACTIVO</span>
+                {% elif estudiante.matriculas %}
+                  <span class="badge badge-neutral">Sin matrícula activa</span>
+                {% else %}
+                  <span class="badge badge-neutral">Sin matrícula</span>
+                {% endif %}
+              </td>
+
+              <!-- Acciones -->
+              <td class="table-td text-right">
+                <a href="{{ url_for('students.student_detail_view', id_estudiante=estudiante.id_estudiante) }}" class="btn btn-secondary btn-sm">
+                  Ver Ficha &rarr;
+                </a>
+              </td>
+
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Paginación con preservación íntegra de parámetros -->
+    {% from 'components/pagination.html' import render_pagination %}
+    {{ render_pagination(pagina_actual=page, total_paginas=total_pages, ruta_endpoint='students.list_students_view', params=current_filters) }}
+
+  {% else %}
+    <!-- Estado Vacío -->
+    <div class="card p-12 text-center">
+      <div class="w-12 h-12 mx-auto rounded-full bg-blue-50 text-blue-800 flex items-center justify-center mb-4">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+        </svg>
+      </div>
+      <h3 class="text-lg font-bold text-gray-900 mb-1">No se encontraron estudiantes</h3>
+      <p class="text-sm text-gray-500 max-w-md mx-auto mb-6">
+        No existen estudiantes registrados que coincidan con los criterios de búsqueda y filtros seleccionados.
+      </p>
+      <div>
+        <a href="{{ url_for('students.list_students_view') }}" class="btn btn-secondary btn-sm">
+          Restablecer Filtros
+        </a>
+      </div>
+    </div>
+  {% endif %}
+
+</div>
+{% endblock %}

@@ -1,0 +1,171 @@
+{% extends "base.html" %}
+
+{% block title %}Carreras y Programas{% endblock %}
+
+{% block page_title %}Carreras y Programas{% endblock %}
+{% block page_subtitle %}Catálogo oficial de carreras técnicas, diplomados y mallas curriculares aprobadas{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+
+  <!-- Formulario de Búsqueda y Filtros GET -->
+  <div class="card">
+    <div class="card-body">
+      <form method="GET" action="{{ url_for('careers.list_careers_view') }}" class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+
+        <!-- Búsqueda por texto (código o nombre) -->
+        <div class="md:col-span-6">
+          <label for="search" class="form-label">Buscar Carrera o Programa</label>
+          <input
+            type="text"
+            name="search"
+            id="search"
+            value="{{ search }}"
+            placeholder="Código o nombre del programa..."
+            class="form-input"
+            aria-label="Buscar por código o nombre de la carrera"
+          >
+          <span class="form-hint">Búsqueda insensible a mayúsculas y minúsculas</span>
+        </div>
+
+        <!-- Filtro por Tipo de Programa -->
+        <div class="md:col-span-3">
+          <label for="tipo" class="form-label">Tipo de Oferta</label>
+          <select name="tipo" id="tipo" class="form-select">
+            <option value="">Todos los tipos</option>
+            {% for t in valid_tipos %}
+              <option value="{{ t }}" {% if tipo == t %}selected{% endif %}>
+                {{ t.replace('_', ' ') }}
+              </option>
+            {% endfor %}
+          </select>
+          <span class="form-hint">Nivel académico oficial</span>
+        </div>
+
+        <!-- Filtro por Estado -->
+        <div class="md:col-span-3">
+          <label for="estado" class="form-label">Estado</label>
+          <select name="estado" id="estado" class="form-select">
+            <option value="">Todos los estados</option>
+            {% for est in valid_estados %}
+              <option value="{{ est }}" {% if estado == est %}selected{% endif %}>
+                {{ est }}
+              </option>
+            {% endfor %}
+          </select>
+          <span class="form-hint">Estado en catálogo</span>
+        </div>
+
+        <!-- Botones de Acción -->
+        <div class="md:col-span-12 flex items-center justify-end gap-2 pt-2 border-t border-gray-100">
+          <a href="{{ url_for('careers.list_careers_view') }}" class="btn btn-secondary btn-sm">
+            Limpiar Filtros
+          </a>
+          <button type="submit" class="btn btn-primary btn-sm">
+            Aplicar Filtros
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- Encabezado de Resultados -->
+  <div class="flex items-center justify-between">
+    <div class="text-sm text-gray-700">
+      Se encontraron <span class="font-bold text-gray-900">{{ total }}</span> carrera{{ 's' if total != 1 else '' }} registrada{{ 's' if total != 1 else '' }}.
+    </div>
+  </div>
+
+  <!-- Tabla de Carreras -->
+  {% if careers %}
+    <div class="table-container">
+      <table class="table-base">
+        <thead>
+          <tr>
+            <th scope="col" class="table-th">Código</th>
+            <th scope="col" class="table-th">Nombre de la Carrera / Programa</th>
+            <th scope="col" class="table-th">Tipo</th>
+            <th scope="col" class="table-th">Estado</th>
+            <th scope="col" class="table-th text-center">Pensums Registrados</th>
+            <th scope="col" class="table-th text-right">Acciones</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-100 bg-white">
+          {% for carrera in careers %}
+            <tr class="table-tr-hover">
+
+              <!-- Código -->
+              <td class="table-td font-bold font-mono text-blue-900">
+                <a href="{{ url_for('careers.career_detail_view', id_programa=carrera.id_programa) }}" class="hover:underline focus:outline-none focus:ring-1 focus:ring-blue-700 rounded">
+                  {{ carrera.codigo }}
+                </a>
+              </td>
+
+              <!-- Nombre -->
+              <td class="table-td font-semibold text-gray-900">
+                {{ carrera.nombre }}
+              </td>
+
+              <!-- Tipo -->
+              <td class="table-td">
+                <span class="badge badge-info text-xs">
+                  {{ carrera.tipo.replace('_', ' ') }}
+                </span>
+              </td>
+
+              <!-- Estado -->
+              <td class="table-td">
+                {% if carrera.estado == 'ACTIVO' %}
+                  <span class="badge badge-success">ACTIVO</span>
+                {% else %}
+                  <span class="badge badge-neutral">INACTIVO</span>
+                {% endif %}
+              </td>
+
+              <!-- Cantidad de Pensums -->
+              <td class="table-td text-center">
+                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-gray-100 text-gray-800">
+                  {{ carrera.pensums|length }} pensum{{ 's' if carrera.pensums|length != 1 else '' }}
+                </span>
+              </td>
+
+              <!-- Acciones -->
+              <td class="table-td text-right">
+                <a href="{{ url_for('careers.career_detail_view', id_programa=carrera.id_programa) }}" class="btn btn-secondary btn-sm">
+                  Ver Pensums &rarr;
+                </a>
+              </td>
+
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Paginación con preservación íntegra de parámetros -->
+    {% from 'components/pagination.html' import render_pagination %}
+    {{ render_pagination(pagina_actual=page, total_paginas=total_pages, ruta_endpoint='careers.list_careers_view', params=current_filters) }}
+
+  {% else %}
+    <!-- Estado Vacío -->
+    <div class="card p-12 text-center">
+      <div class="w-12 h-12 mx-auto rounded-full bg-blue-50 text-blue-800 flex items-center justify-center mb-4">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+        </svg>
+      </div>
+      <h3 class="text-lg font-bold text-gray-900 mb-1">No se encontraron carreras</h3>
+      <p class="text-sm text-gray-500 max-w-md mx-auto mb-6">
+        No se registran carreras que coincidan con los criterios de búsqueda y filtros seleccionados.
+      </p>
+      <div>
+        <a href="{{ url_for('careers.list_careers_view') }}" class="btn btn-secondary btn-sm">
+          Restablecer Filtros
+        </a>
+      </div>
+    </div>
+  {% endif %}
+
+</div>
+{% endblock %}

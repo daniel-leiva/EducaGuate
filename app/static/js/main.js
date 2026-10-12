@@ -58,7 +58,7 @@ document.addEventListener('DOMContentLoaded', () => {
     modalTitle.textContent = options.title || '¿Confirmar acción?';
     modalMessage.textContent = options.message || 'Esta operación modificará los registros en el sistema.';
     modalConfirmBtn.textContent = options.confirmText || 'Confirmar';
-    
+
     // Configurar estilo del botón de confirmación
     modalConfirmBtn.className = options.isDanger ? 'btn btn-danger' : 'btn btn-primary';
     activeForm = options.form || null;
@@ -84,4 +84,63 @@ document.addEventListener('DOMContentLoaded', () => {
       window.closeConfirmationModal();
     });
   }
+
+  // 5. Control Accesible de Pestañas (WAI-ARIA Tabs)
+  document.querySelectorAll('[role="tablist"]').forEach(tabList => {
+    const tabs = Array.from(tabList.querySelectorAll('[role="tab"]'));
+
+    function activateTab(tabToActivate) {
+      tabs.forEach(tab => {
+        const isTarget = tab === tabToActivate;
+        tab.setAttribute('aria-selected', isTarget ? 'true' : 'false');
+        tab.setAttribute('tabindex', isTarget ? '0' : '-1');
+
+        if (isTarget) {
+          tab.classList.add('border-blue-800', 'text-blue-900', 'font-semibold');
+          tab.classList.remove('border-transparent', 'text-gray-500');
+        } else {
+          tab.classList.remove('border-blue-800', 'text-blue-900', 'font-semibold');
+          tab.classList.add('border-transparent', 'text-gray-500');
+        }
+
+        const panelId = tab.getAttribute('aria-controls');
+        const panel = document.getElementById(panelId);
+        if (panel) {
+          if (isTarget) {
+            panel.classList.remove('hidden');
+          } else {
+            panel.classList.add('hidden');
+          }
+        }
+      });
+      tabToActivate.focus();
+    }
+
+    tabs.forEach((tab, index) => {
+      // Manejador de clic
+      tab.addEventListener('click', () => activateTab(tab));
+
+      // Navegación accesible por teclado
+      tab.addEventListener('keydown', (e) => {
+        let targetTab = null;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+          e.preventDefault();
+          targetTab = tabs[(index + 1) % tabs.length];
+        } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          targetTab = tabs[(index - 1 + tabs.length) % tabs.length];
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          targetTab = tabs[0];
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          targetTab = tabs[tabs.length - 1];
+        }
+
+        if (targetTab) {
+          activateTab(targetTab);
+        }
+      });
+    });
+  });
 });

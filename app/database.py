@@ -38,10 +38,25 @@ def get_db_session():
     finally:
         session.close()
 
+@contextmanager
+def get_db_read_session():
+    """
+    Proporciona una sesión de solo lectura para consultas.
+    Garantiza que no se realicen commits y siempre cierra la sesión de forma segura.
+    """
+    factory = current_app.extensions.get("db_session_factory")
+    if not factory:
+        raise RuntimeError("db_session_factory no está inicializado en la aplicación Flask actual.")
+    session = factory()
+    try:
+        yield session
+    finally:
+        session.close()
+
 def verificar_conexion():
     """
     Verifica la conexión a Oracle ejecutando una consulta a USER_TABLES.
     """
-    with get_db_session() as session:
+    with get_db_read_session() as session:
         resultado = session.execute(text("SELECT COUNT(*) FROM USER_TABLES"))
         return resultado.scalar_one()

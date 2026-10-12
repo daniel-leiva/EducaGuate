@@ -1,0 +1,449 @@
+{% extends "base.html" %}
+
+{% block title %}Expediente: {{ student.carne }}{% endblock %}
+
+{% block page_title %}{{ student.nombre_completo }}{% endblock %}
+{% block page_subtitle %}Carné Institucional: {{ student.carne }} &bull; DPI: {{ student.dpi }}{% endblock %}
+
+{% block page_actions %}
+  <a href="{{ url_for('students.list_students_view') }}" class="btn btn-secondary btn-sm">
+    &larr; Volver al Listado
+  </a>
+{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+
+  <!-- Tarjeta de Identificación Rápida y Resumen de Estado -->
+  <div class="card bg-gradient-to-r from-blue-900 to-blue-950 text-white border-0 shadow-md">
+    <div class="card-body flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+
+      <div class="flex items-center gap-4">
+        <div class="w-14 h-14 rounded-2xl bg-amber-500 text-blue-950 flex items-center justify-center font-bold text-xl shadow-inner">
+          {{ student.nombres[0] }}{{ student.apellidos[0] }}
+        </div>
+        <div>
+          <h2 class="text-xl font-bold tracking-tight text-white">{{ student.nombre_completo }}</h2>
+          <p class="text-sm text-blue-200 font-mono">{{ student.correo_institucional }}</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3 border-t border-blue-800/80 pt-4 md:border-0 md:pt-0">
+        <!-- Badge de Matrícula Activa -->
+        {% set mat_activa = student.matricula_activa %}
+        {% if mat_activa %}
+          <div class="bg-blue-800/80 px-3 py-1.5 rounded-xl border border-blue-700 text-xs">
+            <span class="text-blue-300 block text-[10px] uppercase font-semibold">Carrera Activa</span>
+            <span class="font-bold text-white">{{ mat_activa.pensum.programa.nombre }}</span>
+          </div>
+          <span class="badge badge-success text-xs px-3 py-1">ACTIVO</span>
+        {% else %}
+          <div class="bg-blue-800/80 px-3 py-1.5 rounded-xl border border-blue-700 text-xs">
+            <span class="text-blue-300 block text-[10px] uppercase font-semibold">Matrícula</span>
+            <span class="font-medium text-amber-300">Sin matrícula activa</span>
+          </div>
+          <span class="badge badge-neutral text-xs px-3 py-1">INACTIVO</span>
+        {% endif %}
+
+        <!-- Badge de Solvencia Financiera -->
+        {% if summary.estado_solvencia == "SOLVENTE" %}
+          <span class="badge badge-success text-xs px-3 py-1 flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+            SOLVENTE
+          </span>
+        {% else %}
+          <span class="badge badge-danger text-xs px-3 py-1 flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
+            INSOLVENTE
+          </span>
+        {% endif %}
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Contenedor de Pestañas Accesibles WAI-ARIA -->
+  <div class="card">
+
+    <!-- Encabezado de Pestañas -->
+    <div class="border-b border-gray-200 px-6 pt-4 bg-gray-50">
+      <nav class="-mb-px flex space-x-6 overflow-x-auto" role="tablist" aria-label="Secciones del expediente estudiantil">
+
+        <button
+          id="tab-personales"
+          role="tab"
+          aria-selected="true"
+          aria-controls="panel-personales"
+          tabindex="0"
+          class="tab-btn border-blue-800 text-blue-900 font-semibold py-3 px-1 border-b-2 text-sm whitespace-nowrap focus:outline-none cursor-pointer"
+        >
+          1. Datos Personales
+        </button>
+
+        <button
+          id="tab-matriculas"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-matriculas"
+          tabindex="-1"
+          class="tab-btn border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 py-3 px-1 border-b-2 text-sm whitespace-nowrap focus:outline-none cursor-pointer"
+        >
+          2. Historial de Matrículas ({{ matriculas|length }})
+        </button>
+
+        <button
+          id="tab-expediente"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-expediente"
+          tabindex="-1"
+          class="tab-btn border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 py-3 px-1 border-b-2 text-sm whitespace-nowrap focus:outline-none cursor-pointer"
+        >
+          3. Expediente Académico
+        </button>
+
+        <button
+          id="tab-financiera"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-financiera"
+          tabindex="-1"
+          class="tab-btn border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 py-3 px-1 border-b-2 text-sm whitespace-nowrap focus:outline-none cursor-pointer"
+        >
+          4. Situación Financiera
+        </button>
+
+      </nav>
+    </div>
+
+    <!-- Contenido de las Pestañas -->
+    <div class="p-6">
+
+      <!-- ================================================================= -->
+      <!-- PESTAÑA 1: DATOS PERSONALES -->
+      <!-- ================================================================= -->
+      <section id="panel-personales" role="tabpanel" aria-labelledby="tab-personales" tabindex="0">
+        <h3 class="text-base font-bold text-gray-900 mb-4 pb-2 border-b border-gray-100 flex items-center gap-2">
+          <span>Identificación y Contacto Oficial</span>
+        </h3>
+
+        <dl class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+          <div class="bg-gray-50 p-4 rounded-xl border border-gray-100">
+            <dt class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Carné Institucional</dt>
+            <dd class="mt-1 text-base font-bold text-blue-900 font-mono">{{ student.carne }}</dd>
+          </div>
+
+          <div class="bg-gray-50 p-4 rounded-xl border border-gray-100">
+            <dt class="text-xs font-semibold text-gray-500 uppercase tracking-wider">DPI (CUI)</dt>
+            <dd class="mt-1 text-base font-bold text-gray-900 font-mono">{{ student.dpi }}</dd>
+          </div>
+
+          <div class="bg-gray-50 p-4 rounded-xl border border-gray-100">
+            <dt class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Nombres y Apellidos</dt>
+            <dd class="mt-1 text-base font-semibold text-gray-900">{{ student.nombre_completo }}</dd>
+          </div>
+
+          <div class="bg-gray-50 p-4 rounded-xl border border-gray-100">
+            <dt class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Correo Institucional</dt>
+            <dd class="mt-1 text-sm font-medium text-gray-900 font-mono">{{ student.correo_institucional }}</dd>
+          </div>
+
+          <div class="bg-gray-50 p-4 rounded-xl border border-gray-100">
+            <dt class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Teléfono de Contacto</dt>
+            <dd class="mt-1 text-sm font-medium text-gray-900">
+              {{ student.telefono if student.telefono else 'No registrado' }}
+            </dd>
+          </div>
+
+          <div class="bg-gray-50 p-4 rounded-xl border border-gray-100">
+            <dt class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Dirección de Domicilio</dt>
+            <dd class="mt-1 text-sm font-medium text-gray-900">
+              {{ student.direccion if student.direccion else 'No registrada' }}
+            </dd>
+          </div>
+
+        </dl>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- PESTAÑA 2: HISTORIAL DE MATRÍCULAS -->
+      <!-- ================================================================= -->
+      <section id="panel-matriculas" role="tabpanel" aria-labelledby="tab-matriculas" tabindex="0" class="hidden">
+        <h3 class="text-base font-bold text-gray-900 mb-2 pb-2 border-b border-gray-100">
+          Programas y Versiones de Pensum Cursados
+        </h3>
+        <p class="text-xs text-gray-500 mb-4">
+          Historial completo de matrículas del estudiante ordenado cronológicamente por fecha de ingreso descendente.
+        </p>
+
+        {% if matriculas %}
+          <div class="table-container">
+            <table class="table-base">
+              <thead>
+                <tr>
+                  <th scope="col" class="table-th">Carrera / Programa</th>
+                  <th scope="col" class="table-th">Tipo</th>
+                  <th scope="col" class="table-th">Versión de Pensum</th>
+                  <th scope="col" class="table-th">Fecha de Ingreso</th>
+                  <th scope="col" class="table-th">Estado de Matrícula</th>
+                  <th scope="col" class="table-th text-right">Detalle Carrera</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-gray-100 bg-white">
+                {% for m in matriculas %}
+                  <tr class="table-tr-hover">
+                    <td class="table-td font-semibold text-gray-900">
+                      {{ m.pensum.programa.nombre }}
+                    </td>
+                    <td class="table-td text-xs text-gray-600">
+                      {{ m.pensum.programa.tipo }}
+                    </td>
+                    <td class="table-td font-medium text-gray-800">
+                      Versión {{ m.pensum.version }} ({{ m.pensum.anio_vigencia }})
+                    </td>
+                    <td class="table-td text-xs text-gray-600">
+                      {{ m.fecha_ingreso }}
+                    </td>
+                    <td class="table-td">
+                      {% if m.estado == 'ACTIVO' %}
+                        <span class="badge badge-success">ACTIVO (VIGENTE)</span>
+                      {% elif m.estado == 'FINALIZADO' %}
+                        <span class="badge badge-info">FINALIZADO</span>
+                      {% elif m.estado == 'CAMBIO_PENSUM' %}
+                        <span class="badge badge-warning">CAMBIO DE PENSUM</span>
+                      {% elif m.estado == 'RETIRADO' %}
+                        <span class="badge badge-danger">RETIRADO</span>
+                      {% else %}
+                        <span class="badge badge-neutral">{{ m.estado }}</span>
+                      {% endif %}
+                    </td>
+                    <td class="table-td text-right">
+                      <a href="{{ url_for('careers.career_detail_view', id_programa=m.pensum.programa.id_programa) }}" class="btn btn-secondary btn-sm">
+                        Ver Carrera &rarr;
+                      </a>
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <div class="alert alert-info">
+            <span>El estudiante no cuenta con registros de matrícula en el catálogo institucional.</span>
+          </div>
+        {% endif %}
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- PESTAÑA 3: EXPEDIENTE ACADÉMICO -->
+      <!-- ================================================================= -->
+      <section id="panel-expediente" role="tabpanel" aria-labelledby="tab-expediente" tabindex="0" class="hidden">
+
+        <!-- Tarjetas de Métricas de Rendimiento -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+
+          <div class="card p-4 bg-blue-50 border-blue-200">
+            <span class="text-xs font-semibold text-blue-800 uppercase block">Promedio Ponderado</span>
+            <span class="text-2xl font-black text-blue-950 mt-1 block">
+              {{ summary.promedio_ponderado if summary.promedio_ponderado is not none else 'N/A' }}
+            </span>
+            <span class="text-[10px] text-blue-600 mt-1 block">Calculado sobre actas cerradas</span>
+          </div>
+
+          <div class="card p-4 bg-emerald-50 border-emerald-200">
+            <span class="text-xs font-semibold text-emerald-800 uppercase block">Cursos Aprobados</span>
+            <span class="text-2xl font-black text-emerald-950 mt-1 block">{{ summary.total_aprobados }}</span>
+            <span class="text-[10px] text-emerald-700 mt-1 block">{{ summary.creditos_aprobados }} créditos ganados</span>
+          </div>
+
+          <div class="card p-4 bg-rose-50 border-rose-200">
+            <span class="text-xs font-semibold text-rose-800 uppercase block">Cursos Reprobados</span>
+            <span class="text-2xl font-black text-rose-950 mt-1 block">{{ summary.total_reprobados }}</span>
+            <span class="text-[10px] text-rose-700 mt-1 block">Historial de reprobación</span>
+          </div>
+
+          <div class="card p-4 bg-amber-50 border-amber-200">
+            <span class="text-xs font-semibold text-amber-800 uppercase block">Equivalencias</span>
+            <span class="text-2xl font-black text-amber-950 mt-1 block">{{ summary.equivalencias|length }}</span>
+            <span class="text-[10px] text-amber-700 mt-1 block">{{ summary.creditos_equivalencias }} créditos reconocidos</span>
+          </div>
+
+        </div>
+
+        <!-- Tabla de Cursos Evaluados en Actas Cerradas -->
+        <h4 class="text-sm font-bold text-gray-900 mb-2 flex items-center gap-2">
+          <span>Calificaciones Oficiales (Actas Cerradas)</span>
+        </h4>
+
+        {% set total_evaluados = summary.cursos_aprobados|length + summary.cursos_reprobados|length %}
+        {% if total_evaluados > 0 %}
+          <div class="table-container mb-6">
+            <table class="table-base">
+              <thead>
+                <tr>
+                  <th scope="col" class="table-th">Código</th>
+                  <th scope="col" class="table-th">Curso</th>
+                  <th scope="col" class="table-th text-center">Créditos</th>
+                  <th scope="col" class="table-th text-center">Periodo</th>
+                  <th scope="col" class="table-th text-center">Nota Final</th>
+                  <th scope="col" class="table-th text-center">Resultado</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-gray-100 bg-white">
+                <!-- Cursos Aprobados -->
+                {% for ca in summary.cursos_aprobados %}
+                  <tr class="table-tr-hover">
+                    <td class="table-td font-semibold text-blue-900">{{ ca.codigo }}</td>
+                    <td class="table-td font-medium text-gray-900">{{ ca.nombre }}</td>
+                    <td class="table-td text-center text-xs text-gray-600">{{ ca.creditos }}</td>
+                    <td class="table-td text-center text-xs text-gray-600">{{ ca.anio }} — {{ ca.ciclo }}</td>
+                    <td class="table-td text-center font-bold text-gray-900">{{ "%.2f"|format(ca.nota_final) }}</td>
+                    <td class="table-td text-center">
+                      <span class="badge badge-success">APROBADO</span>
+                    </td>
+                  </tr>
+                {% endfor %}
+
+                <!-- Cursos Reprobados -->
+                {% for cr in summary.cursos_reprobados %}
+                  <tr class="table-tr-hover bg-rose-50/30">
+                    <td class="table-td font-semibold text-rose-900">{{ cr.codigo }}</td>
+                    <td class="table-td font-medium text-gray-900">{{ cr.nombre }}</td>
+                    <td class="table-td text-center text-xs text-gray-600">{{ cr.creditos }}</td>
+                    <td class="table-td text-center text-xs text-gray-600">{{ cr.anio }} — {{ cr.ciclo }}</td>
+                    <td class="table-td text-center font-bold text-rose-700">{{ "%.2f"|format(cr.nota_final) }}</td>
+                    <td class="table-td text-center">
+                      <span class="badge badge-danger">REPROBADO</span>
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <div class="alert alert-neutral mb-6">
+            <span>No se registran calificaciones en actas cerradas para este estudiante.</span>
+          </div>
+        {% endif %}
+
+        <!-- Sección de Equivalencias Reconocidas -->
+        <h4 class="text-sm font-bold text-gray-900 mb-2 flex items-center gap-2">
+          <span>Cursos Reconocidos por Equivalencia</span>
+        </h4>
+        <p class="text-xs text-gray-500 mb-3">
+          Cursos convalidados institucionalmente para satisfacción de prerrequisitos. Conforme a las reglas académicas oficiales, no computan nota numérica en el promedio ponderado acumulado.
+        </p>
+
+        {% if summary.equivalencias %}
+          <div class="table-container">
+            <table class="table-base">
+              <thead>
+                <tr>
+                  <th scope="col" class="table-th">Código</th>
+                  <th scope="col" class="table-th">Curso Reconocido</th>
+                  <th scope="col" class="table-th text-center">Créditos</th>
+                  <th scope="col" class="table-th">Fecha Aprobación</th>
+                  <th scope="col" class="table-th">Observaciones</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-gray-100 bg-white">
+                {% for eq in summary.equivalencias %}
+                  <tr class="table-tr-hover">
+                    <td class="table-td font-semibold text-amber-900">{{ eq.codigo }}</td>
+                    <td class="table-td font-medium text-gray-900">{{ eq.nombre }}</td>
+                    <td class="table-td text-center text-xs text-gray-600">{{ eq.creditos }}</td>
+                    <td class="table-td text-xs text-gray-600">{{ eq.fecha }}</td>
+                    <td class="table-td text-xs text-gray-700 italic">
+                      {{ eq.observacion if eq.observacion else 'Convalidación oficial aprobada' }}
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <div class="alert alert-neutral">
+            <span>El estudiante no cuenta con materias aprobadas por equivalencia externa.</span>
+          </div>
+        {% endif %}
+
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- PESTAÑA 4: SITUACIÓN FINANCIERA -->
+      <!-- ================================================================= -->
+      <section id="panel-financiera" role="tabpanel" aria-labelledby="tab-financiera" tabindex="0" class="hidden">
+        <h3 class="text-base font-bold text-gray-900 mb-2 pb-2 border-b border-gray-100">
+          Solvencia Financiera y Cuotas Vencidas
+        </h3>
+        <p class="text-xs text-gray-500 mb-4">
+          Estado financiero consultado en tiempo real según las reglas de asignación oficial (Procedimiento <span class="font-mono text-gray-700">sp_ProcesarAsignacionEstudiante</span> y Consulta 7).
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+
+          <!-- Estado de Solvencia -->
+          <div class="card p-5 {% if summary.estado_solvencia == 'SOLVENTE' %}bg-emerald-50 border-emerald-200{% else %}bg-rose-50 border-rose-200{% endif %}">
+            <span class="text-xs font-semibold uppercase {% if summary.estado_solvencia == 'SOLVENTE' %}text-emerald-800{% else %}text-rose-800{% endif %} block">
+              Estado de Solvencia
+            </span>
+            <div class="flex items-center gap-2 mt-2">
+              {% if summary.estado_solvencia == 'SOLVENTE' %}
+                <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                <span class="text-2xl font-black text-emerald-950">SOLVENTE</span>
+              {% else %}
+                <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                <span class="text-2xl font-black text-rose-950">INSOLVENTE</span>
+              {% endif %}
+            </div>
+            <p class="text-[11px] {% if summary.estado_solvencia == 'SOLVENTE' %}text-emerald-700{% else %}text-rose-700{% endif %} mt-2">
+              {% if summary.estado_solvencia == 'SOLVENTE' %}
+                El estudiante no presenta moras ni cuotas vencidas exigibles.
+              {% else %}
+                Presenta cuotas vencidas pendientes de pago que impiden asignación.
+              {% endif %}
+            </p>
+          </div>
+
+          <!-- Deuda Vencida Exigible -->
+          <div class="card p-5 bg-gray-50 border-gray-200">
+            <span class="text-xs font-semibold text-gray-600 uppercase block">Deuda Vencida Exigible</span>
+            <span class="text-2xl font-black {% if summary.deuda_vencida > 0 %}text-rose-700{% else %}text-gray-900{% endif %} mt-2 block">
+              Q {{ "%.2f"|format(summary.deuda_vencida) }}
+            </span>
+            <span class="text-[11px] text-gray-500 mt-2 block">
+              {{ summary.cuotas_vencidas_count }} cuota{{ 's' if summary.cuotas_vencidas_count != 1 else '' }} vencida{{ 's' if summary.cuotas_vencidas_count != 1 else '' }} no anulada{{ 's' if summary.cuotas_vencidas_count != 1 else '' }}
+            </span>
+          </div>
+
+          <!-- Saldo Total Pendiente -->
+          <div class="card p-5 bg-gray-50 border-gray-200">
+            <span class="text-xs font-semibold text-gray-600 uppercase block">Saldo Total Pendiente</span>
+            <span class="text-2xl font-black text-gray-900 mt-2 block">
+              Q {{ "%.2f"|format(summary.saldo_total_pendiente) }}
+            </span>
+            <span class="text-[11px] text-gray-500 mt-2 block">
+              Incluye cuotas vencidas y cuotas por vencer
+            </span>
+          </div>
+
+        </div>
+
+        <div class="alert alert-info">
+          <svg class="w-5 h-5 text-blue-700 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <div class="text-xs">
+            <span class="font-bold block text-blue-950">Aviso informativo institucional:</span>
+            Los datos financieros presentados son exclusivamente de consulta para validar la elegibilidad académica. El cobro, emisión de recibos y anulación de cuotas corresponde al módulo financiero especializado.
+          </div>
+        </div>
+
+      </section>
+
+    </div>
+  </div>
+
+</div>
+{% endblock %}
