@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block title %}Nueva Carrera o Programa{% endblock %}
+
+{% block page_title %}Registrar Nueva Carrera o Programa{% endblock %}
+{% block page_subtitle %}Catálogo oficial de programas académicos de EducaGuate{% endblock %}
+
+{% block page_actions %}
+  <a href="{{ url_for('careers.list_careers_view') }}" class="btn btn-secondary btn-sm">
+    &larr; Volver al Listado
+  </a>
+{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto space-y-6">
+
+  <div class="card">
+    <div class="card-header">
+      <h3 class="text-base font-bold text-gray-900">Datos del Programa Académico</h3>
+      <span class="badge badge-success text-xs">Estado Inicial: ACTIVO</span>
+    </div>
+
+    <div class="card-body">
+      <form method="POST" action="{{ url_for('careers.create_career_view') }}" id="career-create-form" class="space-y-5" novalidate>
+        {{ form.csrf_token }}
+
+        <!-- Código de Carrera -->
+        <div>
+          <label for="codigo" class="form-label">
+            Código Oficial <span class="text-rose-500">*</span>
+          </label>
+          {{ form.codigo(id="codigo", class="form-input" ~ (" border-rose-500 focus:border-rose-500 focus:ring-rose-500" if form.codigo.errors else ""), placeholder="Ej. TEC-SIS, DIP-BD, CUR-PROG", maxlength="20", required=true) }}
+          <span class="form-hint">Máximo 20 caracteres alfanuméricos. Se normalizará automáticamente a mayúsculas.</span>
+          {% for error in form.codigo.errors %}
+            <p class="form-error">{{ error }}</p>
+          {% endfor %}
+        </div>
+
+        <!-- Nombre de la Carrera -->
+        <div>
+          <label for="nombre" class="form-label">
+            Nombre de la Carrera / Programa <span class="text-rose-500">*</span>
+          </label>
+          {{ form.nombre(id="nombre", class="form-input" ~ (" border-rose-500 focus:border-rose-500 focus:ring-rose-500" if form.nombre.errors else ""), placeholder="Ej. Técnico en Desarrollo de Software", maxlength="120", required=true) }}
+          <span class="form-hint">Nombre oficial institucional (máximo 120 caracteres).</span>
+          {% for error in form.nombre.errors %}
+            <p class="form-error">{{ error }}</p>
+          {% endfor %}
+        </div>
+
+        <!-- Tipo de Programa -->
+        <div>
+          <label for="tipo" class="form-label">
+            Tipo de Programa Académico <span class="text-rose-500">*</span>
+          </label>
+          {{ form.tipo(id="tipo", class="form-select" ~ (" border-rose-500 focus:border-rose-500 focus:ring-rose-500" if form.tipo.errors else ""), required=true) }}
+          <span class="form-hint">Valores restringidos por el catálogo oficial de Oracle.</span>
+          {% for error in form.tipo.errors %}
+            <p class="form-error">{{ error }}</p>
+          {% endfor %}
+        </div>
+
+        <!-- Botones de Acción -->
+        <div class="flex items-center justify-end gap-3 pt-4 border-t border-gray-100">
+          <a href="{{ url_for('careers.list_careers_view') }}" class="btn btn-secondary">
+            Cancelar
+          </a>
+          <button type="submit" id="submit-career-btn" class="btn btn-primary">
+            Guardar Carrera
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const form = document.getElementById('career-create-form');
+    const submitBtn = document.getElementById('submit-career-btn');
+    if (form && submitBtn) {
+      form.addEventListener('submit', () => {
+        setTimeout(() => {
+          submitBtn.disabled = true;
+          submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
+        }, 0);
+      });
+    }
+  });
+</script>
+{% endblock %}

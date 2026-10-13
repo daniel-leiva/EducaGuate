@@ -1,5 +1,6 @@
-from flask import Blueprint, render_template, request, abort
+from flask import Blueprint, render_template, request, abort, redirect, url_for, flash
 from app.services import career_service
+from app.forms import CareerCreateForm, CareerEditForm
 
 careers_bp = Blueprint("careers", __name__)
 
@@ -86,3 +87,65 @@ def career_detail_view(id_programa: int):
         career=career,
         pensums=pensums
     )
+
+
+@careers_bp.route("/nueva", methods=["GET", "POST"])
+def create_career_view():
+    """
+    Ruta para creación de una nueva carrera o programa académico.
+    GET: Renderiza formulario vacío con opciones oficiales.
+    POST: Valida y persiste con estado inicial 'ACTIVO' aplicando patrón PRG.
+    """
+    form = CareerCreateForm()
+
+    if form.validate_on_submit():
+        try:
+            career_id = career_service.create_career({
+                "codigo": form.codigo.data,
+                "nombre": form.nombre.data,
+                "tipo": form.tipo.data,
+            })
+            flash(
+                f"Carrera '{form.codigo.data}' registrada exitosamente con estado ACTIVO.",
+                "success"
+            )
+            return redirect(url_for("careers.career_detail_view", id_programa=career_id))
+        except ValueError as err:
+            flash(str(err), "danger")
+
+    status_code = 422 if request.method == "POST" and form.errors else 200
+    return render_template("careers/create.html", form=form), status_code
+
+
+@careers_bp.route("/<int:id_programa>/editar", methods=["GET", "POST"])
+def edit_career_view(id_programa: int):
+    """
+    Ruta para edición de una carrera existente (código, nombre y tipo).
+    GET: Carga datos actuales en el formulario.
+    POST: Valida unicidad y persiste cambios aplicando patrón PRG.
+    """
+    career = career_service.get_career_by_id(id_programa)
+    if career is None:
+        abort(404)
+
+    form = CareerEditForm(id_programa=id_programa)
+
+    if request.method == "GET":
+        form.codigo.data = career.codigo
+        form.nombre.data = career.nombre
+        form.tipo.data = career.tipo
+
+    if form.validate_on_submit():
+        try:
+            career_id = career_service.update_career(id_programa, {
+                "codigo": form.codigo.data,
+                "nombre": form.nombre.data,
+                "tipo": form.tipo.data,
+            })
+            flash(f"Carrera '{form.codigo.data}' actualizada exitosamente.", "success")
+            return redirect(url_for("careers.career_detail_view", id_programa=career_id))
+        except ValueError as err:
+            flash(str(err), "danger")
+
+    status_code = 422 if request.method == "POST" and form.errors else 200
+    return render_template("careers/edit.html", form=form, career=career), status_code

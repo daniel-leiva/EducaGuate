@@ -1,0 +1,247 @@
+{% extends "base.html" %}
+
+{% block title %}Nuevo Estudiante{% endblock %}
+
+{% block page_title %}Registrar Nuevo Estudiante{% endblock %}
+{% block page_subtitle %}Admisión académica y asignación de matrícula inicial en pensum vigente{% endblock %}
+
+{% block page_actions %}
+  <a href="{{ url_for('students.list_students_view') }}" class="btn btn-secondary btn-sm">
+    &larr; Volver al Listado
+  </a>
+{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto space-y-6">
+
+  <form method="POST" action="{{ url_for('students.create_student_view') }}" id="student-create-form" class="space-y-6" novalidate>
+    {{ form.csrf_token }}
+
+    <!-- 1. Datos Personales y de Identificación Legal -->
+    <div class="card">
+      <div class="card-header">
+        <h3 class="text-base font-bold text-gray-900 flex items-center gap-2">
+          <svg class="w-5 h-5 text-blue-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7 7z" />
+          </svg>
+          Datos de Identificación y Contacto
+        </h3>
+        <span class="text-xs text-gray-500">Campos obligatorios marcados con *</span>
+      </div>
+
+      <div class="card-body grid grid-cols-1 md:grid-cols-2 gap-5">
+
+        <!-- Carné -->
+        <div>
+          <label for="carne" class="form-label">
+            Número de Carné <span class="text-rose-500">*</span>
+          </label>
+          {{ form.carne(id="carne", class="form-input" ~ (" border-rose-500 focus:border-rose-500 focus:ring-rose-500" if form.carne.errors else ""), placeholder="Ej. EG2025001", maxlength="20", required=true) }}
+          <span class="form-hint">Identificador institucional único (máx. 20 caracteres).</span>
+          {% for error in form.carne.errors %}
+            <p class="form-error">{{ error }}</p>
+          {% endfor %}
+        </div>
+
+        <!-- DPI -->
+        <div>
+          <label for="dpi" class="form-label">
+            DPI (13 dígitos) <span class="text-rose-500">*</span>
+          </label>
+          {{ form.dpi(id="dpi", class="form-input font-mono" ~ (" border-rose-500 focus:border-rose-500 focus:ring-rose-500" if form.dpi.errors else ""), placeholder="13 dígitos numéricos", maxlength="13", required=true) }}
+          <span class="form-hint">Debe contener exactamente 13 dígitos numéricos continuos.</span>
+          {% for error in form.dpi.errors %}
+            <p class="form-error">{{ error }}</p>
+          {% endfor %}
+        </div>
+
+        <!-- Nombres -->
+        <div>
+          <label for="nombres" class="form-label">
+            Nombres <span class="text-rose-500">*</span>
+          </label>
+          {{ form.nombres(id="nombres", class="form-input" ~ (" border-rose-500 focus:border-rose-500 focus:ring-rose-500" if form.nombres.errors else ""), placeholder="Ej. Ana Lucía", maxlength="100", required=true) }}
+          {% for error in form.nombres.errors %}
+            <p class="form-error">{{ error }}</p>
+          {% endfor %}
+        </div>
+
+        <!-- Apellidos -->
+        <div>
+          <label for="apellidos" class="form-label">
+            Apellidos <span class="text-rose-500">*</span>
+          </label>
+          {{ form.apellidos(id="apellidos", class="form-input" ~ (" border-rose-500 focus:border-rose-500 focus:ring-rose-500" if form.apellidos.errors else ""), placeholder="Ej. Morales Castillo", maxlength="100", required=true) }}
+          {% for error in form.apellidos.errors %}
+            <p class="form-error">{{ error }}</p>
+          {% endfor %}
+        </div>
+
+        <!-- Correo Institucional -->
+        <div>
+          <label for="correo_institucional" class="form-label">
+            Correo Institucional <span class="text-rose-500">*</span>
+          </label>
+          {{ form.correo_institucional(id="correo_institucional", class="form-input" ~ (" border-rose-500 focus:border-rose-500 focus:ring-rose-500" if form.correo_institucional.errors else ""), placeholder="ejemplo@educaguate.edu.gt", maxlength="150", required=true) }}
+          <span class="form-hint">Correo oficial de contacto.</span>
+          {% for error in form.correo_institucional.errors %}
+            <p class="form-error">{{ error }}</p>
+          {% endfor %}
+        </div>
+
+        <!-- Teléfono -->
+        <div>
+          <label for="telefono" class="form-label">
+            Teléfono de Contacto
+          </label>
+          {{ form.telefono(id="telefono", class="form-input" ~ (" border-rose-500 focus:border-rose-500 focus:ring-rose-500" if form.telefono.errors else ""), placeholder="Ej. +502 5555-1234", maxlength="25") }}
+          <span class="form-hint">Opcional. Máximo 25 caracteres.</span>
+          {% for error in form.telefono.errors %}
+            <p class="form-error">{{ error }}</p>
+          {% endfor %}
+        </div>
+
+        <!-- Dirección -->
+        <div class="md:col-span-2">
+          <label for="direccion" class="form-label">
+            Dirección Residencial
+          </label>
+          {{ form.direccion(id="direccion", class="form-input" ~ (" border-rose-500 focus:border-rose-500 focus:ring-rose-500" if form.direccion.errors else ""), rows="2", placeholder="Zona, municipio, departamento...", maxlength="250") }}
+          <span class="form-hint">Opcional. Máximo 250 caracteres.</span>
+          {% for error in form.direccion.errors %}
+            <p class="form-error">{{ error }}</p>
+          {% endfor %}
+        </div>
+
+      </div>
+    </div>
+
+    <!-- 2. Matrícula y Adscripción Académica Inicial -->
+    <div class="card">
+      <div class="card-header">
+        <h3 class="text-base font-bold text-gray-900 flex items-center gap-2">
+          <svg class="w-5 h-5 text-blue-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+          Adscripción Curricular Inicial (Atómica)
+        </h3>
+        <span class="badge badge-success text-xs">Matrícula: ACTIVO</span>
+      </div>
+
+      <div class="card-body grid grid-cols-1 md:grid-cols-2 gap-5">
+
+        <!-- Carrera / Programa -->
+        <div>
+          <label for="id_programa" class="form-label">
+            Carrera / Programa Académico <span class="text-rose-500">*</span>
+          </label>
+          {{ form.id_programa(id="id_programa", class="form-select" ~ (" border-rose-500 focus:border-rose-500 focus:ring-rose-500" if form.id_programa.errors else ""), required=true) }}
+          <span class="form-hint">Solo se listan programas con estado ACTIVO y pensums vigentes.</span>
+          {% for error in form.id_programa.errors %}
+            <p class="form-error">{{ error }}</p>
+          {% endfor %}
+        </div>
+
+        <!-- Pensum Inicial -->
+        <div>
+          <label for="id_pensum" class="form-label">
+            Pensum Curricular Inicial <span class="text-rose-500">*</span>
+          </label>
+          {{ form.id_pensum(id="id_pensum", class="form-select" ~ (" border-rose-500 focus:border-rose-500 focus:ring-rose-500" if form.id_pensum.errors else ""), required=true) }}
+          <span class="form-hint">Versión curricular vigente vinculada al programa seleccionado.</span>
+          {% for error in form.id_pensum.errors %}
+            <p class="form-error">{{ error }}</p>
+          {% endfor %}
+        </div>
+
+      </div>
+
+      <div class="card-footer bg-gray-50 flex items-center justify-between">
+        <p class="text-xs text-gray-500">
+          La creación de estudiante y la matrícula se confirmarán atómicamente en una sola transacción.
+        </p>
+        <div class="flex items-center gap-3">
+          <a href="{{ url_for('students.list_students_view') }}" class="btn btn-secondary">
+            Cancelar
+          </a>
+          <button type="submit" id="submit-student-btn" class="btn btn-primary">
+            Registrar Estudiante y Matrícula
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </form>
+
+</div>
+
+<!-- Datos serializados de forma segura con tojson sin safe innecesario -->
+<script type="application/json" id="career-curricula-data">
+  {{ carreras_pensums_map | tojson }}
+</script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const rawData = document.getElementById('career-curricula-data');
+    let careerPensumsMap = {};
+    if (rawData) {
+      try {
+        careerPensumsMap = JSON.parse(rawData.textContent);
+      } catch (e) {
+        console.error('Error al parsear el mapa de pensums:', e);
+      }
+    }
+
+    const programaSelect = document.getElementById('id_programa');
+    const pensumSelect = document.getElementById('id_pensum');
+    const initialPensumValue = pensumSelect ? pensumSelect.value : '';
+
+    function updatePensumOptions(selectedProgramId, preserveValue) {
+      if (!pensumSelect) return;
+      const pensums = careerPensumsMap[String(selectedProgramId)] || [];
+      pensumSelect.innerHTML = '';
+
+      if (pensums.length === 0) {
+        const opt = document.createElement('option');
+        opt.value = '';
+        opt.textContent = 'No hay pensums vigentes disponibles';
+        pensumSelect.appendChild(opt);
+        return;
+      }
+
+      pensums.forEach(p => {
+        const opt = document.createElement('option');
+        opt.value = p.id_pensum;
+        opt.textContent = `Versión ${p.version} (${p.anio})`;
+        if (preserveValue && String(p.id_pensum) === String(preserveValue)) {
+          opt.selected = true;
+        }
+        pensumSelect.appendChild(opt);
+      });
+    }
+
+    if (programaSelect) {
+      programaSelect.addEventListener('change', () => {
+        updatePensumOptions(programaSelect.value, null);
+      });
+
+      // Inicialización al cargar la página (preservando selección previa tras error de validación)
+      if (programaSelect.value) {
+        updatePensumOptions(programaSelect.value, initialPensumValue);
+      }
+    }
+
+    // Deshabilitación segura del botón de envío al despachar formulario
+    const form = document.getElementById('student-create-form');
+    const submitBtn = document.getElementById('submit-student-btn');
+    if (form && submitBtn) {
+      form.addEventListener('submit', () => {
+        setTimeout(() => {
+          submitBtn.disabled = true;
+          submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
+        }, 0);
+      });
+    }
+  });
+</script>
+{% endblock %}

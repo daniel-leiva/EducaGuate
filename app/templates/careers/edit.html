@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block title %}Editar Carrera: {{ career.codigo }}{% endblock %}
+
+{% block page_title %}Editar Carrera: {{ career.nombre }}{% endblock %}
+{% block page_subtitle %}Código Oficial: {{ career.codigo }} &bull; Estado Actual: {{ career.estado }}{% endblock %}
+
+{% block page_actions %}
+  <a href="{{ url_for('careers.career_detail_view', id_programa=career.id_programa) }}" class="btn btn-secondary btn-sm">
+    &larr; Volver al Detalle
+  </a>
+{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto space-y-6">
+
+  <!-- Nota informativa sobre alcance -->
+  <div class="bg-blue-50 border border-blue-200 rounded-xl p-4 text-sm text-blue-800 flex items-start gap-3">
+    <svg class="w-5 h-5 text-blue-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+    </svg>
+    <div>
+      <span class="font-bold">Información de Mantenimiento:</span>
+      Esta vista permite actualizar la nomenclatura y tipificación de la carrera. La gestión de estado (activar/inactivar) y administración de versiones de pensum se gestiona en la fase correspondiente.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <h3 class="text-base font-bold text-gray-900">Modificar Datos de la Carrera</h3>
+      <span class="badge {% if career.estado == 'ACTIVO' %}badge-success{% else %}badge-neutral{% endif %} text-xs">
+        {{ career.estado }}
+      </span>
+    </div>
+
+    <div class="card-body">
+      <form method="POST" action="{{ url_for('careers.edit_career_view', id_programa=career.id_programa) }}" id="career-edit-form" class="space-y-5" novalidate>
+        {{ form.csrf_token }}
+
+        <!-- Código de Carrera -->
+        <div>
+          <label for="codigo" class="form-label">
+            Código Oficial <span class="text-rose-500">*</span>
+          </label>
+          {{ form.codigo(id="codigo", class="form-input" ~ (" border-rose-500 focus:border-rose-500 focus:ring-rose-500" if form.codigo.errors else ""), maxlength="20", required=true) }}
+          <span class="form-hint">Máximo 20 caracteres. Debe ser único en el catálogo.</span>
+          {% for error in form.codigo.errors %}
+            <p class="form-error">{{ error }}</p>
+          {% endfor %}
+        </div>
+
+        <!-- Nombre de la Carrera -->
+        <div>
+          <label for="nombre" class="form-label">
+            Nombre de la Carrera / Programa <span class="text-rose-500">*</span>
+          </label>
+          {{ form.nombre(id="nombre", class="form-input" ~ (" border-rose-500 focus:border-rose-500 focus:ring-rose-500" if form.nombre.errors else ""), maxlength="120", required=true) }}
+          <span class="form-hint">Nombre oficial institucional (máximo 120 caracteres).</span>
+          {% for error in form.nombre.errors %}
+            <p class="form-error">{{ error }}</p>
+          {% endfor %}
+        </div>
+
+        <!-- Tipo de Programa -->
+        <div>
+          <label for="tipo" class="form-label">
+            Tipo de Programa Académico <span class="text-rose-500">*</span>
+          </label>
+          {{ form.tipo(id="tipo", class="form-select" ~ (" border-rose-500 focus:border-rose-500 focus:ring-rose-500" if form.tipo.errors else ""), required=true) }}
+          <span class="form-hint">Clasificación académica oficial.</span>
+          {% for error in form.tipo.errors %}
+            <p class="form-error">{{ error }}</p>
+          {% endfor %}
+        </div>
+
+        <!-- Botones de Acción -->
+        <div class="flex items-center justify-end gap-3 pt-4 border-t border-gray-100">
+          <a href="{{ url_for('careers.career_detail_view', id_programa=career.id_programa) }}" class="btn btn-secondary">
+            Cancelar
+          </a>
+          <button type="submit" id="submit-career-edit-btn" class="btn btn-primary">
+            Guardar Cambios
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const form = document.getElementById('career-edit-form');
+    const submitBtn = document.getElementById('submit-career-edit-btn');
+    if (form && submitBtn) {
+      form.addEventListener('submit', () => {
+        setTimeout(() => {
+          submitBtn.disabled = true;
+          submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
+        }, 0);
+      });
+    }
+  });
+</script>
+{% endblock %}

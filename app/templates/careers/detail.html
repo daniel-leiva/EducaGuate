@@ -7,7 +7,10 @@
 
 {% block page_actions %}
   <div class="flex items-center gap-2">
-    <a href="{{ url_for('students.list_students_view', id_programa=career.id_programa) }}" class="btn btn-primary btn-sm">
+    <a href="{{ url_for('careers.edit_career_view', id_programa=career.id_programa) }}" class="btn btn-primary btn-sm">
+      Editar Carrera
+    </a>
+    <a href="{{ url_for('students.list_students_view', id_programa=career.id_programa) }}" class="btn btn-secondary btn-sm">
       Ver Estudiantes Inscritos &rarr;
     </a>
     <a href="{{ url_for('careers.list_careers_view') }}" class="btn btn-secondary btn-sm">

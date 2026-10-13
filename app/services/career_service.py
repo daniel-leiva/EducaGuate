@@ -2,7 +2,10 @@ import math
 from typing import Any
 from sqlalchemy import select, func, or_
 from sqlalchemy.orm import Session, selectinload, joinedload
+from app.database import get_db_session
 from app.models.academic import CarreraPrograma, Pensum
+
+VALID_CARRERA_TIPOS = ("CARRERA_TECNICA", "DIPLOMADO", "CURSO_LIBRE")
 
 
 def _get_session(db_session: Session | None = None) -> tuple[Session, bool]:
@@ -207,3 +210,110 @@ def get_active_careers_with_valid_curricula(
     finally:
         if should_close:
             session.close()
+
+
+def is_career_code_available(
+    codigo: str,
+    exclude_id: int | None = None,
+    db_session: Session | None = None
+) -> bool:
+    """
+    Verifica si un código de carrera está disponible en el catálogo oficial.
+    Permite excluir un id_programa específico para operaciones de edición.
+    """
+    session, should_close = _get_session(db_session)
+    try:
+        stmt = select(CarreraPrograma.id_programa).where(
+            func.upper(CarreraPrograma.codigo) == codigo.strip().upper()
+        )
+        if exclude_id is not None:
+            stmt = stmt.where(CarreraPrograma.id_programa != exclude_id)
+
+        existente = session.scalar(stmt)
+        return existente is None
+    finally:
+        if should_close:
+            session.close()
+
+
+def create_career(data: dict[str, Any], db_session: Session | None = None) -> int:
+    """
+    Crea una nueva carrera o programa académico con estado inicial 'ACTIVO'.
+    Retorna el ID confirmado (id_programa) generado por Oracle.
+    Si db_session es proporcionada por el llamador, delega el commit a este.
+    Si no, maneja la transacción atómica con get_db_session().
+    """
+    codigo = data.get("codigo", "").strip().upper()
+    nombre = data.get("nombre", "").strip()
+    tipo = data.get("tipo", "").strip().upper()
+
+    if not codigo or len(codigo) > 20:
+        raise ValueError("El código de carrera es obligatorio y no puede superar 20 caracteres.")
+    if not nombre or len(nombre) > 120:
+        raise ValueError("El nombre de la carrera es obligatorio y no puede superar 120 caracteres.")
+    if tipo not in VALID_CARRERA_TIPOS:
+        raise ValueError(
+            f"Tipo de programa inválido: '{tipo}'. Debe ser uno de {VALID_CARRERA_TIPOS}."
+        )
+
+    def _execute(session: Session) -> int:
+        if not is_career_code_available(codigo, db_session=session):
+            raise ValueError(f"El código de carrera '{codigo}' ya existe en el catálogo institucional.")
+
+        carrera = CarreraPrograma(
+            codigo=codigo,
+            nombre=nombre,
+            tipo=tipo,
+            estado="ACTIVO"
+        )
+        session.add(carrera)
+        session.flush()
+        return carrera.id_programa
+
+    if db_session is not None:
+        return _execute(db_session)
+    else:
+        with get_db_session() as session:
+            return _execute(session)
+
+
+def update_career(id_programa: int, data: dict[str, Any], db_session: Session | None = None) -> int:
+    """
+    Actualiza código, nombre y tipo de una carrera existente.
+    Respeta el estado actual de la carrera sin alterarlo.
+    Retorna el id_programa confirmado.
+    Si db_session es proporcionada por el llamador, delega el commit a este.
+    Si no, maneja la transacción atómica con get_db_session().
+    """
+    codigo = data.get("codigo", "").strip().upper()
+    nombre = data.get("nombre", "").strip()
+    tipo = data.get("tipo", "").strip().upper()
+
+    if not codigo or len(codigo) > 20:
+        raise ValueError("El código de carrera es obligatorio y no puede superar 20 caracteres.")
+    if not nombre or len(nombre) > 120:
+        raise ValueError("El nombre de la carrera es obligatorio y no puede superar 120 caracteres.")
+    if tipo not in VALID_CARRERA_TIPOS:
+        raise ValueError(
+            f"Tipo de programa inválido: '{tipo}'. Debe ser uno de {VALID_CARRERA_TIPOS}."
+        )
+
+    def _execute(session: Session) -> int:
+        carrera = session.get(CarreraPrograma, id_programa)
+        if carrera is None:
+            raise ValueError(f"La carrera con ID {id_programa} no existe en el sistema.")
+
+        if not is_career_code_available(codigo, exclude_id=id_programa, db_session=session):
+            raise ValueError(f"El código de carrera '{codigo}' ya está asignado a otro programa.")
+
+        carrera.codigo = codigo
+        carrera.nombre = nombre
+        carrera.tipo = tipo
+        session.flush()
+        return carrera.id_programa
+
+    if db_session is not None:
+        return _execute(db_session)
+    else:
+        with get_db_session() as session:
+            return _execute(session)

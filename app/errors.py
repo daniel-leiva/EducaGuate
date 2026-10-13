@@ -23,6 +23,9 @@ UNIQUE_CONSTRAINT_MESSAGES = {
 # Mapeo de restricciones CHECK conocidas a mensajes comprensibles
 CHECK_CONSTRAINT_MESSAGES = {
     "CK_ESTUDIANTE_DPI": "El DPI debe contener exactamente 13 dígitos numéricos.",
+    "CK_CARRERA_TIPO": "El tipo de programa debe ser CARRERA_TECNICA, DIPLOMADO o CURSO_LIBRE.",
+    "CK_CARRERA_ESTADO": "El estado del programa académico debe ser ACTIVO o INACTIVO.",
+    "CK_EP_ESTADO": "El estado de matrícula debe ser ACTIVO, FINALIZADO, CAMBIO_PENSUM o RETIRADO.",
     "CK_CUOTA_PERIODO": "El período de cobro debe tener el formato YYYY-MM (ej. 2026-02).",
     "CK_CUOTA_MONTO": "El monto de la cuota debe ser un valor mayor a cero.",
     "CK_PAGO_MONTO": "El monto del pago debe ser mayor a cero.",

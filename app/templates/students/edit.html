@@ -1,0 +1,218 @@
+{% extends "base.html" %}
+
+{% block title %}Editar Expediente: {{ student.carne }}{% endblock %}
+
+{% block page_title %}Editar Expediente: {{ student.nombre_completo }}{% endblock %}
+{% block page_subtitle %}Carné: {{ student.carne }} &bull; DPI: {{ student.dpi }}{% endblock %}
+
+{% block page_actions %}
+  <a href="{{ url_for('students.student_detail_view', id_estudiante=student.id_estudiante) }}" class="btn btn-secondary btn-sm">
+    &larr; Volver al Expediente
+  </a>
+{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto space-y-6">
+
+  <form method="POST" action="{{ url_for('students.edit_student_view', id_estudiante=student.id_estudiante) }}" id="student-edit-form" class="space-y-6" novalidate>
+    {{ form.csrf_token }}
+
+    <!-- 1. Edición Ordinaria (Datos de Contacto y Nombre) -->
+    <div class="card">
+      <div class="card-header">
+        <h3 class="text-base font-bold text-gray-900 flex items-center gap-2">
+          <svg class="w-5 h-5 text-blue-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+          </svg>
+          Datos Generales (Edición Ordinaria)
+        </h3>
+        <span class="text-xs text-gray-500">Actualización periódica de contacto</span>
+      </div>
+
+      <div class="card-body grid grid-cols-1 md:grid-cols-2 gap-5">
+
+        <!-- Nombres -->
+        <div>
+          <label for="nombres" class="form-label">
+            Nombres <span class="text-rose-500">*</span>
+          </label>
+          {{ form.nombres(id="nombres", class="form-input" ~ (" border-rose-500 focus:border-rose-500 focus:ring-rose-500" if form.nombres.errors else ""), maxlength="100", required=true) }}
+          {% for error in form.nombres.errors %}
+            <p class="form-error">{{ error }}</p>
+          {% endfor %}
+        </div>
+
+        <!-- Apellidos -->
+        <div>
+          <label for="apellidos" class="form-label">
+            Apellidos <span class="text-rose-500">*</span>
+          </label>
+          {{ form.apellidos(id="apellidos", class="form-input" ~ (" border-rose-500 focus:border-rose-500 focus:ring-rose-500" if form.apellidos.errors else ""), maxlength="100", required=true) }}
+          {% for error in form.apellidos.errors %}
+            <p class="form-error">{{ error }}</p>
+          {% endfor %}
+        </div>
+
+        <!-- Correo Institucional -->
+        <div>
+          <label for="correo_institucional" class="form-label">
+            Correo Institucional <span class="text-rose-500">*</span>
+          </label>
+          {{ form.correo_institucional(id="correo_institucional", class="form-input" ~ (" border-rose-500 focus:border-rose-500 focus:ring-rose-500" if form.correo_institucional.errors else ""), maxlength="150", required=true) }}
+          <span class="form-hint">Debe ser único en el sistema.</span>
+          {% for error in form.correo_institucional.errors %}
+            <p class="form-error">{{ error }}</p>
+          {% endfor %}
+        </div>
+
+        <!-- Teléfono -->
+        <div>
+          <label for="telefono" class="form-label">
+            Teléfono de Contacto
+          </label>
+          {{ form.telefono(id="telefono", class="form-input" ~ (" border-rose-500 focus:border-rose-500 focus:ring-rose-500" if form.telefono.errors else ""), maxlength="25") }}
+          <span class="form-hint">Opcional. Máximo 25 caracteres.</span>
+          {% for error in form.telefono.errors %}
+            <p class="form-error">{{ error }}</p>
+          {% endfor %}
+        </div>
+
+        <!-- Dirección -->
+        <div class="md:col-span-2">
+          <label for="direccion" class="form-label">
+            Dirección Residencial
+          </label>
+          {{ form.direccion(id="direccion", class="form-input" ~ (" border-rose-500 focus:border-rose-500 focus:ring-rose-500" if form.direccion.errors else ""), rows="2", maxlength="250") }}
+          <span class="form-hint">Opcional. Máximo 250 caracteres.</span>
+          {% for error in form.direccion.errors %}
+            <p class="form-error">{{ error }}</p>
+          {% endfor %}
+        </div>
+
+      </div>
+    </div>
+
+    <!-- 2. Rectificación Administrativa (Campos Sensibles de Identificación) -->
+    <div class="card border-amber-300">
+      <div class="card-header bg-amber-50 border-amber-200">
+        <div class="flex items-center gap-2">
+          <svg class="w-5 h-5 text-amber-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>
+          <h3 class="text-base font-bold text-amber-900">Identificación Legal (Rectificación Administrativa)</h3>
+        </div>
+        <span class="badge badge-warning text-xs">Operación Sensible</span>
+      </div>
+
+      <div class="p-4 bg-amber-50/60 border-b border-amber-200 text-xs text-amber-900 leading-relaxed">
+        <strong>Aviso Importante:</strong> El carné y el DPI identifican formalmente al estudiante. Cualquier modificación sobre estos campos debe corresponder a una rectificación de datos oficiales y no altera matrículas, notas, pagos ni certificaciones históricas previas. Si modifica alguno de estos dos campos, es <strong>obligatorio</strong> marcar la casilla de confirmación a continuación.
+      </div>
+
+      <div class="card-body space-y-5">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+          <!-- Carné -->
+          <div>
+            <label for="carne" class="form-label">
+              Número de Carné <span class="text-rose-500">*</span>
+            </label>
+            {{ form.carne(id="carne", class="form-input" ~ (" border-rose-500 focus:border-rose-500 focus:ring-rose-500" if form.carne.errors else ""), maxlength="20", required=true) }}
+            <span class="form-hint">Valor actual registrado: <code>{{ student.carne }}</code></span>
+            {% for error in form.carne.errors %}
+              <p class="form-error">{{ error }}</p>
+            {% endfor %}
+          </div>
+
+          <!-- DPI -->
+          <div>
+            <label for="dpi" class="form-label">
+              DPI (13 dígitos) <span class="text-rose-500">*</span>
+            </label>
+            {{ form.dpi(id="dpi", class="form-input font-mono" ~ (" border-rose-500 focus:border-rose-500 focus:ring-rose-500" if form.dpi.errors else ""), maxlength="13", required=true) }}
+            <span class="form-hint">Valor actual registrado: <code>{{ student.dpi }}</code></span>
+            {% for error in form.dpi.errors %}
+              <p class="form-error">{{ error }}</p>
+            {% endfor %}
+          </div>
+
+        </div>
+
+        <!-- Casilla de Confirmación Explícita Obligatoria -->
+        <div class="bg-white p-4 rounded-xl border border-amber-200">
+          <label class="flex items-start gap-3 cursor-pointer">
+            {{ form.confirmar_rectificacion(id="confirmar_rectificacion", class="mt-1 h-4 w-4 rounded border-gray-300 text-amber-600 focus:ring-amber-500") }}
+            <span class="text-sm font-medium text-gray-800">
+              Confirmo que deseo rectificar el Carné y/o DPI y reconozco su impacto en la identificación académica y documentos externos emitidos.
+            </span>
+          </label>
+          {% for error in form.confirmar_rectificacion.errors %}
+            <p class="form-error mt-1">{{ error }}</p>
+          {% endfor %}
+        </div>
+
+      </div>
+
+      <div class="card-footer bg-gray-50 flex items-center justify-between">
+        <p class="text-xs text-gray-500">
+          Los cambios en la carrera o pensum no están permitidos en esta interfaz.
+        </p>
+        <div class="flex items-center gap-3">
+          <a href="{{ url_for('students.student_detail_view', id_estudiante=student.id_estudiante) }}" class="btn btn-secondary">
+            Cancelar
+          </a>
+          <button type="submit" id="submit-student-edit-btn" class="btn btn-primary">
+            Guardar Cambios
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </form>
+
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const form = document.getElementById('student-edit-form');
+    const submitBtn = document.getElementById('submit-student-edit-btn');
+    const originalCarne = "{{ student.carne }}";
+    const originalDpi = "{{ student.dpi }}";
+    const carneInput = document.getElementById('carne');
+    const dpiInput = document.getElementById('dpi');
+    const confirmCheck = document.getElementById('confirmar_rectificacion');
+
+    if (form && submitBtn) {
+      submitBtn.addEventListener('click', (e) => {
+        const carneChanged = carneInput && carneInput.value.trim().toUpperCase() !== originalCarne.toUpperCase();
+        const dpiChanged = dpiInput && dpiInput.value.trim() !== originalDpi;
+
+        // Si hay cambio sensible y no se marcó confirmación en UI, abrir modal de confirmación
+        if ((carneChanged || dpiChanged) && confirmCheck && !confirmCheck.checked) {
+          e.preventDefault();
+          if (window.openConfirmationModal) {
+            window.openConfirmationModal({
+              title: 'Advertencia: Rectificación de Identificación',
+              message: 'Ha modificado el Carné o DPI del estudiante. Para proceder debe confirmar la operación. ¿Desea marcar la confirmación y enviar los cambios?',
+              confirmText: 'Confirmar y Guardar',
+              isDanger: true,
+              form: {
+                submit: () => {
+                  confirmCheck.checked = true;
+                  form.submit();
+                }
+              }
+            });
+          }
+          return;
+        }
+
+        // Si todo está listo, desactivar botón para prevenir doble envío
+        setTimeout(() => {
+          submitBtn.disabled = true;
+          submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
+        }, 0);
+      });
+    }
+  });
+</script>
+{% endblock %}

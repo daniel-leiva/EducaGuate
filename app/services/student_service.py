@@ -1,8 +1,10 @@
 import math
+import re
 from typing import Any
 from sqlalchemy import select, func, or_, text
 from sqlalchemy.orm import Session, selectinload, joinedload
-from app.models.academic import Estudiante, EstudiantePensum, Pensum
+from app.database import get_db_session
+from app.models.academic import Estudiante, EstudiantePensum, Pensum, CarreraPrograma
 
 
 def _get_session(db_session: Session | None = None) -> tuple[Session, bool]:
@@ -357,3 +359,282 @@ def get_student_academic_summary(
     finally:
         if should_close:
             session.close()
+
+
+def is_carne_available(
+    carne: str,
+    exclude_id: int | None = None,
+    db_session: Session | None = None
+) -> bool:
+    """
+    Verifica si un número de carné está disponible en el catálogo de estudiantes.
+    Permite excluir un id_estudiante para operaciones de rectificación/edición.
+    """
+    session, should_close = _get_session(db_session)
+    try:
+        stmt = select(Estudiante.id_estudiante).where(
+            func.upper(Estudiante.carne) == carne.strip().upper()
+        )
+        if exclude_id is not None:
+            stmt = stmt.where(Estudiante.id_estudiante != exclude_id)
+        return session.scalar(stmt) is None
+    finally:
+        if should_close:
+            session.close()
+
+
+def is_dpi_available(
+    dpi: str,
+    exclude_id: int | None = None,
+    db_session: Session | None = None
+) -> bool:
+    """
+    Verifica si un DPI está disponible en el catálogo de estudiantes.
+    """
+    session, should_close = _get_session(db_session)
+    try:
+        stmt = select(Estudiante.id_estudiante).where(
+            Estudiante.dpi == dpi.strip()
+        )
+        if exclude_id is not None:
+            stmt = stmt.where(Estudiante.id_estudiante != exclude_id)
+        return session.scalar(stmt) is None
+    finally:
+        if should_close:
+            session.close()
+
+
+def is_email_available(
+    correo: str,
+    exclude_id: int | None = None,
+    db_session: Session | None = None
+) -> bool:
+    """
+    Verifica si un correo institucional está disponible en el catálogo de estudiantes.
+    """
+    session, should_close = _get_session(db_session)
+    try:
+        stmt = select(Estudiante.id_estudiante).where(
+            func.lower(Estudiante.correo_institucional) == correo.strip().lower()
+        )
+        if exclude_id is not None:
+            stmt = stmt.where(Estudiante.id_estudiante != exclude_id)
+        return session.scalar(stmt) is None
+    finally:
+        if should_close:
+            session.close()
+
+
+def validate_career_and_pensum(
+    id_programa: int,
+    id_pensum: int,
+    db_session: Session | None = None
+) -> tuple[bool, str | None]:
+    """
+    Valida en base de datos que la carrera exista y esté ACTIVA, y que el pensum exista,
+    esté VIGENTE y pertenezca efectivamente a la carrera indicada.
+    Retorna (True, None) si es válido, o (False, mensaje_error) si es inválido.
+    """
+    session, should_close = _get_session(db_session)
+    try:
+        carrera = session.get(CarreraPrograma, id_programa)
+        if carrera is None:
+            return False, f"La carrera con ID {id_programa} no existe."
+        if carrera.estado != "ACTIVO":
+            return False, f"La carrera '{carrera.nombre}' se encuentra inactiva para nuevas admisiones."
+
+        pensum = session.get(Pensum, id_pensum)
+        if pensum is None:
+            return False, f"El pensum con ID {id_pensum} no existe."
+        if pensum.estado != "VIGENTE":
+            return False, f"El pensum versión '{pensum.version}' no se encuentra vigente."
+        if pensum.id_programa != id_programa:
+            return False, (
+                f"El pensum versión '{pensum.version}' no pertenece a la carrera "
+                f"'{carrera.nombre}'."
+            )
+
+        return True, None
+    finally:
+        if should_close:
+            session.close()
+
+
+def create_student(
+    data: dict[str, Any],
+    db_session: Session | None = None
+) -> int:
+    """
+    Crea un nuevo estudiante y su matrícula inicial (ESTUDIANTE_PENSUM) con estado 'ACTIVO'
+    de forma estrictamente atómica mediante una única transacción.
+
+    1. Valida datos y restricciones DDL (longitudes, regex de DPI).
+    2. Valida carrera 'ACTIVO' y pensum 'VIGENTE' asociado.
+    3. Valida unicidad de carné, DPI y correo.
+    4. Inserta ESTUDIANTE y obtiene id_estudiante mediante session.flush() sin commit.
+    5. Inserta ESTUDIANTE_PENSUM con id_estudiante e id_pensum.
+    6. Confirma ambas operaciones en el mismo commit único.
+
+    Retorna el ID confirmado (id_estudiante).
+    Si db_session es provista por el llamador, delega el commit a este.
+    Si no, administra la transacción completa con get_db_session().
+    """
+    carne = data.get("carne", "").strip().upper()
+    dpi = data.get("dpi", "").strip()
+    nombres = data.get("nombres", "").strip()
+    apellidos = data.get("apellidos", "").strip()
+    correo = data.get("correo_institucional", "").strip()
+    telefono = (data.get("telefono") or "").strip() or None
+    direccion = (data.get("direccion") or "").strip() or None
+
+    try:
+        id_programa = int(data.get("id_programa"))
+        id_pensum = int(data.get("id_pensum"))
+    except (ValueError, TypeError):
+        raise ValueError("Los identificadores de carrera y pensum deben ser numéricos.")
+
+    # Validaciones obligatorias de datos según DDL
+    if not carne or len(carne) > 20:
+        raise ValueError("El número de carné es obligatorio y no puede exceder 20 caracteres.")
+    if not dpi or not re.match(r"^[0-9]{13}$", dpi):
+        raise ValueError("El DPI debe contener exactamente 13 dígitos numéricos.")
+    if not nombres or len(nombres) > 100:
+        raise ValueError("Los nombres son obligatorios y no pueden exceder 100 caracteres.")
+    if not apellidos or len(apellidos) > 100:
+        raise ValueError("Los apellidos son obligatorios y no pueden exceder 100 caracteres.")
+    if not correo or len(correo) > 150:
+        raise ValueError("El correo institucional es obligatorio y no puede exceder 150 caracteres.")
+    if telefono and len(telefono) > 25:
+        raise ValueError("El teléfono no puede exceder 25 caracteres.")
+    if direccion and len(direccion) > 250:
+        raise ValueError("La dirección no puede exceder 250 caracteres.")
+
+    def _execute(session: Session) -> int:
+        # Validación de unicidad previa
+        if not is_carne_available(carne, db_session=session):
+            raise ValueError(f"El número de carné '{carne}' ya se encuentra asignado a otro estudiante.")
+        if not is_dpi_available(dpi, db_session=session):
+            raise ValueError(f"El DPI '{dpi}' ya se encuentra registrado en el sistema.")
+        if not is_email_available(correo, db_session=session):
+            raise ValueError(f"El correo institucional '{correo}' ya pertenece a otro estudiante.")
+
+        # Validación estricta de carrera y pensum en servidor
+        es_valido, motivo = validate_career_and_pensum(id_programa, id_pensum, db_session=session)
+        if not es_valido:
+            raise ValueError(motivo)
+
+        # 1. Crear ESTUDIANTE
+        estudiante = Estudiante(
+            carne=carne,
+            dpi=dpi,
+            nombres=nombres,
+            apellidos=apellidos,
+            correo_institucional=correo,
+            telefono=telefono,
+            direccion=direccion
+        )
+        session.add(estudiante)
+
+        # 2. flush() para obtener id_estudiante generado por Oracle IDENTITY sin commit
+        session.flush()
+
+        # 3. Crear ESTUDIANTE_PENSUM (matrícula inicial)
+        matricula = EstudiantePensum(
+            id_estudiante=estudiante.id_estudiante,
+            id_pensum=id_pensum,
+            estado="ACTIVO",
+            fecha_ingreso=func.current_date()
+        )
+        session.add(matricula)
+        session.flush()
+
+        return estudiante.id_estudiante
+
+    if db_session is not None:
+        return _execute(db_session)
+    else:
+        with get_db_session() as session:
+            return _execute(session)
+
+
+def update_student(
+    id_estudiante: int,
+    data: dict[str, Any],
+    allow_rectification: bool = False,
+    db_session: Session | None = None
+) -> int:
+    """
+    Actualiza datos de un estudiante existente.
+    Permite edición ordinaria de nombres, apellidos, correo, teléfono y dirección.
+    Permite rectificación administrativa de Carné y DPI únicamente si allow_rectification es True.
+    Retorna el id_estudiante confirmado.
+    Si db_session es provista por el llamador, delega el commit a este.
+    Si no, administra la transacción completa con get_db_session().
+    """
+    nombres = data.get("nombres", "").strip()
+    apellidos = data.get("apellidos", "").strip()
+    correo = data.get("correo_institucional", "").strip()
+    telefono = (data.get("telefono") or "").strip() or None
+    direccion = (data.get("direccion") or "").strip() or None
+    carne_nuevo = data.get("carne", "").strip().upper()
+    dpi_nuevo = data.get("dpi", "").strip()
+
+    if not nombres or len(nombres) > 100:
+        raise ValueError("Los nombres son obligatorios y no pueden exceder 100 caracteres.")
+    if not apellidos or len(apellidos) > 100:
+        raise ValueError("Los apellidos son obligatorios y no pueden exceder 100 caracteres.")
+    if not correo or len(correo) > 150:
+        raise ValueError("El correo institucional es obligatorio y no puede exceder 150 caracteres.")
+    if telefono and len(telefono) > 25:
+        raise ValueError("El teléfono no puede exceder 25 caracteres.")
+    if direccion and len(direccion) > 250:
+        raise ValueError("La dirección no puede exceder 250 caracteres.")
+
+    def _execute(session: Session) -> int:
+        estudiante = session.get(Estudiante, id_estudiante)
+        if estudiante is None:
+            raise ValueError(f"El estudiante con ID {id_estudiante} no existe en el sistema.")
+
+        # Evaluar rectificación de Carné y DPI
+        carne_cambio = (carne_nuevo != estudiante.carne)
+        dpi_cambio = (dpi_nuevo != estudiante.dpi)
+
+        if carne_cambio or dpi_cambio:
+            if not allow_rectification:
+                raise ValueError(
+                    "La modificación de Carné o DPI requiere confirmación administrativa "
+                    "explícita en servidor."
+                )
+
+            if carne_cambio:
+                if not carne_nuevo or len(carne_nuevo) > 20:
+                    raise ValueError("El número de carné rectificado no puede superar 20 caracteres.")
+                if not is_carne_available(carne_nuevo, exclude_id=id_estudiante, db_session=session):
+                    raise ValueError(f"El número de carné '{carne_nuevo}' ya pertenece a otro estudiante.")
+                estudiante.carne = carne_nuevo
+
+            if dpi_cambio:
+                if not re.match(r"^[0-9]{13}$", dpi_nuevo):
+                    raise ValueError("El DPI rectificado debe contener exactamente 13 dígitos numéricos.")
+                if not is_dpi_available(dpi_nuevo, exclude_id=id_estudiante, db_session=session):
+                    raise ValueError(f"El DPI '{dpi_nuevo}' ya pertenece a otro estudiante.")
+                estudiante.dpi = dpi_nuevo
+
+        # Actualizar campos ordinarios
+        if not is_email_available(correo, exclude_id=id_estudiante, db_session=session):
+            raise ValueError(f"El correo institucional '{correo}' ya pertenece a otro estudiante.")
+
+        estudiante.nombres = nombres
+        estudiante.apellidos = apellidos
+        estudiante.correo_institucional = correo
+        estudiante.telefono = telefono
+        estudiante.direccion = direccion
+
+        session.flush()
+        return estudiante.id_estudiante
+
+    if db_session is not None:
+        return _execute(db_session)
+    else:
+        with get_db_session() as session:
+            return _execute(session)

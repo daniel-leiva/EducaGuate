@@ -6,9 +6,14 @@
 {% block page_subtitle %}Carné Institucional: {{ student.carne }} &bull; DPI: {{ student.dpi }}{% endblock %}
 
 {% block page_actions %}
-  <a href="{{ url_for('students.list_students_view') }}" class="btn btn-secondary btn-sm">
-    &larr; Volver al Listado
-  </a>
+  <div class="flex items-center gap-2">
+    <a href="{{ url_for('students.edit_student_view', id_estudiante=student.id_estudiante) }}" class="btn btn-primary btn-sm">
+      Editar Expediente
+    </a>
+    <a href="{{ url_for('students.list_students_view') }}" class="btn btn-secondary btn-sm">
+      &larr; Volver al Listado
+    </a>
+  </div>
 {% endblock %}
 
 {% block content %}
