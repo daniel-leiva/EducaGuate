@@ -62,7 +62,7 @@
             <div class="px-4 py-2 border-b border-gray-100 text-xs font-semibold text-gray-500 uppercase tracking-wider">
               Consultas Oficiales
             </div>
-            <a href="#reporte-c1" class="block px-4 py-2.5 text-xs text-gray-700 hover:bg-blue-50 hover:text-blue-900 transition-colors">
+            <a href="{{ url_for('students.student_certification_view') }}" class="block px-4 py-2.5 text-xs text-gray-700 hover:bg-blue-50 hover:text-blue-900 transition-colors">
               <span class="font-semibold block">C1. Certificación de Estudios</span>
               <span class="text-gray-500 text-[11px]">Kardex oficial por carné</span>
             </a>
@@ -131,7 +131,7 @@
     </a>
     <div class="pt-2 border-t border-blue-800">
       <div class="px-3 py-1 text-xs font-semibold text-amber-400 uppercase">Reportes SQL</div>
-      <a href="#reporte-c1" class="block px-3 py-1.5 text-sm text-blue-200 hover:text-white">C1. Certificación de Estudios</a>
+      <a href="{{ url_for('students.student_certification_view') }}" class="block px-3 py-1.5 text-sm text-blue-200 hover:text-white">C1. Certificación de Estudios</a>
       <a href="#reporte-c2" class="block px-3 py-1.5 text-sm text-blue-200 hover:text-white">C2. Top 10 Promedios</a>
       <a href="#reporte-c3" class="block px-3 py-1.5 text-sm text-blue-200 hover:text-white">C3. Ocupación &gt; 90%</a>
       <a href="#reporte-c7" class="block px-3 py-1.5 text-sm text-blue-200 hover:text-white">C7. Promedio Alto e Insolvencia</a>

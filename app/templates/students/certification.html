@@ -1,0 +1,330 @@
+{% extends "base.html" %}
+
+{% block title %}Certificación de Estudios (Consulta 1){% endblock %}
+
+{% block page_title %}Certificación de Estudios — Consulta 1{% endblock %}
+{% block page_subtitle %}Historial oficial de asignaturas evaluadas en actas cerradas por carné estudiantil{% endblock %}
+
+{% block page_actions %}
+  <div class="flex items-center gap-2">
+    <a href="{{ url_for('students.list_students_view') }}" class="btn btn-secondary btn-sm">
+      &larr; Volver al Listado de Estudiantes
+    </a>
+  </div>
+{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+
+  <!-- ================================================================= -->
+  <!-- FORMULARIO GET DE BÚSQUEDA POR CARNÉ                              -->
+  <!-- ================================================================= -->
+  <div class="card shadow-xs">
+    <div class="card-body">
+      <form method="GET" action="{{ url_for('students.student_certification_view') }}" class="flex flex-col sm:flex-row items-stretch sm:items-end gap-3">
+        <div class="flex-1">
+          <label for="carne" class="form-label text-xs font-semibold text-gray-700 uppercase tracking-wider">
+            Carné Institucional del Estudiante
+          </label>
+          <div class="relative mt-1">
+            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2M9 14a3.001 3.001 0 00-2.83 2M15 11h3m-3 4h2" />
+              </svg>
+            </div>
+            <input
+              type="text"
+              name="carne"
+              id="carne"
+              value="{{ carne }}"
+              placeholder="Ej: EG2025001"
+              required
+              autofocus
+              class="form-input pl-10 font-mono text-sm tracking-wide uppercase"
+              aria-label="Ingrese el carné del estudiante para consultar certificación"
+            >
+          </div>
+          <span class="form-hint text-[11px] text-gray-500 mt-1 block">
+            Búsqueda exacta insensible a mayúsculas y minúsculas
+          </span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button type="submit" class="btn btn-primary btn-md flex items-center justify-center gap-1.5 shadow-xs w-full sm:w-auto">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            <span>Consultar Certificación</span>
+          </button>
+          {% if carne %}
+            <a href="{{ url_for('students.student_certification_view') }}" class="btn btn-secondary btn-md">
+              Limpiar
+            </a>
+          {% endif %}
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================================================================= -->
+  <!-- ESTADO 1: INICIAL SIN BÚSQUEDA EJECUTADA                          -->
+  <!-- ================================================================= -->
+  {% if not result %}
+    <div class="card p-8 text-center bg-gray-50/50 border-dashed border-2 border-gray-200">
+      <div class="w-12 h-12 mx-auto rounded-2xl bg-blue-100 text-blue-900 flex items-center justify-center mb-3">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+        </svg>
+      </div>
+      <h3 class="text-base font-bold text-gray-900">Consulta Oficial de Certificación de Estudios</h3>
+      <p class="text-xs text-gray-600 max-w-md mx-auto mt-1 leading-relaxed">
+        Ingrese el número de carné institucional para generar el reporte de asignaturas cursadas, ciclos lectivos, notas finales y estado oficial (Aprobado/Reprobado).
+      </p>
+
+      <div class="mt-4 pt-4 border-t border-gray-200/60 max-w-lg mx-auto">
+        <span class="text-[11px] font-semibold text-gray-500 uppercase tracking-wider block mb-2">
+          Carnés sugeridos para prueba:
+        </span>
+        <div class="flex flex-wrap items-center justify-center gap-2">
+          <a href="{{ url_for('students.student_certification_view', carne='EG2025001') }}" class="badge badge-info hover:bg-blue-200 transition-colors cursor-pointer text-xs font-mono py-1 px-2.5">
+            EG2025001 (Aprobados)
+          </a>
+          <a href="{{ url_for('students.student_certification_view', carne='EG2025002') }}" class="badge badge-neutral hover:bg-gray-200 transition-colors cursor-pointer text-xs font-mono py-1 px-2.5">
+            EG2025002 (Mixto)
+          </a>
+          <a href="{{ url_for('students.student_certification_view', carne='EG2025003') }}" class="badge badge-danger hover:bg-rose-200 transition-colors cursor-pointer text-xs font-mono py-1 px-2.5">
+            EG2025003 (Reprobados)
+          </a>
+        </div>
+      </div>
+    </div>
+
+  <!-- ================================================================= -->
+  <!-- ESTADO 2: CARNÉ NO ENCONTRADO EN EL CATÁLOGO                      -->
+  <!-- ================================================================= -->
+  {% elif not result.encontrado %}
+    <div class="alert alert-warning border border-amber-200 bg-amber-50 text-amber-900 rounded-2xl p-5 shadow-sm" role="alert">
+      <div class="flex items-start gap-3.5">
+        <div class="w-9 h-9 rounded-xl bg-amber-100 border border-amber-300 text-amber-800 flex items-center justify-center shrink-0 mt-0.5">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>
+        </div>
+        <div class="space-y-1">
+          <h3 class="text-sm font-bold text-amber-950">Estudiante No Encontrado</h3>
+          <p class="text-xs text-amber-900 leading-relaxed">
+            No se encontró ningún estudiante registrado en el catálogo institucional con el carné <span class="font-mono font-bold">{{ result.carne_buscado }}</span>.
+          </p>
+          <p class="text-[11px] text-amber-700 pt-1">
+            Verifique la digitación del carné o diríjase al <a href="{{ url_for('students.list_students_view') }}" class="underline font-semibold hover:text-amber-900">Listado General de Estudiantes</a> para consultar el catálogo.
+          </p>
+        </div>
+      </div>
+    </div>
+
+  <!-- ================================================================= -->
+  <!-- ESTADO 3: ESTUDIANTE EXISTENTE SIN ACTAS CERRADAS                 -->
+  <!-- ================================================================= -->
+  {% elif result.total_cursos == 0 %}
+    <!-- Ficha de Identificación del Estudiante -->
+    {% set est = result.estudiante %}
+    <div class="card bg-gradient-to-r from-blue-900 to-blue-950 text-white border-0 shadow-md">
+      <div class="card-body flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+        <div class="flex items-center gap-4">
+          <div class="w-14 h-14 rounded-2xl bg-amber-500 text-blue-950 flex items-center justify-center font-bold text-xl shadow-inner shrink-0">
+            {{ est.nombres[0] }}{{ est.apellidos[0] }}
+          </div>
+          <div>
+            <h2 class="text-xl font-bold tracking-tight text-white">{{ est.nombre_completo }}</h2>
+            <div class="flex flex-wrap items-center gap-2 mt-1 text-xs text-blue-200">
+              <span class="font-mono font-bold bg-blue-800/80 px-2 py-0.5 rounded text-white">{{ est.carne }}</span>
+              <span>&bull;</span>
+              <span>DPI: <span class="font-mono text-white">{{ est.dpi }}</span></span>
+              <span>&bull;</span>
+              <span class="font-mono">{{ est.correo_institucional }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <a href="{{ url_for('students.student_detail_view', id_estudiante=est.id_estudiante) }}" class="btn btn-secondary btn-sm text-xs">
+            Ver Expediente Completo &rarr;
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Alerta Informativa de Sin Notas Cerradas -->
+    <div class="alert alert-info border border-blue-200 bg-blue-50 text-blue-900 rounded-2xl p-5 shadow-sm" role="region" aria-label="Aviso de sin resultados">
+      <div class="flex items-start gap-3.5">
+        <div class="w-9 h-9 rounded-xl bg-blue-100 border border-blue-300 text-blue-800 flex items-center justify-center shrink-0 mt-0.5">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+        <div class="space-y-1">
+          <h3 class="text-sm font-bold text-blue-950">Sin Asignaturas en Actas Cerradas</h3>
+          <p class="text-xs text-blue-900 leading-relaxed">
+            El estudiante <span class="font-semibold">{{ est.nombre_completo }}</span> está registrado en el catálogo institucional pero actualmente <strong>no registra calificaciones en actas en estado CERRADA</strong>.
+          </p>
+          <p class="text-[11px] text-blue-700 pt-1">
+            Conforme a las reglas académicas, una certificación de estudios oficial solo puede consignar notas definitivas de secciones cuyas actas han sido formalmente cerradas y dictaminadas.
+          </p>
+        </div>
+      </div>
+    </div>
+
+  <!-- ================================================================= -->
+  <!-- ESTADO 4: ESTUDIANTE CON CALIFICACIONES OFICIALES                 -->
+  <!-- ================================================================= -->
+  {% else %}
+    {% set est = result.estudiante %}
+
+    <!-- Ficha de Identificación Institucional -->
+    <div class="card bg-gradient-to-r from-blue-900 to-blue-950 text-white border-0 shadow-md">
+      <div class="card-body flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+        <div class="flex items-center gap-4">
+          <div class="w-14 h-14 rounded-2xl bg-amber-500 text-blue-950 flex items-center justify-center font-bold text-xl shadow-inner shrink-0">
+            {{ est.nombres[0] }}{{ est.apellidos[0] }}
+          </div>
+          <div>
+            <h2 class="text-xl font-bold tracking-tight text-white">{{ est.nombre_completo }}</h2>
+            <div class="flex flex-wrap items-center gap-2 mt-1 text-xs text-blue-200">
+              <span class="font-mono font-bold bg-blue-800/80 px-2 py-0.5 rounded text-white">{{ est.carne }}</span>
+              <span>&bull;</span>
+              <span>DPI: <span class="font-mono text-white">{{ est.dpi }}</span></span>
+              <span>&bull;</span>
+              <span class="font-mono">{{ est.correo_institucional }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          {% set mat_activa = est.matricula_activa %}
+          {% if mat_activa %}
+            <div class="bg-blue-800/80 px-3 py-1 rounded-xl border border-blue-700 text-xs">
+              <span class="text-blue-300 block text-[10px] uppercase font-semibold">Carrera Activa</span>
+              <span class="font-bold text-white">{{ mat_activa.pensum.programa.nombre }}</span>
+            </div>
+          {% endif %}
+          <a href="{{ url_for('students.student_detail_view', id_estudiante=est.id_estudiante) }}" class="btn btn-secondary btn-sm text-xs">
+            Ver Expediente Completo &rarr;
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tarjetas Métricas de Rendimiento -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div class="card p-4 bg-blue-50/70 border-blue-200">
+        <span class="text-xs font-semibold text-blue-900 uppercase block tracking-wider">Total Cursos Evaluados</span>
+        <span class="text-3xl font-black text-blue-950 mt-1 block font-mono">{{ result.total_cursos }}</span>
+        <span class="text-[11px] text-blue-700 mt-1 block">Consignados en actas cerradas</span>
+      </div>
+
+      <div class="card p-4 bg-emerald-50/70 border-emerald-200">
+        <span class="text-xs font-semibold text-emerald-900 uppercase block tracking-wider">Cursos Aprobados</span>
+        <span class="text-3xl font-black text-emerald-950 mt-1 block font-mono">{{ result.total_aprobados }}</span>
+        <span class="text-[11px] text-emerald-700 mt-1 block">Nota &ge; 61 puntos</span>
+      </div>
+
+      <div class="card p-4 bg-rose-50/70 border-rose-200">
+        <span class="text-xs font-semibold text-rose-900 uppercase block tracking-wider">Cursos Reprobados</span>
+        <span class="text-3xl font-black text-rose-950 mt-1 block font-mono">{{ result.total_reprobados }}</span>
+        <span class="text-[11px] text-rose-700 mt-1 block">Nota &lt; 61 puntos</span>
+      </div>
+    </div>
+
+    <!-- Tabla Oficial de Certificación de Estudios (Consulta 1) -->
+    <div class="card">
+      <div class="card-header flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <h3 class="text-base font-bold text-gray-900 flex items-center gap-2">
+            <span>Certificación de Estudios Académicos</span>
+            <span class="badge badge-success text-[10px] font-semibold">OFICIAL</span>
+          </h3>
+          <p class="text-xs text-gray-500 mt-0.5">
+            Registro cronológico de asignaturas, ciclos cursados y notas finales oficiales
+          </p>
+        </div>
+        <span class="badge badge-neutral text-xs">
+          {{ result.total_cursos }} asignatura{{ 's' if result.total_cursos != 1 else '' }}
+        </span>
+      </div>
+
+      <div class="p-0">
+        <div class="table-container overflow-x-auto">
+          <table class="table-base w-full min-w-[600px]" aria-label="Tabla de certificación de estudios del estudiante">
+            <thead>
+              <tr>
+                <th scope="col" class="table-th">Código</th>
+                <th scope="col" class="table-th">Nombre del Curso</th>
+                <th scope="col" class="table-th text-center">Ciclo en que lo Cursó</th>
+                <th scope="col" class="table-th text-right">Nota Final</th>
+                <th scope="col" class="table-th text-center">Estado Oficial</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100 bg-white">
+              {% for c in result.cursos %}
+                <tr class="table-tr-hover">
+                  <!-- Código de Asignatura -->
+                  <td class="table-td font-bold text-blue-900 font-mono text-xs whitespace-nowrap">
+                    {{ c.codigo_asignatura }}
+                  </td>
+
+                  <!-- Nombre del Curso -->
+                  <td class="table-td font-semibold text-gray-900 text-sm">
+                    {{ c.nombre_curso }}
+                  </td>
+
+                  <!-- Ciclo / Período -->
+                  <td class="table-td text-center text-xs text-gray-700 whitespace-nowrap">
+                    <span class="bg-gray-100 text-gray-800 font-medium px-2 py-0.5 rounded">
+                      {{ c.periodo_display }}
+                    </span>
+                  </td>
+
+                  <!-- Nota Final -->
+                  <td class="table-td text-right font-mono font-bold text-sm whitespace-nowrap">
+                    <span class="{{ 'text-emerald-700' if c.estado_resultado == 'APROBADO' else 'text-rose-700' }}">
+                      {{ "%.2f"|format(c.nota_final) }}
+                    </span>
+                  </td>
+
+                  <!-- Estado (Aprobado / Reprobado) -->
+                  <td class="table-td text-center whitespace-nowrap">
+                    {% if c.estado_resultado == 'APROBADO' %}
+                      <span class="badge badge-success text-xs px-2.5 py-0.5 font-bold">
+                        APROBADO
+                      </span>
+                    {% else %}
+                      <span class="badge badge-danger text-xs px-2.5 py-0.5 font-bold">
+                        REPROBADO
+                      </span>
+                    {% endif %}
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Pie de Tabla: Nota Aclaratoria Oficial -->
+      <div class="card-footer bg-gray-50/70 border-t border-gray-100 p-4">
+        <div class="flex items-start gap-2.5 text-xs text-gray-600">
+          <svg class="w-4 h-4 text-blue-700 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <div class="space-y-0.5">
+            <span class="font-bold text-gray-800 block">Aviso informativo institucional:</span>
+            <span>Esta pantalla corresponde a la Consulta SQL 1 del sistema académico y refleja exclusivamente calificaciones asentadas en actas en estado <strong>CERRADA</strong>. La emisión de certificaciones documentales con sello digital, firma de secretaría y validación QR corresponde al módulo de certificaciones oficiales.</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  {% endif %}
+
+</div>
+{% endblock %}

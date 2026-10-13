@@ -813,3 +813,102 @@ def delete_student_exceptional(
     else:
         with get_db_session() as session:
             _execute(session)
+
+
+def get_student_study_certification(
+    carne: str,
+    db_session: Session | None = None
+) -> dict[str, Any]:
+    """
+    Ejecuta la Consulta SQL 1 oficial (database/queries/01_certificacion_estudios.sql)
+    para generar la certificación de estudios de un estudiante a partir de su carné.
+
+    Requisito oficial:
+    'Obtener la certificación de estudios de un estudiante a partir de su carné,
+    mostrando código de asignatura, nombre del curso, ciclo en que lo cursó,
+    nota final y estado (Aprobado/Reprobado).'
+
+    Estrategia y Arquitectura:
+    - Normaliza el carné con strip().upper().
+    - Valida existencia del estudiante en ESTUDIANTE.
+    - Ejecuta de forma parametrizada la consulta oficial SQL 1 (JOINs estrictos con FKs).
+    - Filtra actas en estado 'CERRADA' para certificar exclusivamente notas oficiales definitivas.
+    - Trata correctamente nota_final igual a 0 (reprobación con 0 puntos sin falsy coercion).
+    - Preserva el ciclo de vida de sesiones de SQLAlchemy: no cierra sesiones externas.
+    - Retorna diccionario con datos del estudiante, cursos, totales y estado de búsqueda.
+    """
+    carne_norm = (carne or "").strip().upper()
+    session, should_close = _get_session(db_session)
+    try:
+        estudiante = get_student_by_carne(carne_norm, db_session=session)
+        if not estudiante:
+            return {
+                "encontrado": False,
+                "carne_buscado": carne_norm,
+                "estudiante": None,
+                "cursos": [],
+                "total_cursos": 0,
+                "total_aprobados": 0,
+                "total_reprobados": 0,
+            }
+
+        # Consulta SQL 1 oficial (database/queries/01_certificacion_estudios.sql)
+        query_sql = text("""
+            SELECT
+                c.codigo AS codigo_asignatura,
+                c.nombre AS nombre_curso,
+                p.anio,
+                p.ciclo,
+                da.nota_final,
+                da.estado_resultado
+            FROM ESTUDIANTE e
+            JOIN ASIGNACION a ON e.id_estudiante = a.id_estudiante
+            JOIN DETALLE_ACTA da ON a.id_asignacion = da.id_asignacion
+            JOIN ACTA_SECCION ac ON da.id_acta = ac.id_acta
+            JOIN SECCION s ON a.id_seccion = s.id_seccion
+            JOIN CURSO c ON s.id_curso = c.id_curso
+            JOIN PERIODO_ACADEMICO p ON s.id_periodo = p.id_periodo
+            WHERE e.carne = :p_carne
+              AND ac.estado = 'CERRADA'
+            ORDER BY p.anio ASC, p.ciclo ASC, c.codigo ASC
+        """)
+
+        rows = session.execute(query_sql, {"p_carne": carne_norm}).fetchall()
+
+        cursos = []
+        total_aprobados = 0
+        total_reprobados = 0
+
+        for r in rows:
+            # Nota final puede ser 0.0; comprobación estricta contra None
+            nota = float(r.nota_final) if r.nota_final is not None else 0.0
+            estado = str(r.estado_resultado).upper() if r.estado_resultado else "DESCONOCIDO"
+
+            if estado == "APROBADO":
+                total_aprobados += 1
+            else:
+                total_reprobados += 1
+
+            cursos.append({
+                "codigo_asignatura": r.codigo_asignatura,
+                "nombre_curso": r.nombre_curso,
+                "anio": int(r.anio),
+                "ciclo": str(r.ciclo),
+                "periodo_display": f"{r.anio} — Ciclo {r.ciclo}",
+                "nota_final": nota,
+                "estado_resultado": estado,
+            })
+
+        return {
+            "encontrado": True,
+            "carne_buscado": carne_norm,
+            "estudiante": estudiante,
+            "cursos": cursos,
+            "total_cursos": len(cursos),
+            "total_aprobados": total_aprobados,
+            "total_reprobados": total_reprobados,
+        }
+    finally:
+        if should_close:
+            session.close()
+

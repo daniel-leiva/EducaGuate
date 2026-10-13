@@ -82,6 +82,28 @@ def list_students_view():
     )
 
 
+@students_bp.get("/certificacion")
+def student_certification_view():
+    """
+    Pantalla interactiva de consulta de Certificación de Estudios por Carné (Consulta SQL 1).
+    GET sin parámetro 'carne': Despliega el formulario de búsqueda inicial.
+    GET ?carne=...: Ejecuta la consulta SQL 1 parametrizada y proyecta resultados oficiales.
+    Modo estrictamente de solo lectura.
+    """
+    carne_raw = request.args.get("carne")
+    carne = carne_raw.strip().upper() if carne_raw and carne_raw.strip() else None
+
+    result = None
+    if carne:
+        result = student_service.get_student_study_certification(carne)
+
+    return render_template(
+        "students/certification.html",
+        carne=carne or "",
+        result=result,
+    )
+
+
 @students_bp.get("/<int:id_estudiante>")
 def student_detail_view(id_estudiante: int):
     """

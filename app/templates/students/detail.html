@@ -7,6 +7,12 @@
 
 {% block page_actions %}
   <div class="flex flex-wrap items-center gap-2">
+    <a href="{{ url_for('students.student_certification_view', carne=student.carne) }}" class="btn btn-secondary btn-sm flex items-center gap-1.5">
+      <svg class="w-4 h-4 text-blue-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+      </svg>
+      <span>Certificación (C1)</span>
+    </a>
     <a href="{{ url_for('students.edit_student_view', id_estudiante=student.id_estudiante) }}" class="btn btn-primary btn-sm">
       Editar Expediente
     </a>
@@ -324,9 +330,14 @@
         </div>
 
         <!-- Tabla de Cursos Evaluados en Actas Cerradas -->
-        <h4 class="text-sm font-bold text-gray-900 mb-2 flex items-center gap-2">
-          <span>Calificaciones Oficiales (Actas Cerradas)</span>
-        </h4>
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <h4 class="text-sm font-bold text-gray-900 flex items-center gap-2">
+            <span>Calificaciones Oficiales (Actas Cerradas)</span>
+          </h4>
+          <a href="{{ url_for('students.student_certification_view', carne=student.carne) }}" class="text-xs text-blue-800 hover:text-blue-950 font-semibold underline flex items-center gap-1">
+            <span>Ver Certificación Oficial (C1) &rarr;</span>
+          </a>
+        </div>
 
         {% set total_evaluados = summary.cursos_aprobados|length + summary.cursos_reprobados|length %}
         {% if total_evaluados > 0 %}
