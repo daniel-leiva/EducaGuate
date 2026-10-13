@@ -1,8 +1,8 @@
 {% extends "base.html" %}
 
-{% block title %}Certificación de Estudios (Consulta 1){% endblock %}
+{% block title %}Certificación de Estudios{% endblock %}
 
-{% block page_title %}Certificación de Estudios — Consulta 1{% endblock %}
+{% block page_title %}Certificación de Estudios{% endblock %}
 {% block page_subtitle %}Historial oficial de asignaturas evaluadas en actas cerradas por carné estudiantil{% endblock %}
 
 {% block page_actions %}
@@ -80,23 +80,6 @@
       <p class="text-xs text-gray-600 max-w-md mx-auto mt-1 leading-relaxed">
         Ingrese el número de carné institucional para generar el reporte de asignaturas cursadas, ciclos lectivos, notas finales y estado oficial (Aprobado/Reprobado).
       </p>
-
-      <div class="mt-4 pt-4 border-t border-gray-200/60 max-w-lg mx-auto">
-        <span class="text-[11px] font-semibold text-gray-500 uppercase tracking-wider block mb-2">
-          Carnés sugeridos para prueba:
-        </span>
-        <div class="flex flex-wrap items-center justify-center gap-2">
-          <a href="{{ url_for('students.student_certification_view', carne='EG2025001') }}" class="badge badge-info hover:bg-blue-200 transition-colors cursor-pointer text-xs font-mono py-1 px-2.5">
-            EG2025001 (Aprobados)
-          </a>
-          <a href="{{ url_for('students.student_certification_view', carne='EG2025002') }}" class="badge badge-neutral hover:bg-gray-200 transition-colors cursor-pointer text-xs font-mono py-1 px-2.5">
-            EG2025002 (Mixto)
-          </a>
-          <a href="{{ url_for('students.student_certification_view', carne='EG2025003') }}" class="badge badge-danger hover:bg-rose-200 transition-colors cursor-pointer text-xs font-mono py-1 px-2.5">
-            EG2025003 (Reprobados)
-          </a>
-        </div>
-      </div>
     </div>
 
   <!-- ================================================================= -->
@@ -235,7 +218,7 @@
       </div>
     </div>
 
-    <!-- Tabla Oficial de Certificación de Estudios (Consulta 1) -->
+    <!-- Tabla Oficial de Certificación de Estudios -->
     <div class="card">
       <div class="card-header flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
         <div>
@@ -318,7 +301,7 @@
           </svg>
           <div class="space-y-0.5">
             <span class="font-bold text-gray-800 block">Aviso informativo institucional:</span>
-            <span>Esta pantalla corresponde a la Consulta SQL 1 del sistema académico y refleja exclusivamente calificaciones asentadas en actas en estado <strong>CERRADA</strong>. La emisión de certificaciones documentales con sello digital, firma de secretaría y validación QR corresponde al módulo de certificaciones oficiales.</span>
+            <span>Esta pantalla refleja el historial oficial de asignaturas evaluadas en actas en estado <strong>CERRADA</strong>. La emisión de certificaciones documentales con firma institucional, sello y validación digital corresponde al trámite administrativo de certificaciones oficiales.</span>
           </div>
         </div>
       </div>

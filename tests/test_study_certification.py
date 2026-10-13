@@ -164,7 +164,7 @@ class TestStudyCertification(unittest.TestCase):
         self.assertEqual(res.status_code, 200)
         html = res.get_data(as_text=True)
         self.assertIn("Certificación de Estudios", html)
-        self.assertIn("Consulta 1", html)
+        self.assertIn("Historial oficial", html)
         self.assertIn("name=\"carne\"", html)
         self.assertIn("Consultar Certificación", html)
         # Sin tabla de notas si no hay búsqueda
@@ -190,8 +190,8 @@ class TestStudyCertification(unittest.TestCase):
         html_nav = res_nav.get_data(as_text=True)
         self.assertIn("/estudiantes/certificacion", html_nav)
 
-        # B. Listado de estudiantes (index.html botón C1)
-        self.assertIn("Certificación de Estudios (C1)", html_nav)
+        # B. Listado de estudiantes (index.html botón Certificación de Estudios)
+        self.assertIn("Certificación de Estudios", html_nav)
 
         # C. Ficha de estudiante (detail.html botón C1 con precarga de carné)
         with self.app.app_context():

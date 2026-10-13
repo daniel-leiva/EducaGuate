@@ -1,262 +1,224 @@
 {% extends 'base.html' %}
 
 {% block title %}Inicio{% endblock %}
-{% block page_title %}Portal Institucional EducaGuate{% endblock %}
-{% block page_subtitle %}Sistema Académico y Campus Virtual — Bases de Datos I — Semana 4{% endblock %}
+{% block page_title %}Bienvenido a EducaGuate{% endblock %}
+{% block page_subtitle %}Sistema de Gestión Académica{% endblock %}
 
 {% block content %}
 <div class="space-y-8">
 
-  <!-- Tarjeta Hero de Bienvenida y Estado del Sistema -->
+  <!-- ================================================================= -->
+  <!-- SECCIÓN A: BIENVENIDA INSTITUCIONAL                               -->
+  <!-- ================================================================= -->
   <div class="card bg-linear-to-r from-blue-900 via-blue-800 to-indigo-900 text-white border-0 shadow-lg overflow-hidden relative">
     <div class="card-body p-8 relative z-10">
       <div class="max-w-3xl">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30 mb-4">
-          <span>Semana 4 &bull; Iteración 2</span>
-          <span>&bull;</span>
-          <span>Infraestructura Común & Tailwind CSS v4</span>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 mb-4">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span>Plataforma Institucional Activa</span>
         </div>
         <h2 class="text-3xl font-extrabold tracking-tight text-white mb-3">
-          Sistema de Diseño Oficial EducaGuate
+          Bienvenido a EducaGuate
         </h2>
         <p class="text-blue-100 text-base leading-relaxed mb-6">
-          Se ha configurado exitosamente la arquitectura frontend basada en <strong>Tailwind CSS v4</strong> con compilación local. Las plantillas Jinja2 cuentan con un sistema de componentes visuales homogéneo para los cinco grupos funcionales CRUD y las cinco pantallas analíticas SQL.
+          Plataforma integral para la administración de registros académicos, programas de estudio, matrículas, calificaciones y certificaciones estudiantiles.
         </p>
         <div class="flex flex-wrap items-center gap-3">
-          <a href="{{ url_for('main.health_db') }}" class="btn btn-primary bg-white text-blue-900 hover:bg-blue-50 focus:ring-white">
-            Verificar Conexión Oracle
+          <a href="{{ url_for('students.list_students_view') }}" class="btn btn-primary bg-white text-blue-900 hover:bg-blue-50 focus:ring-white">
+            Gestionar Estudiantes
           </a>
-          <button type="button" onclick="openConfirmationModal({title: 'Demostración de Diálogo', message: 'Este es el componente oficial de confirmación modal para operaciones sensibles del sistema.', confirmText: 'Entendido'})" class="btn bg-blue-700/60 text-white hover:bg-blue-700 border border-blue-600/50">
-            Probar Modal UI
-          </button>
+          <a href="{{ url_for('students.student_certification_view') }}" class="btn bg-blue-700/60 text-white hover:bg-blue-700 border border-blue-600/50">
+            Consultar Certificación
+          </a>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Resumen de Módulos Planificados en Semana 4 -->
+  <!-- ================================================================= -->
+  <!-- SECCIÓN B: ACCESOS PRINCIPALES                                    -->
+  <!-- ================================================================= -->
   <div>
     <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
       <svg class="w-5 h-5 text-blue-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
       </svg>
-      <span>Módulos del Sistema Académico</span>
+      <span>Accesos Principales</span>
     </h3>
 
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-      <!-- Módulo 1 -->
-      <div class="card hover:shadow-md transition-shadow">
-        <div class="card-body">
-          <div class="flex items-center justify-between mb-3">
-            <span class="badge badge-info">Grupo 1</span>
-            <span class="badge badge-warning">Próxima Iteración</span>
-          </div>
-          <h4 class="text-base font-bold text-gray-900 mb-1">Estudiantes & Carreras</h4>
-          <p class="text-xs text-gray-600 mb-4">
-            Gestión de estudiantes, DPI, carnés, planes de estudio y vinculación de pensum activo.
-          </p>
-          <div class="text-xs font-semibold text-blue-800">Tablas: ESTUDIANTE, CARRERA_PROGRAMA, PENSUM, ESTUDIANTE_PENSUM</div>
-        </div>
-      </div>
 
-      <!-- Módulo 5 (Finanzas y Certificaciones) -->
-      <div class="card hover:shadow-md transition-shadow">
+      <!-- Estudiantes -->
+      <a href="{{ url_for('students.list_students_view') }}" class="card hover:shadow-md transition-shadow group">
         <div class="card-body">
-          <div class="flex items-center justify-between mb-3">
-            <span class="badge badge-info">Grupo 5</span>
-            <span class="badge badge-warning">Próxima Iteración</span>
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-800 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+              </svg>
+            </div>
+            <div>
+              <h4 class="text-base font-bold text-gray-900 group-hover:text-blue-800 transition-colors">Estudiantes</h4>
+              <p class="text-xs text-gray-500">Expedientes y matrículas</p>
+            </div>
           </div>
-          <h4 class="text-base font-bold text-gray-900 mb-1">Finanzas & Certificaciones</h4>
-          <p class="text-xs text-gray-600 mb-4">
-            Emisión de cuotas, registro de pagos, motor de solvencia académica y emisión de diplomas.
+          <p class="text-xs text-gray-600 leading-relaxed">
+            Administre el catálogo institucional de estudiantes, consulte expedientes individuales, gestione estados académicos y retiros de matrícula.
           </p>
-          <div class="text-xs font-semibold text-blue-800">Tablas: CUOTA, PAGO, CERTIFICACION</div>
         </div>
-      </div>
+      </a>
 
-      <!-- Módulo 2 -->
-      <div class="card hover:shadow-md transition-shadow">
+      <!-- Carreras y Programas -->
+      <a href="{{ url_for('careers.list_careers_view') }}" class="card hover:shadow-md transition-shadow group">
         <div class="card-body">
-          <div class="flex items-center justify-between mb-3">
-            <span class="badge badge-neutral">Grupo 2</span>
-            <span class="badge badge-neutral">Fase Posterior</span>
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+              </svg>
+            </div>
+            <div>
+              <h4 class="text-base font-bold text-gray-900 group-hover:text-emerald-800 transition-colors">Carreras y Programas</h4>
+              <p class="text-xs text-gray-500">Oferta y planes curriculares</p>
+            </div>
           </div>
-          <h4 class="text-base font-bold text-gray-900 mb-1">Cursos & Pensums</h4>
-          <p class="text-xs text-gray-600 mb-4">
-            Catálogo de asignaturas, créditos teóricos/prácticos y grafo de prerrequisitos.
+          <p class="text-xs text-gray-600 leading-relaxed">
+            Consulte y administre la oferta de carreras técnicas, diplomados y planes de estudio institucionales vigentes.
           </p>
-          <div class="text-xs font-semibold text-gray-500">Tablas: CURSO, PENSUM_CURSO, PRERREQUISITO</div>
         </div>
-      </div>
+      </a>
 
-      <!-- Módulo 3 -->
-      <div class="card hover:shadow-md transition-shadow">
+      <!-- Certificación de Estudios -->
+      <a href="{{ url_for('students.student_certification_view') }}" class="card hover:shadow-md transition-shadow group border-blue-200 bg-blue-50/20">
         <div class="card-body">
-          <div class="flex items-center justify-between mb-3">
-            <span class="badge badge-neutral">Grupo 3</span>
-            <span class="badge badge-neutral">Fase Posterior</span>
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+            </div>
+            <div>
+              <h4 class="text-base font-bold text-gray-900 group-hover:text-amber-800 transition-colors">Certificación de Estudios</h4>
+              <p class="text-xs text-gray-500">Historial oficial por carné</p>
+            </div>
           </div>
-          <h4 class="text-base font-bold text-gray-900 mb-1">Programación & Asignaciones</h4>
-          <p class="text-xs text-gray-600 mb-4">
-            Asignación docente, aulas, horarios y ejecución del procedimiento almacenado transaccional.
+          <p class="text-xs text-gray-600 leading-relaxed">
+            Consulte el historial oficial de asignaturas cursadas, ciclos lectivos, notas finales y resultado académico a partir del carné del estudiante.
           </p>
-          <div class="text-xs font-semibold text-gray-500">SP: sp_ProcesarAsignacionEstudiante</div>
         </div>
-      </div>
+      </a>
 
-      <!-- Módulo 4 -->
-      <div class="card hover:shadow-md transition-shadow">
-        <div class="card-body">
-          <div class="flex items-center justify-between mb-3">
-            <span class="badge badge-neutral">Grupo 4</span>
-            <span class="badge badge-neutral">Fase Posterior</span>
-          </div>
-          <h4 class="text-base font-bold text-gray-900 mb-1">Evaluación & Actas</h4>
-          <p class="text-xs text-gray-600 mb-4">
-            Actividades evaluativas, notas parciales, asistencia diaria y cierre definitivo de actas.
-          </p>
-          <div class="text-xs font-semibold text-gray-500">Triggers: 5, 6, 7 y 8 (Inmutabilidad)</div>
-        </div>
-      </div>
-
-      <!-- Reportes SQL -->
-      <div class="card hover:shadow-md transition-shadow border-blue-200 bg-blue-50/20">
-        <div class="card-body">
-          <div class="flex items-center justify-between mb-3">
-            <span class="badge badge-info">Consultas</span>
-            <span class="badge badge-neutral">Fase Posterior</span>
-          </div>
-          <h4 class="text-base font-bold text-gray-900 mb-1">Reportes Analíticos SQL</h4>
-          <p class="text-xs text-gray-600 mb-4">
-            Cinco pantallas de visualización analítica oficial (C1, C2, C3, C7 y C9).
-          </p>
-          <div class="text-xs font-semibold text-blue-900">Scripts: database/queries/*.sql</div>
-        </div>
-      </div>
     </div>
   </div>
 
-  <!-- SHOWCASE INTERACTIVO DEL SISTEMA DE DISEÑO TAILWIND V4 -->
+  <!-- ================================================================= -->
+  <!-- SECCIÓN C: SERVICIOS ACADÉMICOS INSTITUCIONALES                   -->
+  <!-- ================================================================= -->
   <div class="border-t border-gray-200 pt-8">
-    <div class="mb-6">
-      <h3 class="text-xl font-bold text-gray-900 flex items-center gap-2">
-        <span class="w-3 h-3 rounded-full bg-blue-800"></span>
-        <span>Muestrario de Componentes UI (Design System Showcase)</span>
+    <div class="mb-4">
+      <h3 class="text-lg font-bold text-gray-900 flex items-center gap-2">
+        <svg class="w-5 h-5 text-blue-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+        </svg>
+        <span>Módulos y Servicios del Sistema Académico</span>
       </h3>
-      <p class="text-sm text-gray-500 mt-1">
-        Validación técnica interactiva de los estilos compilados mediante Tailwind CSS v4 para la infraestructura común.
+      <p class="text-xs text-gray-500 mt-1">
+        Relación de herramientas operativas habilitadas para la gestión académica institucional.
       </p>
     </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-      
-      <!-- 1. Botones y Badges -->
-      <div class="card">
-        <div class="card-header">
-          <h4 class="font-bold text-sm text-gray-800">Botones e Insignias de Estado</h4>
-          <span class="text-xs text-gray-500 font-mono">Tailwind v4 Utilities</span>
-        </div>
-        <div class="card-body space-y-5">
-          <div>
-            <label class="form-label text-xs uppercase tracking-wider text-gray-500">Variantes de Botones (.btn-*)</label>
-            <div class="flex flex-wrap gap-2 mt-2">
-              <button type="button" class="btn btn-primary">Primario (.btn-primary)</button>
-              <button type="button" class="btn btn-secondary">Secundario</button>
-              <button type="button" class="btn btn-success">Éxito</button>
-              <button type="button" class="btn btn-danger">Peligro</button>
-              <button type="button" class="btn btn-warning">Advertencia</button>
-              <button type="button" class="btn btn-primary btn-sm">Pequeño (.btn-sm)</button>
-            </div>
-          </div>
-
-          <div class="border-t border-gray-100 pt-4">
-            <label class="form-label text-xs uppercase tracking-wider text-gray-500">Estados de Negocio Oracle (.badge-*)</label>
-            <div class="flex flex-wrap gap-2 mt-2">
-              <span class="badge badge-success">ACTIVO / VIGENTE / PAGADA</span>
-              <span class="badge badge-info">EMITIDA / ABIERTA</span>
-              <span class="badge badge-warning">PENDIENTE / PLANIFICADA</span>
-              <span class="badge badge-danger">INACTIVO / ANULADA / REPROBADO</span>
-              <span class="badge badge-neutral">RETIRADO / CERRADA</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 2. Formularios -->
-      <div class="card">
-        <div class="card-header">
-          <h4 class="font-bold text-sm text-gray-800">Controles de Formulario Institucionales</h4>
-          <span class="text-xs text-gray-500 font-mono">.form-input & .form-select</span>
-        </div>
-        <div class="card-body space-y-4">
-          <div>
-            <label class="form-label">Número de Carné Institucional</label>
-            <input type="text" class="form-input" placeholder="Ej. EG2025001" value="EG2025001" readonly>
-            <p class="form-hint">Formato único institucional de estudiante.</p>
-          </div>
-          <div>
-            <label class="form-label">Carrera / Programa</label>
-            <select class="form-select">
-              <option selected>Técnico en Desarrollo de Software (TEC-SIS)</option>
-              <option>Diplomado en Bases de Datos (DIP-BD)</option>
-            </select>
-          </div>
-        </div>
-      </div>
-
-    </div>
-
-    <!-- 3. Tabla de Datos -->
-    <div class="card mt-8">
-      <div class="card-header">
-        <h4 class="font-bold text-sm text-gray-800">Estilos de Tablas de Datos (.table-base)</h4>
-        <span class="text-xs text-gray-500 font-mono">26 Tablas Compatibles</span>
-      </div>
+    <div class="card overflow-hidden">
       <div class="table-container border-0 rounded-none">
         <table class="table-base">
           <thead>
             <tr>
-              <th class="table-th">Carné</th>
-              <th class="table-th">Nombre Completo</th>
-              <th class="table-th">Carrera</th>
-              <th class="table-th">Estado Pensum</th>
-              <th class="table-th">Solvencia</th>
-              <th class="table-th text-right">Acciones</th>
+              <th scope="col" class="table-th">Módulo</th>
+              <th scope="col" class="table-th">Descripción Operativa</th>
+              <th scope="col" class="table-th text-center">Estado</th>
+              <th scope="col" class="table-th text-right">Acción</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-gray-100">
             <tr class="table-tr-hover">
-              <td class="table-td font-mono font-medium text-blue-900">EG2025001</td>
-              <td class="table-td font-semibold">Ana Lucía López Pérez</td>
-              <td class="table-td">Técnico en Software</td>
-              <td class="table-td"><span class="badge badge-success">ACTIVO</span></td>
-              <td class="table-td"><span class="badge badge-danger">INSOLVENTE</span></td>
+              <td class="table-td font-semibold text-blue-900">
+                <div class="flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-blue-600"></span>
+                  <span>Estudiantes</span>
+                </div>
+              </td>
+              <td class="table-td text-gray-600 text-xs">
+                Administración de expedientes, matrículas iniciales, retiros académicos y validación de solvencia.
+              </td>
+              <td class="table-td text-center">
+                <span class="badge badge-success">ACTIVO</span>
+              </td>
               <td class="table-td text-right">
-                <button type="button" class="btn btn-secondary btn-sm">Ver Detalle</button>
+                <a href="{{ url_for('students.list_students_view') }}" class="btn btn-secondary btn-sm">
+                  Acceder &rarr;
+                </a>
               </td>
             </tr>
             <tr class="table-tr-hover">
-              <td class="table-td font-mono font-medium text-blue-900">EG2025004</td>
-              <td class="table-td font-semibold">Diego Alejandro Pérez Soto</td>
-              <td class="table-td">Técnico en Software</td>
-              <td class="table-td"><span class="badge badge-success">ACTIVO</span></td>
-              <td class="table-td"><span class="badge badge-success">SOLVENTE</span></td>
+              <td class="table-td font-semibold text-blue-900">
+                <div class="flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+                  <span>Carreras y Programas</span>
+                </div>
+              </td>
+              <td class="table-td text-gray-600 text-xs">
+                Catálogo de carreras técnicas, diplomados, planes de estudio vigentes y control de estado institucional.
+              </td>
+              <td class="table-td text-center">
+                <span class="badge badge-success">ACTIVO</span>
+              </td>
               <td class="table-td text-right">
-                <button type="button" class="btn btn-secondary btn-sm">Ver Detalle</button>
+                <a href="{{ url_for('careers.list_careers_view') }}" class="btn btn-secondary btn-sm">
+                  Acceder &rarr;
+                </a>
+              </td>
+            </tr>
+            <tr class="table-tr-hover">
+              <td class="table-td font-semibold text-blue-900">
+                <div class="flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-amber-600"></span>
+                  <span>Certificación de Estudios</span>
+                </div>
+              </td>
+              <td class="table-td text-gray-600 text-xs">
+                Consulta y emisión del historial de cursos aprobados y reprobados con notas oficiales de actas cerradas.
+              </td>
+              <td class="table-td text-center">
+                <span class="badge badge-success">ACTIVO</span>
+              </td>
+              <td class="table-td text-right">
+                <a href="{{ url_for('students.student_certification_view') }}" class="btn btn-primary btn-sm">
+                  Consultar &rarr;
+                </a>
               </td>
             </tr>
           </tbody>
         </table>
       </div>
-      <div class="card-footer flex items-center justify-between">
-        <span class="text-xs text-gray-500">Mostrando 2 registros de muestra en el diseño base.</span>
-        <div class="flex gap-2">
-          <span class="btn btn-secondary btn-sm opacity-50">&larr; Anterior</span>
-          <span class="btn btn-secondary btn-sm opacity-50">Siguiente &rarr;</span>
+    </div>
+  </div>
+
+  <!-- ================================================================= -->
+  <!-- SECCIÓN D: INFORMACIÓN INSTITUCIONAL                              -->
+  <!-- ================================================================= -->
+  <div class="border-t border-gray-200 pt-8">
+    <div class="card bg-gray-50/50 border-dashed border-2 border-gray-200">
+      <div class="card-body p-6 text-center max-w-2xl mx-auto">
+        <div class="w-12 h-12 mx-auto rounded-2xl bg-blue-100 text-blue-900 flex items-center justify-center mb-3">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
         </div>
+        <h3 class="text-base font-bold text-gray-900 mb-2">Acerca de EducaGuate</h3>
+        <p class="text-xs text-gray-600 leading-relaxed">
+          EducaGuate es el sistema institucional diseñado para centralizar la administración académica de programas educativos, registros estudiantiles, matrículas, evaluaciones y certificaciones. Su objetivo es facilitar la operación académica mediante procesos digitales trazables y seguros que garanticen la integridad de los registros oficiales.
+        </p>
       </div>
     </div>
-
   </div>
 
 </div>

@@ -13,15 +13,15 @@
     <div>
       <h2 class="text-2xl font-bold text-gray-900 tracking-tight">Error Inesperado del Servidor</h2>
       <p class="text-sm text-gray-500 mt-2 leading-relaxed">
-        {{ mensaje or "Ha ocurrido una anomalía durante el procesamiento. Si la operación involucraba a la base de datos Oracle, la transacción fue revertida de forma segura." }}
+        {{ mensaje or "Ha ocurrido una anomalía durante el procesamiento. La transacción ha sido revertida de forma segura para preservar la integridad de los datos." }}
       </p>
     </div>
     <div class="pt-4 flex justify-center gap-3">
       <a href="{{ url_for('main.inicio') }}" class="btn btn-primary">
         &larr; Volver al Inicio
       </a>
-      <a href="{{ url_for('main.health_db') }}" class="btn btn-secondary">
-        Verificar Estado de BD
+      <a href="javascript:history.back()" class="btn btn-secondary">
+        Regresar
       </a>
     </div>
   </div>

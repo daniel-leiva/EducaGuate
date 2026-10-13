@@ -54,7 +54,7 @@
             Tipo de Programa Académico <span class="text-rose-500">*</span>
           </label>
           {{ form.tipo(id="tipo", class="form-select" ~ (" border-rose-500 focus:border-rose-500 focus:ring-rose-500" if form.tipo.errors else ""), required=true) }}
-          <span class="form-hint">Valores restringidos por el catálogo oficial de Oracle.</span>
+          <span class="form-hint">Clasificación académica oficial.</span>
           {% for error in form.tipo.errors %}
             <p class="form-error">{{ error }}</p>
           {% endfor %}
