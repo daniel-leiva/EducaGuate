@@ -37,6 +37,19 @@ CHECK_CONSTRAINT_MESSAGES = {
     "CK_SECCION_CUPO": "El cupo máximo debe ser mayor a cero y el disponible no puede excederlo.",
 }
 
+# Mapeo de restricciones FOREIGN KEY conocidas a mensajes comprensibles (ORA-02292)
+FK_CONSTRAINT_MESSAGES = {
+    "FK_ESTUDIANTE_PENSUM_ESTUDIANTE": "No se puede eliminar el estudiante porque posee matrículas académicas registradas.",
+    "FK_EQUIV_ESTUDIANTE": "No se puede eliminar el estudiante porque posee cursos reconocidos por equivalencia.",
+    "FK_INTENTO_ESTUDIANTE": "No se puede eliminar el estudiante porque posee intentos de asignación registrados.",
+    "FK_ASIGNACION_ESTUDIANTE": "No se puede eliminar el estudiante porque posee asignaciones académicas vinculadas.",
+    "FK_CUOTA_ESTUDIANTE": "No se puede eliminar el estudiante porque posee cuotas o movimientos financieros vinculados.",
+    "FK_CERTIFICACION_ESTUDIANTE": "No se puede eliminar el estudiante porque posee certificaciones oficiales emitidas.",
+    "FK_PENSUM_PROGRAMA": "No se puede eliminar la carrera porque posee versiones de pensum asociadas.",
+    "FK_ESTUDIANTE_PENSUM_PENSUM": "No se puede eliminar el pensum porque posee estudiantes adscritos.",
+    "FK_PENSUM_CURSO_PENSUM": "No se puede eliminar el pensum porque posee cursos en su malla curricular.",
+}
+
 # Mapeo de errores de negocio ORA-20xxx generados por triggers PL/SQL oficiales
 TRIGGER_BUSINESS_MESSAGES = {
     "20001": "La asignación debe corresponder a un intento ACEPTADO del mismo estudiante y sección.",
@@ -96,9 +109,13 @@ def register_error_handlers(app):
                     mensaje = desc
                     break
             else:
-                # 3. Comprobar Foreign Keys
+                # 3. Comprobar Foreign Keys específicas (ORA-02292)
                 if "ORA-02292" in error_text:
                     mensaje = "No es posible eliminar o alterar este registro porque cuenta con operaciones o historial asociado en el sistema."
+                    for fk_name, fk_desc in FK_CONSTRAINT_MESSAGES.items():
+                        if fk_name in error_text:
+                            mensaje = f"No es posible eliminar o alterar este registro. {fk_desc}"
+                            break
                 elif "ORA-02291" in error_text:
                     mensaje = "El registro padre referenciado no existe en el sistema."
 

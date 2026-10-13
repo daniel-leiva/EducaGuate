@@ -6,10 +6,30 @@
 {% block page_subtitle %}Código Oficial: {{ career.codigo }} &bull; Nivel: {{ career.tipo.replace('_', ' ') }}{% endblock %}
 
 {% block page_actions %}
-  <div class="flex items-center gap-2">
+  <div class="flex flex-wrap items-center gap-2">
     <a href="{{ url_for('careers.edit_career_view', id_programa=career.id_programa) }}" class="btn btn-primary btn-sm">
       Editar Carrera
     </a>
+    {% if career.estado == 'ACTIVO' %}
+      <form method="POST" action="{{ url_for('careers.deactivate_career_view', id_programa=career.id_programa) }}" class="inline" onsubmit="return confirm('¿Está seguro de inactivar esta carrera? Se suspenderán nuevas admisiones.');">
+        {{ status_form.csrf_token }}
+        <button type="submit" class="btn btn-warning btn-sm">
+          Inactivar Carrera
+        </button>
+      </form>
+    {% else %}
+      <form method="POST" action="{{ url_for('careers.activate_career_view', id_programa=career.id_programa) }}" class="inline" onsubmit="return confirm('¿Está seguro de reactivar esta carrera para admisiones?');">
+        {{ status_form.csrf_token }}
+        <button type="submit" class="btn btn-success btn-sm">
+          Reactivar Carrera
+        </button>
+      </form>
+    {% endif %}
+    {% if can_delete %}
+      <button type="button" onclick="document.getElementById('modal-delete-career').showModal()" class="btn btn-danger btn-sm">
+        Eliminar Carrera
+      </button>
+    {% endif %}
     <a href="{{ url_for('students.list_students_view', id_programa=career.id_programa) }}" class="btn btn-secondary btn-sm">
       Ver Estudiantes Inscritos &rarr;
     </a>
@@ -53,6 +73,36 @@
       </dl>
     </div>
   </div>
+
+  {% if not can_delete and delete_reason %}
+  <!-- Panel Informativo: Eliminación Excepcional Bloqueada por Integridad del Catálogo -->
+  <div id="panel-eliminacion-bloqueada" class="alert alert-warning border border-amber-200 bg-amber-50 text-amber-900 rounded-2xl p-5 shadow-sm" role="region" aria-label="Motivos de bloqueo de eliminación excepcional de carrera">
+    <div class="flex items-start gap-3.5 w-full">
+      <div class="w-9 h-9 rounded-xl bg-amber-100 border border-amber-300 text-amber-800 flex items-center justify-center shrink-0 mt-0.5">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+        </svg>
+      </div>
+      <div class="space-y-2 flex-1">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-sm font-bold text-amber-950 flex items-center gap-2">
+            <span>Eliminación Excepcional No Disponible</span>
+          </h3>
+          <span class="badge badge-warning text-[11px] font-semibold">Integridad Curricular Protegida</span>
+        </div>
+        <p class="text-xs text-amber-900 leading-relaxed font-medium">
+          Esta carrera no puede ser eliminada físicamente del catálogo institucional debido a que posee restricciones de integridad:
+        </p>
+        <div class="bg-amber-100/70 border border-amber-200 rounded-xl p-3 text-xs text-amber-950 font-semibold">
+          {{ delete_reason }}
+        </div>
+        <p class="text-[11px] text-amber-800 pt-1 border-t border-amber-200/80">
+          La eliminación física está restringida estrictamente a carreras creadas por error sin versiones de pensum registradas. Para suspender nuevas admisiones conservando el historial curricular, utilice la opción <strong>Inactivar Carrera</strong>.
+        </p>
+      </div>
+    </div>
+  </div>
+  {% endif %}
 
   <!-- Catálogo de Versiones de Pensum -->
   <div class="card">
@@ -120,6 +170,51 @@
       {% endif %}
     </div>
   </div>
+
+  {% if can_delete %}
+  <!-- Modal Accesible para Eliminación Excepcional de Carrera -->
+  <dialog id="modal-delete-career" class="rounded-2xl p-0 backdrop:bg-gray-900/50 shadow-2xl max-w-md w-full border border-gray-200">
+    <div class="p-6 space-y-4">
+      <div class="flex items-center gap-3 text-rose-600">
+        <div class="w-10 h-10 rounded-full bg-rose-100 flex items-center justify-center shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>
+        </div>
+        <div>
+          <h3 class="text-base font-bold text-gray-900">Eliminación Excepcional</h3>
+          <p class="text-xs text-gray-500">Carrera: {{ career.codigo }}</p>
+        </div>
+      </div>
+
+      <p class="text-sm text-gray-700 leading-relaxed">
+        Esta acción eliminará físicamente la carrera <strong>{{ career.nombre }}</strong> del catálogo institucional. Esta operación solo es válida para programas creados por error sin versiones de pensum.
+      </p>
+
+      <form method="POST" action="{{ url_for('careers.delete_career_view', id_programa=career.id_programa) }}" class="space-y-4">
+        {{ delete_form.csrf_token }}
+
+        <div class="bg-rose-50 border border-rose-200 rounded-xl p-3">
+          <label class="flex items-start gap-2.5 cursor-pointer">
+            {{ delete_form.confirmar_eliminacion(class="mt-1 rounded text-rose-600 focus:ring-rose-500") }}
+            <span class="text-xs font-medium text-rose-900">
+              {{ delete_form.confirmar_eliminacion.label.text }}
+            </span>
+          </label>
+        </div>
+
+        <div class="flex items-center justify-end gap-3 pt-2">
+          <button type="button" onclick="document.getElementById('modal-delete-career').close()" class="btn btn-secondary btn-sm">
+            Cancelar
+          </button>
+          <button type="submit" class="btn btn-danger btn-sm">
+            Confirmar Eliminación
+          </button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+  {% endif %}
 
 </div>
 {% endblock %}

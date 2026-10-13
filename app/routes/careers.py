@@ -1,6 +1,11 @@
 from flask import Blueprint, render_template, request, abort, redirect, url_for, flash
 from app.services import career_service
-from app.forms import CareerCreateForm, CareerEditForm
+from app.forms import (
+    CareerCreateForm,
+    CareerEditForm,
+    CareerStatusForm,
+    CareerDeleteForm,
+)
 
 careers_bp = Blueprint("careers", __name__)
 
@@ -81,11 +86,19 @@ def career_detail_view(id_programa: int):
         abort(404)
 
     pensums = career_service.get_career_curricula(id_programa, include_inactive=True)
+    can_delete, delete_reason = career_service.check_career_deletability(id_programa)
+
+    status_form = CareerStatusForm()
+    delete_form = CareerDeleteForm()
 
     return render_template(
         "careers/detail.html",
         career=career,
-        pensums=pensums
+        pensums=pensums,
+        can_delete=can_delete,
+        delete_reason=delete_reason,
+        status_form=status_form,
+        delete_form=delete_form,
     )
 
 
@@ -149,3 +162,82 @@ def edit_career_view(id_programa: int):
 
     status_code = 422 if request.method == "POST" and form.errors else 200
     return render_template("careers/edit.html", form=form, career=career), status_code
+
+
+@careers_bp.post("/<int:id_programa>/inactivar")
+def deactivate_career_view(id_programa: int):
+    """Inactiva una carrera activa. Protegido con CSRF."""
+    career = career_service.get_career_by_id(id_programa)
+    if career is None:
+        abort(404)
+
+    form = CareerStatusForm()
+    if not form.validate_on_submit():
+        flash("Solicitud inválida o token CSRF ausente.", "danger")
+        return redirect(url_for("careers.career_detail_view", id_programa=id_programa))
+
+    try:
+        career_service.deactivate_career(id_programa)
+        flash("Carrera inactivada exitosamente. Se han suspendido nuevas admisiones.", "success")
+    except ValueError as err:
+        flash(str(err), "danger")
+
+    return redirect(url_for("careers.career_detail_view", id_programa=id_programa))
+
+
+@careers_bp.post("/<int:id_programa>/reactivar")
+def activate_career_view(id_programa: int):
+    """Reactiva una carrera inactiva. Protegido con CSRF."""
+    career = career_service.get_career_by_id(id_programa)
+    if career is None:
+        abort(404)
+
+    form = CareerStatusForm()
+    if not form.validate_on_submit():
+        flash("Solicitud inválida o token CSRF ausente.", "danger")
+        return redirect(url_for("careers.career_detail_view", id_programa=id_programa))
+
+    try:
+        career_service.activate_career(id_programa)
+        flash("Carrera reactivada exitosamente para admisiones.", "success")
+    except ValueError as err:
+        flash(str(err), "danger")
+
+    return redirect(url_for("careers.career_detail_view", id_programa=id_programa))
+
+
+@careers_bp.post("/<int:id_programa>/eliminar")
+def delete_career_view(id_programa: int):
+    """Eliminación física excepcional de una carrera sin pensums. Protegido con CSRF y confirmación."""
+    career = career_service.get_career_by_id(id_programa)
+    if career is None:
+        abort(404)
+
+    form = CareerDeleteForm()
+    if not form.validate_on_submit():
+        err_msg = (
+            form.confirmar_eliminacion.errors[0]
+            if form.confirmar_eliminacion.errors
+            else "Debe confirmar la eliminación de la carrera."
+        )
+        flash(err_msg, "danger")
+        pensums = career_service.get_career_curricula(id_programa)
+        can_delete, delete_reason = career_service.check_career_deletability(id_programa)
+        status_form = CareerStatusForm()
+        return render_template(
+            "careers/detail.html",
+            career=career,
+            pensums=pensums,
+            can_delete=can_delete,
+            delete_reason=delete_reason,
+            status_form=status_form,
+            delete_form=form,
+        ), 422
+
+    try:
+        career_service.delete_career_exceptional(id_programa)
+        flash("Carrera eliminada exitosamente del catálogo institucional.", "success")
+        return redirect(url_for("careers.list_careers_view"))
+    except ValueError as err:
+        flash(str(err), "danger")
+        return redirect(url_for("careers.career_detail_view", id_programa=id_programa))

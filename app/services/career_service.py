@@ -317,3 +317,117 @@ def update_career(id_programa: int, data: dict[str, Any], db_session: Session | 
     else:
         with get_db_session() as session:
             return _execute(session)
+
+
+def deactivate_career(id_programa: int, db_session: Session | None = None) -> None:
+    """
+    Inactiva una carrera existente (estado 'ACTIVO' -> 'INACTIVO').
+    Bloquea nuevas admisiones de estudiantes sin alterar pensums ni matrículas previas.
+    """
+    def _execute(session: Session) -> None:
+        stmt = (
+            select(CarreraPrograma)
+            .where(CarreraPrograma.id_programa == id_programa)
+            .with_for_update()
+        )
+        carrera = session.scalar(stmt)
+        if carrera is None:
+            raise ValueError(f"La carrera con ID {id_programa} no existe en el sistema.")
+
+        if carrera.estado == "INACTIVO":
+            raise ValueError(f"La carrera '{carrera.codigo}' ya se encuentra inactiva.")
+
+        carrera.estado = "INACTIVO"
+        session.flush()
+
+    if db_session is not None:
+        _execute(db_session)
+    else:
+        with get_db_session() as session:
+            _execute(session)
+
+
+def activate_career(id_programa: int, db_session: Session | None = None) -> None:
+    """
+    Reactiva una carrera existente (estado 'INACTIVO' -> 'ACTIVO').
+    Habilita nuevamente la admisión de estudiantes si cuenta con pensums vigentes.
+    """
+    def _execute(session: Session) -> None:
+        stmt = (
+            select(CarreraPrograma)
+            .where(CarreraPrograma.id_programa == id_programa)
+            .with_for_update()
+        )
+        carrera = session.scalar(stmt)
+        if carrera is None:
+            raise ValueError(f"La carrera con ID {id_programa} no existe en el sistema.")
+
+        if carrera.estado == "ACTIVO":
+            raise ValueError(f"La carrera '{carrera.codigo}' ya se encuentra activa.")
+
+        carrera.estado = "ACTIVO"
+        session.flush()
+
+    if db_session is not None:
+        _execute(db_session)
+    else:
+        with get_db_session() as session:
+            _execute(session)
+
+
+def check_career_deletability(id_programa: int, db_session: Session | None = None) -> tuple[bool, str | None]:
+    """
+    Evalúa si una carrera es elegible para eliminación física excepcional.
+    Solo es permitida si la carrera no posee pensums asociados (COUNT(PENSUM) == 0).
+    Retorna (True, None) si es elegible, o (False, motivo_bloqueo) si no lo es.
+    """
+    session, should_close = _get_session(db_session)
+    try:
+        carrera = session.get(CarreraPrograma, id_programa)
+        if carrera is None:
+            raise ValueError(f"La carrera con ID {id_programa} no existe en el sistema.")
+
+        pensum_count = session.scalar(
+            select(func.count(Pensum.id_pensum)).where(Pensum.id_programa == id_programa)
+        ) or 0
+
+        if pensum_count > 0:
+            return (
+                False,
+                f"La carrera '{carrera.codigo}' posee {pensum_count} versión(es) de pensum asociada(s). "
+                f"Para suspender nuevas admisiones, utilice la opción Inactivar Carrera.",
+            )
+
+        return True, None
+    finally:
+        if should_close:
+            session.close()
+
+
+def delete_career_exceptional(id_programa: int, db_session: Session | None = None) -> None:
+    """
+    Elimina físicamente una carrera creada por error que no posee pensums ni dependencias.
+    Revalida las condiciones dentro de la transacción bajo bloqueo pesimista.
+    """
+    def _execute(session: Session) -> None:
+        stmt = (
+            select(CarreraPrograma)
+            .where(CarreraPrograma.id_programa == id_programa)
+            .with_for_update()
+        )
+        carrera = session.scalar(stmt)
+        if carrera is None:
+            raise ValueError(f"La carrera con ID {id_programa} no existe en el sistema.")
+
+        can_delete, reason = check_career_deletability(id_programa, db_session=session)
+        if not can_delete:
+            raise ValueError(reason)
+
+        session.delete(carrera)
+        session.flush()
+
+    if db_session is not None:
+        _execute(db_session)
+    else:
+        with get_db_session() as session:
+            _execute(session)

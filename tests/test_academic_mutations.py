@@ -68,7 +68,15 @@ class TestAcademicMutationsOracle(unittest.TestCase):
 
         # 4. Poblar datos base necesarios para las pruebas en el esquema EDUCA_TEST
         with cls.TestSession() as session:
-            # Limpiar datos previos si existieran
+            # Limpiar datos previos si existieran respetando el orden de FK
+            session.execute(text("DELETE FROM NOTA_ACTIVIDAD"))
+            session.execute(text("DELETE FROM ASISTENCIA"))
+            session.execute(text("DELETE FROM ASIGNACION"))
+            session.execute(text("DELETE FROM INTENTO_ASIGNACION"))
+            session.execute(text("DELETE FROM EQUIVALENCIA"))
+            session.execute(text("DELETE FROM PAGO"))
+            session.execute(text("DELETE FROM CUOTA"))
+            session.execute(text("DELETE FROM CERTIFICACION"))
             session.execute(text("DELETE FROM ESTUDIANTE_PENSUM"))
             session.execute(text("DELETE FROM ESTUDIANTE"))
             session.execute(text("DELETE FROM PENSUM"))

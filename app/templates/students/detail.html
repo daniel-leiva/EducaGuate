@@ -6,10 +6,15 @@
 {% block page_subtitle %}Carné Institucional: {{ student.carne }} &bull; DPI: {{ student.dpi }}{% endblock %}
 
 {% block page_actions %}
-  <div class="flex items-center gap-2">
+  <div class="flex flex-wrap items-center gap-2">
     <a href="{{ url_for('students.edit_student_view', id_estudiante=student.id_estudiante) }}" class="btn btn-primary btn-sm">
       Editar Expediente
     </a>
+    {% if can_delete %}
+      <button type="button" onclick="document.getElementById('modal-delete-student').showModal()" class="btn btn-danger btn-sm">
+        Eliminar Estudiante
+      </button>
+    {% endif %}
     <a href="{{ url_for('students.list_students_view') }}" class="btn btn-secondary btn-sm">
       &larr; Volver al Listado
     </a>
@@ -66,6 +71,38 @@
 
     </div>
   </div>
+
+  {% if not can_delete and delete_reasons %}
+  <!-- Panel Informativo: Eliminación Excepcional Bloqueada por Integridad -->
+  <div id="panel-eliminacion-bloqueada" class="alert alert-warning border border-amber-200 bg-amber-50 text-amber-900 rounded-2xl p-5 shadow-sm" role="region" aria-label="Motivos de bloqueo de eliminación excepcional">
+    <div class="flex items-start gap-3.5 w-full">
+      <div class="w-9 h-9 rounded-xl bg-amber-100 border border-amber-300 text-amber-800 flex items-center justify-center shrink-0 mt-0.5">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+        </svg>
+      </div>
+      <div class="space-y-2 flex-1">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-sm font-bold text-amber-950 flex items-center gap-2">
+            <span>Eliminación Excepcional No Disponible</span>
+          </h3>
+          <span class="badge badge-warning text-[11px] font-semibold">Integridad Académica y Financiera Protegida</span>
+        </div>
+        <p class="text-xs text-amber-900 leading-relaxed font-medium">
+          Este expediente estudiantil no puede ser eliminado del sistema debido a que posee dependencias y registros históricos asociados:
+        </p>
+        <ul class="list-disc list-inside space-y-1 text-xs text-amber-950 font-semibold pl-1">
+          {% for reason in delete_reasons %}
+            <li>{{ reason }}</li>
+          {% endfor %}
+        </ul>
+        <p class="text-[11px] text-amber-800 pt-1 border-t border-amber-200/80">
+          La eliminación física excepcional está reservada estrictamente para registros creados por error sin ninguna actividad académica ni financiera. Si desea suspender los derechos académicos de este estudiante, utilice la opción de <strong>Retirar Matrícula</strong> en el historial correspondiente.
+        </p>
+      </div>
+    </div>
+  </div>
+  {% endif %}
 
   <!-- Contenedor de Pestañas Accesibles WAI-ARIA -->
   <div class="card">
@@ -224,9 +261,19 @@
                       {% endif %}
                     </td>
                     <td class="table-td text-right">
-                      <a href="{{ url_for('careers.career_detail_view', id_programa=m.pensum.programa.id_programa) }}" class="btn btn-secondary btn-sm">
-                        Ver Carrera &rarr;
-                      </a>
+                      <div class="flex items-center justify-end gap-2">
+                        {% if m.estado == 'ACTIVO' %}
+                          <form method="POST" action="{{ url_for('students.withdraw_enrollment_view', id_estudiante=student.id_estudiante, id_pensum=m.id_pensum) }}" class="inline" onsubmit="return confirm('¿Está seguro de que desea retirar esta matrícula? La acción cambiará su estado a RETIRADO preservando el historial previo.');">
+                            {{ withdraw_form.csrf_token }}
+                            <button type="submit" class="btn btn-warning btn-sm">
+                              Retirar Matrícula
+                            </button>
+                          </form>
+                        {% endif %}
+                        <a href="{{ url_for('careers.career_detail_view', id_programa=m.pensum.programa.id_programa) }}" class="btn btn-secondary btn-sm">
+                          Ver Carrera &rarr;
+                        </a>
+                      </div>
                     </td>
                   </tr>
                 {% endfor %}
@@ -449,6 +496,51 @@
 
     </div>
   </div>
+
+  {% if can_delete %}
+  <!-- Modal Accesible para Eliminación Excepcional de Estudiante -->
+  <dialog id="modal-delete-student" class="rounded-2xl p-0 backdrop:bg-gray-900/50 shadow-2xl max-w-md w-full border border-gray-200">
+    <div class="p-6 space-y-4">
+      <div class="flex items-center gap-3 text-rose-600">
+        <div class="w-10 h-10 rounded-full bg-rose-100 flex items-center justify-center shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>
+        </div>
+        <div>
+          <h3 class="text-base font-bold text-gray-900">Eliminación Excepcional</h3>
+          <p class="text-xs text-gray-500">Carné: {{ student.carne }} &bull; {{ student.nombre_completo }}</p>
+        </div>
+      </div>
+
+      <p class="text-sm text-gray-700 leading-relaxed">
+        Esta acción eliminará físicamente al estudiante y su matrícula inicial vacía del sistema. Esta operación es <strong>irreversible</strong> y está reservada estrictamente para registros creados por error sin actividad académica ni financiera.
+      </p>
+
+      <form method="POST" action="{{ url_for('students.delete_student_view', id_estudiante=student.id_estudiante) }}" class="space-y-4">
+        {{ delete_form.csrf_token }}
+
+        <div class="bg-rose-50 border border-rose-200 rounded-xl p-3">
+          <label class="flex items-start gap-2.5 cursor-pointer">
+            {{ delete_form.confirmar_eliminacion(class="mt-1 rounded text-rose-600 focus:ring-rose-500") }}
+            <span class="text-xs font-medium text-rose-900">
+              {{ delete_form.confirmar_eliminacion.label.text }}
+            </span>
+          </label>
+        </div>
+
+        <div class="flex items-center justify-end gap-3 pt-2">
+          <button type="button" onclick="document.getElementById('modal-delete-student').close()" class="btn btn-secondary btn-sm">
+            Cancelar
+          </button>
+          <button type="submit" class="btn btn-danger btn-sm">
+            Confirmar Eliminación
+          </button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+  {% endif %}
 
 </div>
 {% endblock %}

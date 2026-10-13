@@ -1,6 +1,11 @@
 from flask import Blueprint, render_template, request, abort, redirect, url_for, flash
 from app.services import student_service, career_service
-from app.forms import StudentCreateForm, StudentEditForm
+from app.forms import (
+    StudentCreateForm,
+    StudentEditForm,
+    StudentEnrollmentWithdrawForm,
+    StudentDeleteForm,
+)
 
 students_bp = Blueprint("students", __name__)
 
@@ -92,12 +97,20 @@ def student_detail_view(id_estudiante: int):
 
     matriculas = student_service.get_student_enrollments(id_estudiante)
     academic_summary = student_service.get_student_academic_summary(id_estudiante)
+    can_delete, delete_reasons = student_service.check_student_deletability(id_estudiante)
+
+    withdraw_form = StudentEnrollmentWithdrawForm()
+    delete_form = StudentDeleteForm()
 
     return render_template(
         "students/detail.html",
         student=student,
         matriculas=matriculas,
-        summary=academic_summary
+        summary=academic_summary,
+        can_delete=can_delete,
+        delete_reasons=delete_reasons,
+        withdraw_form=withdraw_form,
+        delete_form=delete_form,
     )
 
 
@@ -212,3 +225,67 @@ def edit_student_view(id_estudiante: int):
         form=form,
         student=student
     ), status_code
+
+
+@students_bp.post("/<int:id_estudiante>/matriculas/<int:id_pensum>/retirar")
+def withdraw_enrollment_view(id_estudiante: int, id_pensum: int):
+    """
+    Retira una matrícula activa de un estudiante. Protegido con CSRF.
+    """
+    student = student_service.get_student_by_id(id_estudiante)
+    if student is None:
+        abort(404)
+
+    form = StudentEnrollmentWithdrawForm()
+    if not form.validate_on_submit():
+        flash("Solicitud inválida o token CSRF ausente.", "danger")
+        return redirect(url_for("students.student_detail_view", id_estudiante=id_estudiante))
+
+    try:
+        student_service.withdraw_student_enrollment(id_estudiante, id_pensum)
+        flash("Matrícula retirada exitosamente.", "success")
+    except ValueError as err:
+        flash(str(err), "danger")
+
+    return redirect(url_for("students.student_detail_view", id_estudiante=id_estudiante))
+
+
+@students_bp.post("/<int:id_estudiante>/eliminar")
+def delete_student_view(id_estudiante: int):
+    """
+    Eliminación física excepcional de un estudiante creado por error.
+    Protegido con CSRF y confirmación explícita.
+    """
+    student = student_service.get_student_by_id(id_estudiante)
+    if student is None:
+        abort(404)
+
+    form = StudentDeleteForm()
+    if not form.validate_on_submit():
+        err_msg = (
+            form.confirmar_eliminacion.errors[0]
+            if form.confirmar_eliminacion.errors
+            else "Debe marcar la confirmación para autorizar la eliminación excepcional."
+        )
+        flash(err_msg, "danger")
+        summary = student_service.get_student_academic_summary(id_estudiante)
+        can_delete, delete_reasons = student_service.check_student_deletability(id_estudiante)
+        withdraw_form = StudentEnrollmentWithdrawForm()
+        return render_template(
+            "students/detail.html",
+            student=student,
+            summary=summary,
+            can_delete=can_delete,
+            delete_reasons=delete_reasons,
+            withdraw_form=withdraw_form,
+            delete_form=form,
+        ), 422
+
+    try:
+        student_service.delete_student_exceptional(id_estudiante)
+        flash("Estudiante eliminado exitosamente del catálogo institucional.", "success")
+        return redirect(url_for("students.list_students_view"))
+    except ValueError as err:
+        flash(str(err), "danger")
+        return redirect(url_for("students.student_detail_view", id_estudiante=id_estudiante))
+

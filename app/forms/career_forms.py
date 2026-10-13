@@ -1,5 +1,5 @@
 from flask_wtf import FlaskForm
-from wtforms import StringField, SelectField
+from wtforms import StringField, SelectField, BooleanField
 from wtforms.validators import DataRequired, Length, AnyOf
 from app.services import career_service
 
@@ -92,3 +92,19 @@ class CareerEditForm(FlaskForm):
             raise ValidationError(
                 f"El código de carrera '{field.data}' ya pertenece a otra carrera registrada."
             )
+
+
+class CareerStatusForm(FlaskForm):
+    """Formulario protegido por CSRF para cambiar el estado de una carrera (inactivar/reactivar)."""
+    pass
+
+
+class CareerDeleteForm(FlaskForm):
+    """Formulario con confirmación explícita para eliminación excepcional de una carrera sin pensums."""
+
+    confirmar_eliminacion = BooleanField(
+        "Confirmo la eliminación física de esta carrera",
+        validators=[
+            DataRequired(message="Debe marcar la casilla de confirmación para autorizar la eliminación.")
+        ],
+    )

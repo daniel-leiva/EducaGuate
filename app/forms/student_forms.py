@@ -224,3 +224,19 @@ class StudentEditForm(FlaskForm):
                 raise ValidationError(
                     f"El DPI '{dpi_actual}' ya se encuentra asignado a otro estudiante."
                 )
+
+
+class StudentEnrollmentWithdrawForm(FlaskForm):
+    """Formulario protegido por CSRF para solicitar el retiro de una matrícula específica."""
+    pass
+
+
+class StudentDeleteForm(FlaskForm):
+    """Formulario con confirmación explícita para la eliminación excepcional de un estudiante."""
+
+    confirmar_eliminacion = BooleanField(
+        "Confirmo la eliminación física de este estudiante y su matrícula inicial",
+        validators=[
+            DataRequired(message="Debe marcar la casilla de confirmación para autorizar la eliminación.")
+        ],
+    )

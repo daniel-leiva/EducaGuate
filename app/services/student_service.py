@@ -638,3 +638,178 @@ def update_student(
     else:
         with get_db_session() as session:
             return _execute(session)
+
+
+def withdraw_student_enrollment(
+    id_estudiante: int,
+    id_pensum: int,
+    db_session: Session | None = None
+) -> None:
+    """
+    Retira formalmente una matrícula específica de un estudiante (estado 'ACTIVO' -> 'RETIRADO').
+    Preserva intacto el historial previo (fecha_ingreso, pensum, notas, asignaciones, cuotas).
+    Rechaza transiciones fuera de alcance (matrículas ya retiradas, finalizadas o cambiadas).
+    """
+    def _execute(session: Session) -> None:
+        stmt = (
+            select(EstudiantePensum)
+            .where(
+                EstudiantePensum.id_estudiante == id_estudiante,
+                EstudiantePensum.id_pensum == id_pensum,
+            )
+            .with_for_update()
+        )
+        matricula = session.scalar(stmt)
+        if matricula is None:
+            raise ValueError(
+                f"No existe matrícula registrada para el estudiante ID {id_estudiante} "
+                f"en el pensum ID {id_pensum}."
+            )
+
+        if matricula.estado == "RETIRADO":
+            raise ValueError("La matrícula ya se encuentra en estado RETIRADO.")
+
+        if matricula.estado != "ACTIVO":
+            raise ValueError(
+                f"No se puede retirar una matrícula con estado '{matricula.estado}'. "
+                "Únicamente las matrículas en estado ACTIVO pueden ser retiradas."
+            )
+
+        matricula.estado = "RETIRADO"
+        session.flush()
+
+    if db_session is not None:
+        _execute(db_session)
+    else:
+        with get_db_session() as session:
+            _execute(session)
+
+
+def check_student_deletability(
+    id_estudiante: int,
+    db_session: Session | None = None
+) -> tuple[bool, list[str]]:
+    """
+    Evalúa de forma exhaustiva si un estudiante es elegible para eliminación física excepcional.
+    Criterio conservador:
+    - Registro creado por error sin actividad histórica.
+    - Máximo una matrícula inicial vacía en estado 'ACTIVO' (o cero matrículas).
+    - Cero equivalencias, intentos de asignación, asignaciones, cuotas o certificaciones.
+    Retorna (can_delete: bool, reasons: list[str]).
+    """
+    session, should_close = _get_session(db_session)
+    try:
+        estudiante = session.get(Estudiante, id_estudiante)
+        if estudiante is None:
+            raise ValueError(f"El estudiante con ID {id_estudiante} no existe en el sistema.")
+
+        reasons = []
+
+        # 1. Comprobar matrículas (ESTUDIANTE_PENSUM)
+        matriculas = list(
+            session.scalars(
+                select(EstudiantePensum).where(EstudiantePensum.id_estudiante == id_estudiante)
+            ).all()
+        )
+        if len(matriculas) > 1:
+            reasons.append(
+                f"Posee {len(matriculas)} matrículas curriculares registradas "
+                "(solo se permite máximo una matrícula inicial para eliminación excepcional)."
+            )
+        elif len(matriculas) == 1:
+            if matriculas[0].estado != "ACTIVO":
+                reasons.append(
+                    f"La matrícula se encuentra en estado '{matriculas[0].estado}' "
+                    "(solo se permite matrícula en estado inicial ACTIVO sin historial)."
+                )
+
+        # 2. Comprobar antecedentes académicos externos (EQUIVALENCIA)
+        count_equiv = session.scalar(
+            text("SELECT COUNT(*) FROM EQUIVALENCIA WHERE id_estudiante = :id"),
+            {"id": id_estudiante},
+        ) or 0
+        if count_equiv > 0:
+            reasons.append(f"Posee {count_equiv} registro(s) de cursos reconocidos por equivalencia.")
+
+        # 3. Comprobar intentos de asignación (INTENTO_ASIGNACION)
+        count_intento = session.scalar(
+            text("SELECT COUNT(*) FROM INTENTO_ASIGNACION WHERE id_estudiante = :id"),
+            {"id": id_estudiante},
+        ) or 0
+        if count_intento > 0:
+            reasons.append(f"Posee {count_intento} intento(s) de asignación de cursos.")
+
+        # 4. Comprobar asignaciones a cursos (ASIGNACION)
+        count_asig = session.scalar(
+            text("SELECT COUNT(*) FROM ASIGNACION WHERE id_estudiante = :id"),
+            {"id": id_estudiante},
+        ) or 0
+        if count_asig > 0:
+            reasons.append(f"Posee {count_asig} asignación(es) académica(s) a cursos.")
+
+        # 5. Comprobar movimientos financieros (CUOTA)
+        count_cuota = session.scalar(
+            text("SELECT COUNT(*) FROM CUOTA WHERE id_estudiante = :id"),
+            {"id": id_estudiante},
+        ) or 0
+        if count_cuota > 0:
+            reasons.append(f"Posee {count_cuota} cuota(s) o movimientos financieros registrados.")
+
+        # 6. Comprobar certificaciones emitidas (CERTIFICACION)
+        count_cert = session.scalar(
+            text("SELECT COUNT(*) FROM CERTIFICACION WHERE id_estudiante = :id"),
+            {"id": id_estudiante},
+        ) or 0
+        if count_cert > 0:
+            reasons.append(f"Posee {count_cert} certificación(es) oficial(es) emitida(s).")
+
+        return (len(reasons) == 0, reasons)
+    finally:
+        if should_close:
+            session.close()
+
+
+def delete_student_exceptional(
+    id_estudiante: int,
+    db_session: Session | None = None
+) -> None:
+    """
+    Ejecuta la eliminación física excepcional de un estudiante creado por error.
+    Revalida exhaustivamente la elegibilidad bajo bloqueo pesimista dentro de la transacción.
+    Elimina atómicamente la matrícula inicial vacía (si existe) y el registro de estudiante.
+    Garantiza rollback total ante cualquier falla de integridad referencial.
+    """
+    def _execute(session: Session) -> None:
+        stmt = (
+            select(Estudiante)
+            .where(Estudiante.id_estudiante == id_estudiante)
+            .with_for_update()
+        )
+        estudiante = session.scalar(stmt)
+        if estudiante is None:
+            raise ValueError(f"El estudiante con ID {id_estudiante} no existe en el sistema.")
+
+        can_delete, reasons = check_student_deletability(id_estudiante, db_session=session)
+        if not can_delete:
+            motivos_str = "; ".join(reasons)
+            raise ValueError(
+                f"No es posible eliminar al estudiante '{estudiante.carne}': {motivos_str}. "
+                "Para dar de baja a un estudiante con historial o actividad, debe gestionar "
+                "el cambio de estado de su matrícula a RETIRADO."
+            )
+
+        # 1. Eliminar la matrícula inicial vacía en ESTUDIANTE_PENSUM (si existe)
+        session.execute(
+            text("DELETE FROM ESTUDIANTE_PENSUM WHERE id_estudiante = :id"),
+            {"id": id_estudiante},
+        )
+
+        # 2. Eliminar el registro del estudiante
+        session.delete(estudiante)
+        session.flush()
+
+    if db_session is not None:
+        _execute(db_session)
+    else:
+        with get_db_session() as session:
+            _execute(session)
