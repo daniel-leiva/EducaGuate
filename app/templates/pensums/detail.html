@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+
+{% block title %}Detalle de Pensum: {{ pensum.version }}{% endblock %}
+
+{% block page_title %}Detalle de Pensum{% endblock %}
+{% block page_subtitle %}Ficha académica de la versión curricular institucional{% endblock %}
+
+{% block page_actions %}
+  <div class="flex flex-wrap items-center gap-2">
+    <a href="{{ url_for('pensums.edit_pensum_view', id_pensum=pensum.id_pensum) }}" class="btn btn-primary btn-sm">
+      Editar Pensum
+    </a>
+    {% if pensum.estado == 'VIGENTE' %}
+      <form method="POST" action="{{ url_for('pensums.deactivate_pensum_view', id_pensum=pensum.id_pensum) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit" class="btn btn-secondary btn-sm">Desactivar</button>
+      </form>
+    {% else %}
+      <form method="POST" action="{{ url_for('pensums.activate_pensum_view', id_pensum=pensum.id_pensum) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit" class="btn btn-secondary btn-sm">Activar</button>
+      </form>
+    {% endif %}
+    <a href="{{ url_for('pensums.list_pensums_view') }}" class="btn btn-secondary btn-sm">
+      &larr; Volver al Listado
+    </a>
+  </div>
+{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+
+  <section class="card" aria-labelledby="pensum-data-title">
+    <div class="card-header flex flex-wrap items-center justify-between gap-2">
+      <h2 id="pensum-data-title" class="text-base font-bold text-gray-900">Datos del Pensum</h2>
+      {% if pensum.estado == 'VIGENTE' %}
+        <span class="badge badge-success">VIGENTE</span>
+      {% else %}
+        <span class="badge badge-neutral">INACTIVO</span>
+      {% endif %}
+    </div>
+    <div class="card-body">
+      <dl class="grid grid-cols-1 md:grid-cols-4 gap-3">
+        <div class="bg-gray-50 p-4 rounded-xl border border-gray-100 md:col-span-2">
+          <dt class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Carrera o programa</dt>
+          <dd class="mt-1 text-base font-semibold text-gray-900">{{ pensum.programa.nombre }}</dd>
+          <dd class="mt-1 text-sm font-mono font-bold text-blue-900">{{ pensum.programa.codigo }}</dd>
+        </div>
+        <div class="bg-gray-50 p-4 rounded-xl border border-gray-100">
+          <dt class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Versión</dt>
+          <dd class="mt-1 text-lg font-bold text-gray-900">{{ pensum.version }}</dd>
+        </div>
+        <div class="bg-gray-50 p-4 rounded-xl border border-gray-100">
+          <dt class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Año de vigencia</dt>
+          <dd class="mt-1 text-lg font-bold text-gray-900 tabular-nums">{{ pensum.anio_vigencia }}</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="deletion-status-title">
+    <div class="card-header">
+      <h2 id="deletion-status-title" class="text-base font-bold text-gray-900">Estado de integridad</h2>
+      <span class="badge {{ 'badge-success' if can_delete else 'badge-warning' }}">
+        {{ 'Sin dependencias' if can_delete else 'Con dependencias' }}
+      </span>
+    </div>
+    <div class="card-body">
+      {% if can_delete %}
+        <div class="alert border border-emerald-200 bg-emerald-50 text-emerald-900 rounded-xl p-4" role="status">
+          <h3 class="text-sm font-bold text-emerald-950">Pensum elegible para eliminación excepcional</h3>
+          <p class="mt-1 text-sm leading-relaxed">
+            No se encontraron dependencias académicas que impidan su eliminación.
+          </p>
+        </div>
+        <form method="POST" action="{{ url_for('pensums.delete_pensum_view', id_pensum=pensum.id_pensum) }}" class="mt-4 space-y-4" aria-label="Eliminar Pensum">
+          {{ delete_form.hidden_tag() }}
+          <div class="rounded-lg border border-rose-200 bg-rose-50 p-3">
+            <label for="confirmar_eliminacion" class="flex items-start gap-2.5 cursor-pointer">
+              {{ delete_form.confirmar_eliminacion(
+                id="confirmar_eliminacion",
+                class="mt-1 rounded text-rose-600 focus:ring-rose-500",
+                required=true,
+                **{'aria-invalid': 'true' if delete_form.confirmar_eliminacion.errors else 'false'}
+              ) }}
+              <span class="text-sm font-medium text-rose-900">
+                Confirmo la eliminación física de este Pensum.
+              </span>
+            </label>
+            {% if delete_form.confirmar_eliminacion.errors %}
+              <ul id="confirmar-eliminacion-errors" class="mt-2 space-y-1" aria-label="Errores de confirmación">
+                {% for error in delete_form.confirmar_eliminacion.errors %}
+                  <li class="form-error">{{ error }}</li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+          </div>
+          <p class="text-sm leading-relaxed text-gray-600">
+            Esta acción realizará una eliminación física y no se puede deshacer.
+          </p>
+          <button type="submit" class="btn btn-danger btn-sm">
+            Eliminar Pensum
+          </button>
+        </form>
+      {% elif delete_reason %}
+        <div class="alert alert-warning border border-amber-200 bg-amber-50 text-amber-900 rounded-xl p-4" role="status" aria-label="Motivo por el que no se puede eliminar el pensum">
+          <h3 class="text-sm font-bold text-amber-950">Eliminación excepcional no disponible</h3>
+          <p class="mt-1 text-sm leading-relaxed">{{ delete_reason }}</p>
+        </div>
+      {% endif %}
+    </div>
+  </section>
+
+</div>
+{% endblock %}

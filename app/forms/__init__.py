@@ -9,6 +9,11 @@ from app.forms.course_forms import (
     CourseEditForm,
     CourseDeleteForm,
 )
+from app.forms.pensum_forms import (
+    PensumCreateForm,
+    PensumEditForm,
+    PensumDeleteForm,
+)
 from app.forms.student_forms import (
     StudentCreateForm,
     StudentEditForm,
@@ -24,6 +29,9 @@ __all__ = [
     "CourseCreateForm",
     "CourseEditForm",
     "CourseDeleteForm",
+    "PensumCreateForm",
+    "PensumEditForm",
+    "PensumDeleteForm",
     "StudentCreateForm",
     "StudentEditForm",
     "StudentEnrollmentWithdrawForm",

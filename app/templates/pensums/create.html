@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{% block title %}Nuevo Pensum{% endblock %}
+
+{% block page_title %}Registrar Nuevo Pensum{% endblock %}
+{% block page_subtitle %}Registro de una versión curricular en el catálogo académico institucional{% endblock %}
+
+{% block page_actions %}
+  <a href="{{ url_for('pensums.list_pensums_view') }}" class="btn btn-secondary btn-sm">
+    &larr; Volver al Listado
+  </a>
+{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto space-y-6">
+  <section class="card" aria-labelledby="pensum-create-heading">
+    <div class="card-header flex flex-wrap items-center justify-between gap-2">
+      <h2 id="pensum-create-heading" class="text-base font-bold text-gray-900">Datos del Pensum</h2>
+      <span class="badge badge-success text-xs">Estado Inicial: VIGENTE</span>
+    </div>
+
+    <div class="card-body">
+      <form method="POST" action="{{ url_for('pensums.create_pensum_view') }}" class="space-y-5" novalidate>
+        {{ form.hidden_tag() }}
+
+        <div>
+          <label for="id_programa" class="form-label">
+            Carrera o Programa Académico <span class="text-rose-600" aria-hidden="true">*</span>
+          </label>
+          {{ form.id_programa(
+            id="id_programa",
+            class="form-select" ~ (" border-rose-500 focus:border-rose-500 focus:ring-rose-500" if form.id_programa.errors else ""),
+            required=true,
+            **{'aria-invalid': 'true' if form.id_programa.errors else 'false'}
+          ) }}
+          <p class="form-hint">Seleccione la carrera o programa al que pertenece esta versión.</p>
+          {% if form.id_programa.errors %}
+            <ul id="id-programa-errors" class="mt-1 space-y-1" aria-label="Errores de la carrera o programa">
+              {% for error in form.id_programa.errors %}
+                <li class="form-error">{{ error }}</li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label for="version" class="form-label">
+              Versión <span class="text-rose-600" aria-hidden="true">*</span>
+            </label>
+            {{ form.version(
+              id="version",
+              class="form-input" ~ (" border-rose-500 focus:border-rose-500 focus:ring-rose-500" if form.version.errors else ""),
+              placeholder="Ej. 2025-A",
+              maxlength=30,
+              required=true,
+              **{'aria-invalid': 'true' if form.version.errors else 'false'}
+            ) }}
+            <p class="form-hint">Máximo 30 caracteres.</p>
+            {% if form.version.errors %}
+              <ul id="version-errors" class="mt-1 space-y-1" aria-label="Errores de la versión">
+                {% for error in form.version.errors %}
+                  <li class="form-error">{{ error }}</li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+          </div>
+
+          <div>
+            <label for="anio_vigencia" class="form-label">
+              Año de vigencia <span class="text-rose-600" aria-hidden="true">*</span>
+            </label>
+            {{ form.anio_vigencia(
+              id="anio_vigencia",
+              class="form-input" ~ (" border-rose-500 focus:border-rose-500 focus:ring-rose-500" if form.anio_vigencia.errors else ""),
+              min=2000,
+              max=2100,
+              step=1,
+              placeholder="Ej. 2025",
+              required=true,
+              **{'aria-invalid': 'true' if form.anio_vigencia.errors else 'false'}
+            ) }}
+            <p class="form-hint">Año entero entre 2000 y 2100.</p>
+            {% if form.anio_vigencia.errors %}
+              <ul id="anio-vigencia-errors" class="mt-1 space-y-1" aria-label="Errores del año de vigencia">
+                {% for error in form.anio_vigencia.errors %}
+                  <li class="form-error">{{ error }}</li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+          </div>
+        </div>
+
+        <div class="rounded-xl border border-blue-100 bg-blue-50 p-4 text-sm text-blue-900" role="note">
+          El nuevo Pensum se registrará inicialmente con estado <strong>VIGENTE</strong>.
+        </div>
+
+        <div class="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-3 pt-4 border-t border-gray-100">
+          <a href="{{ url_for('pensums.list_pensums_view') }}" class="btn btn-secondary text-center">
+            Cancelar
+          </a>
+          <button type="submit" class="btn btn-primary">
+            Guardar Pensum
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+</div>
+{% endblock %}

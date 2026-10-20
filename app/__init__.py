@@ -28,10 +28,12 @@ def create_app(config_class=Config):
     from app.routes.students import students_bp
     from app.routes.careers import careers_bp
     from app.routes.courses import courses_bp
+    from app.routes.pensums import pensums_bp
 
     app.register_blueprint(main_bp)
     app.register_blueprint(students_bp, url_prefix="/estudiantes")
     app.register_blueprint(careers_bp, url_prefix="/carreras")
     app.register_blueprint(courses_bp, url_prefix="/cursos")
+    app.register_blueprint(pensums_bp, url_prefix="/pensums")
 
     return app

@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+
+{% block title %}Pensums{% endblock %}
+
+{% block page_title %}Pensums{% endblock %}
+{% block page_subtitle %}Versiones de pensum y vigencia académica institucional{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+
+  <div class="card">
+    <div class="card-body">
+      <form method="GET" action="{{ url_for('pensums.list_pensums_view') }}" class="grid grid-cols-1 md:grid-cols-3 gap-4 items-start">
+        <div class="md:col-span-2">
+          <label for="search" class="form-label">Buscar versión</label>
+          <input
+            type="search"
+            name="search"
+            id="search"
+            value="{{ search }}"
+            placeholder="Versión del pensum..."
+            class="form-input w-full"
+            aria-label="Buscar pensums por versión"
+          >
+          <span class="block form-hint">Búsqueda insensible a mayúsculas y minúsculas</span>
+        </div>
+
+        <div class="md:col-span-1">
+          <label for="estado" class="form-label">Estado</label>
+          <select name="estado" id="estado" class="form-select w-full">
+            <option value="">Todos los estados</option>
+            {% for est in valid_estados %}
+              <option value="{{ est }}" {% if estado == est %}selected{% endif %}>
+                {{ est }}
+              </option>
+            {% endfor %}
+          </select>
+          <span class="block form-hint">Vigencia del pensum</span>
+        </div>
+
+        <div class="md:col-span-3 flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-2 pt-3 border-t border-gray-100">
+          <a href="{{ url_for('pensums.list_pensums_view') }}" class="btn btn-secondary btn-sm">
+            Limpiar Filtros
+          </a>
+          <button type="submit" class="btn btn-primary btn-sm">
+            Aplicar Filtros
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+    <p class="text-sm text-gray-700" aria-live="polite">
+      Se encontraron <span class="font-bold text-gray-900">{{ total }}</span>
+      pensum{{ 's' if total != 1 else '' }}.
+    </p>
+    <a href="{{ url_for('pensums.create_pensum_view') }}" class="btn btn-primary btn-sm inline-flex items-center justify-center gap-1.5 self-start sm:self-auto">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+      </svg>
+      Nuevo Pensum
+    </a>
+  </div>
+
+  {% if pensums %}
+    <div class="table-container">
+      <table class="table-base" aria-label="Pensums encontrados y sus datos académicos">
+        <thead>
+          <tr>
+            <th scope="col" class="table-th">Carrera o programa</th>
+            <th scope="col" class="table-th">Versión</th>
+            <th scope="col" class="table-th text-center">Año de vigencia</th>
+            <th scope="col" class="table-th">Estado</th>
+            <th scope="col" class="table-th text-right">Acciones</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-100 bg-white">
+          {% for pensum in pensums %}
+            <tr class="table-tr-hover">
+              <td class="table-td">
+                <div class="font-semibold text-gray-900">{{ pensum.programa.nombre }}</div>
+                <div class="text-xs font-mono text-blue-900">{{ pensum.programa.codigo }}</div>
+              </td>
+              <th scope="row" class="table-td font-bold text-gray-900">
+                <a href="{{ url_for('pensums.pensum_detail_view', id_pensum=pensum.id_pensum) }}" class="hover:underline focus:outline-none focus:ring-1 focus:ring-blue-700 rounded">
+                  {{ pensum.version }}
+                </a>
+              </th>
+              <td class="table-td text-center tabular-nums">{{ pensum.anio_vigencia }}</td>
+              <td class="table-td">
+                {% if pensum.estado == 'VIGENTE' %}
+                  <span class="badge badge-success">VIGENTE</span>
+                {% else %}
+                  <span class="badge badge-neutral">{{ pensum.estado }}</span>
+                {% endif %}
+              </td>
+              <td class="table-td text-right">
+                <a href="{{ url_for('pensums.pensum_detail_view', id_pensum=pensum.id_pensum) }}" class="btn btn-secondary btn-sm">
+                  Ver ficha
+                </a>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    {% from 'components/pagination.html' import render_pagination %}
+    {{ render_pagination(pagina_actual=page, total_paginas=total_pages, ruta_endpoint='pensums.list_pensums_view', params=current_filters) }}
+  {% else %}
+    <div class="card p-12 text-center">
+      <div class="w-12 h-12 mx-auto rounded-full bg-blue-50 text-blue-800 flex items-center justify-center mb-4" aria-hidden="true">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v12m6-6H6" />
+        </svg>
+      </div>
+      <h2 class="text-lg font-bold text-gray-900 mb-1">No se encontraron pensums</h2>
+      <p class="text-sm text-gray-500 max-w-md mx-auto mb-6">
+        No hay versiones de pensum que coincidan con los filtros seleccionados.
+      </p>
+      <a href="{{ url_for('pensums.list_pensums_view') }}" class="btn btn-secondary btn-sm">
+        Limpiar búsqueda
+      </a>
+    </div>
+  {% endif %}
+
+</div>
+{% endblock %}
