@@ -26,6 +26,14 @@ from app.forms.student_forms import (
     StudentEnrollmentWithdrawForm,
     StudentDeleteForm,
 )
+from app.forms.operations_forms import (
+    DocenteForm,
+    AulaForm,
+    SeccionForm,
+    HorarioSeccionForm,
+    AsignacionForm,
+    SeccionDocenteForm,
+)
 
 __all__ = [
     "CareerCreateForm",
@@ -48,4 +56,10 @@ __all__ = [
     "StudentEditForm",
     "StudentEnrollmentWithdrawForm",
     "StudentDeleteForm",
+    "DocenteForm",
+    "AulaForm",
+    "SeccionForm",
+    "HorarioSeccionForm",
+    "AsignacionForm",
+    "SeccionDocenteForm",
 ]

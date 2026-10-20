@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Aulas{% endblock %}
+{% block page_title %}Aulas{% endblock %}
+{% block page_subtitle %}Espacios físicos y laboratorios{% endblock %}
+{% block page_actions %}<a class="btn-primary" href="{{ url_for('operations.create_aula') }}">Nueva aula</a>{% endblock %}
+{% block content %}
+<div class="table-container"><table class="table-base">
+  <thead><tr><th class="table-th">Código</th><th class="table-th">Nombre</th><th class="table-th">Tipo</th><th class="table-th">Capacidad</th><th class="table-th">Acciones</th></tr></thead>
+  <tbody>{% for aula in aulas %}<tr class="table-tr-hover">
+    <td class="table-td">{{ aula.codigo }}</td><td class="table-td">{{ aula.nombre }}</td><td class="table-td">{{ aula.tipo }}</td><td class="table-td">{{ aula.capacidad }}</td><td class="table-td"><a class="btn-secondary" href="{{ url_for('operations.edit_aula', id_aula=aula.id_aula) }}">Editar</a><form class="inline" method="post" action="{{ url_for('operations.delete_aula', id_aula=aula.id_aula) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn-danger" type="submit">Eliminar</button></form></td>
+  </tr>{% else %}<tr><td class="table-td" colspan="5">No hay aulas registradas.</td></tr>{% endfor %}</tbody>
+</table></div>
+{% endblock %}

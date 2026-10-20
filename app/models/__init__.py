@@ -8,6 +8,16 @@ from .academic import (
     PensumCurso,
     Prerrequisito,
 )
+from .operations import (
+    PeriodoAcademico,
+    Docente,
+    Aula,
+    Seccion,
+    SeccionDocente,
+    HorarioSeccion,
+    IntentoAsignacion,
+    Asignacion,
+)
 
 __all__ = [
     "Base",
@@ -18,4 +28,12 @@ __all__ = [
     "Curso",
     "PensumCurso",
     "Prerrequisito",
+    "PeriodoAcademico",
+    "Docente",
+    "Aula",
+    "Seccion",
+    "SeccionDocente",
+    "HorarioSeccion",
+    "IntentoAsignacion",
+    "Asignacion",
 ]

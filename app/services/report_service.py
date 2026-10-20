@@ -1,0 +1,51 @@
+from pathlib import Path
+from typing import Any
+
+from sqlalchemy import text
+from sqlalchemy.orm import Session
+
+from app.database import get_db_read_session
+
+
+_QUERY_DIR = Path(__file__).resolve().parents[2] / "database" / "queries"
+
+
+def _load_query(filename: str) -> str:
+    path = _QUERY_DIR / filename
+    if not path.is_file():
+        raise RuntimeError(f"No existe la consulta oficial requerida: {path}")
+    return path.read_text(encoding="utf-8")
+
+
+def _rows(session: Session, filename: str) -> list[dict[str, Any]]:
+    result = session.execute(text(_load_query(filename)))
+    return [
+        {str(key).upper(): value for key, value in row._mapping.items()}
+        for row in result.fetchall()
+    ]
+
+
+def top_students_by_career(
+    career: str | None = None,
+    db_session: Session | None = None,
+) -> list[dict[str, Any]]:
+    """Ejecuta Consulta 2 y aplica el filtro opcional por nombre de carrera."""
+    if db_session is not None:
+        rows = _rows(db_session, "02_top10_promedio_carrera.sql")
+    else:
+        with get_db_read_session() as session:
+            rows = _rows(session, "02_top10_promedio_carrera.sql")
+    if career and career.strip():
+        term = career.strip().casefold()
+        rows = [row for row in rows if term in str(row["CARRERA"]).casefold()]
+    return rows
+
+
+def sections_over_90_percent(
+    db_session: Session | None = None,
+) -> list[dict[str, Any]]:
+    """Ejecuta Consulta 3 para el período académico activo."""
+    if db_session is not None:
+        return _rows(db_session, "03_secciones_ocupacion_90.sql")
+    with get_db_read_session() as session:
+        return _rows(session, "03_secciones_ocupacion_90.sql")

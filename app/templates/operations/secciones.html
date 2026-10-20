@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Secciones{% endblock %}
+{% block page_title %}Secciones académicas{% endblock %}
+{% block page_subtitle %}Oferta de cursos por período y modalidad{% endblock %}
+{% block page_actions %}<a class="btn-primary" href="{{ url_for('operations.create_seccion') }}">Nueva sección</a>{% endblock %}
+{% block content %}
+<div class="table-container"><table class="table-base">
+  <thead><tr><th class="table-th">Sección</th><th class="table-th">Curso</th><th class="table-th">Período</th><th class="table-th">Modalidad</th><th class="table-th">Cupo</th><th class="table-th">Docentes</th><th class="table-th">Acciones</th></tr></thead>
+  <tbody>{% for seccion in secciones %}<tr class="table-tr-hover">
+    <td class="table-td">{{ seccion.codigo }}</td><td class="table-td">{{ seccion.curso.codigo }} - {{ seccion.curso.nombre }}</td><td class="table-td">{{ seccion.periodo.anio }} / {{ seccion.periodo.ciclo }}</td><td class="table-td">{{ seccion.modalidad }}</td><td class="table-td">{{ seccion.cupo_maximo - seccion.cupo_disponible }}/{{ seccion.cupo_maximo }}</td>
+    <td class="table-td"><form method="post" action="{{ url_for('operations.assign_docente', id_seccion=seccion.id_seccion) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><select class="form-select" name="id_docente">{% for docente in docentes %}<option value="{{ docente.id_docente }}">{{ docente.codigo }}</option>{% endfor %}</select><select class="form-select mt-1" name="rol"><option value="TITULAR">Titular</option><option value="CATEDRATICO">Catedrático</option><option value="INSTRUCTOR">Instructor</option></select><button class="btn-secondary mt-1" type="submit">Asociar</button></form></td>
+    <td class="table-td"><div class="flex flex-wrap gap-2">
+      <a class="btn-secondary" href="{{ url_for('operations.section_detail', id_seccion=seccion.id_seccion) }}">Detalle</a>
+      <a class="btn-secondary" href="{{ url_for('operations.edit_seccion', id_seccion=seccion.id_seccion) }}">Editar</a>
+      <a class="btn-secondary" href="{{ url_for('operations.create_horario', id_seccion=seccion.id_seccion) }}">Horario</a>
+      <form method="post" action="{{ url_for('operations.delete_seccion', id_seccion=seccion.id_seccion) }}" onsubmit="return confirm('¿Eliminar esta sección?');"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn-danger" type="submit">Eliminar</button></form>
+    </div></td>
+  </tr>{% else %}<tr><td class="table-td" colspan="7">No hay secciones registradas.</td></tr>{% endfor %}</tbody>
+</table></div>
+{% endblock %}

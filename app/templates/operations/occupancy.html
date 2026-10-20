@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Ocupación de secciones{% endblock %}
+{% block page_title %}Secciones con alta ocupación{% endblock %}
+{% block page_subtitle %}Consulta 3 — más del 90% del cupo máximo{% endblock %}
+{% block content %}
+<div class="table-container"><table class="table-base">
+<thead><tr><th class="table-th">Período</th><th class="table-th">Sección</th><th class="table-th">Curso</th><th class="table-th">Ocupados</th><th class="table-th">Cupo máximo</th><th class="table-th">Ocupación</th></tr></thead>
+<tbody>{% for row in rows %}<tr class="table-tr-hover"><td class="table-td">{{ row.get("PERIODO", row.get("periodo")) }}</td><td class="table-td">{{ row.get("CODIGO_SECCION", row.get("codigo_seccion")) }}</td><td class="table-td">{{ row.get("CURSO", row.get("curso")) }}</td><td class="table-td">{{ row.get("CUPOS_OCUPADOS", row.get("cupos_ocupados")) }}</td><td class="table-td">{{ row.get("CUPO_MAXIMO", row.get("cupo_maximo")) }}</td><td class="table-td">{{ row.get("PORCENTAJE_OCUPACION", row.get("porcentaje_ocupacion")) }}%</td></tr>{% else %}<tr><td class="table-td" colspan="6">No hay secciones con ocupación superior al 90%.</td></tr>{% endfor %}</tbody>
+</table></div>
+{% endblock %}

@@ -30,7 +30,12 @@ class TestCourseServices(unittest.TestCase):
             "CREATE TABLE IF NOT EXISTS PENSUM_CURSO (id_pensum INTEGER, id_curso INTEGER)",
             "CREATE TABLE IF NOT EXISTS MODULO_TEMATICO (id_modulo INTEGER, id_curso INTEGER)",
             "CREATE TABLE IF NOT EXISTS EQUIVALENCIA (id_equivalencia INTEGER, id_curso_reconocido INTEGER)",
-            "CREATE TABLE IF NOT EXISTS SECCION (id_seccion INTEGER, id_curso INTEGER)",
+            """CREATE TABLE IF NOT EXISTS SECCION (
+                id_seccion INTEGER, id_curso INTEGER, id_periodo INTEGER,
+                codigo VARCHAR(20), modalidad VARCHAR(15),
+                cupo_maximo INTEGER, cupo_disponible INTEGER,
+                enlace_virtual VARCHAR(500), estado VARCHAR(15)
+            )""",
         ):
             self.session.execute(text(ddl))
         self.session.commit()
@@ -186,7 +191,12 @@ class TestCourseServices(unittest.TestCase):
         self.assertIsNone(reason)
 
         self.session.execute(
-            text("INSERT INTO SECCION (id_seccion, id_curso) VALUES (1, :cid)"), {"cid": cid}
+            text(
+                """INSERT INTO SECCION
+                (id_seccion, id_curso, id_periodo, codigo, modalidad,
+                 cupo_maximo, cupo_disponible, estado)
+                VALUES (1, :cid, 1, 'SEC-1', 'PRESENCIAL', 20, 20, 'PLANIFICADA')"""
+            ), {"cid": cid}
         )
         self.session.execute(
             text(
