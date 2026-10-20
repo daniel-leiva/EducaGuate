@@ -189,7 +189,12 @@ class TestCourseServices(unittest.TestCase):
             text("INSERT INTO SECCION (id_seccion, id_curso) VALUES (1, :cid)"), {"cid": cid}
         )
         self.session.execute(
-            text("INSERT INTO PENSUM_CURSO (id_pensum, id_curso) VALUES (1, :cid)"), {"cid": cid}
+            text(
+                "INSERT INTO PENSUM_CURSO "
+                "(id_pensum, id_curso, nivel_ciclo_sugerido, obligatorio) "
+                "VALUES (1, :cid, 1, 'S')"
+            ),
+            {"cid": cid},
         )
         self.session.flush()
 

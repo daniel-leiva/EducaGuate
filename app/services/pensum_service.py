@@ -5,7 +5,14 @@ from sqlalchemy import func, select, text
 from sqlalchemy.orm import Session, joinedload
 
 from app.database import get_db_session
-from app.models.academic import CarreraPrograma, EstudiantePensum, Pensum
+from app.models.academic import (
+    CarreraPrograma,
+    Curso,
+    EstudiantePensum,
+    Pensum,
+    PensumCurso,
+    Prerrequisito,
+)
 
 
 def _get_session(db_session: Session | None = None) -> tuple[Session, bool]:
@@ -379,5 +386,334 @@ def delete_pensum_exceptional(
         _execute(db_session)
         return
 
+    with get_db_session() as session:
+        _execute(session)
+
+
+def _validate_pensum_course_data(data: dict[str, Any]) -> tuple[int, int, str]:
+    try:
+        id_curso = int(data.get("id_curso"))
+    except (TypeError, ValueError):
+        raise ValueError("El curso seleccionado no es válido.")
+    try:
+        ciclo = int(data.get("nivel_ciclo_sugerido"))
+    except (TypeError, ValueError):
+        raise ValueError("El ciclo sugerido debe ser un entero entre 1 y 99.")
+    obligatorio = data.get("obligatorio")
+
+    if id_curso <= 0:
+        raise ValueError("El curso seleccionado no es válido.")
+    if not 1 <= ciclo <= 99:
+        raise ValueError("El ciclo sugerido debe estar entre 1 y 99.")
+    if obligatorio not in ("S", "N"):
+        raise ValueError("La obligatoriedad debe ser S o N.")
+    return id_curso, ciclo, obligatorio
+
+
+def list_pensum_courses(
+    id_pensum: int, db_session: Session | None = None
+) -> list[PensumCurso]:
+    """Lista los cursos de una malla ordenados por ciclo y código."""
+    session, should_close = _get_session(db_session)
+    try:
+        if session.get(Pensum, id_pensum) is None:
+            raise ValueError(f"El pensum con ID {id_pensum} no existe en el sistema.")
+        stmt = (
+            select(PensumCurso)
+            .where(PensumCurso.id_pensum == id_pensum)
+            .join(PensumCurso.curso)
+            .options(joinedload(PensumCurso.curso))
+            .order_by(
+                PensumCurso.nivel_ciclo_sugerido,
+                Curso.codigo,
+            )
+        )
+        items = list(session.scalars(stmt).all())
+        if should_close:
+            session.expunge_all()
+        return items
+    finally:
+        if should_close:
+            session.close()
+
+
+def add_pensum_course(
+    id_pensum: int,
+    data: dict[str, Any],
+    db_session: Session | None = None,
+) -> PensumCurso:
+    """Asigna un curso existente a un Pensum."""
+    id_curso, ciclo, obligatorio = _validate_pensum_course_data(data)
+
+    def _execute(session: Session) -> PensumCurso:
+        if session.get(Pensum, id_pensum) is None:
+            raise ValueError(f"El pensum con ID {id_pensum} no existe en el sistema.")
+        if session.get(Curso, id_curso) is None:
+            raise ValueError(f"El curso con ID {id_curso} no existe en el sistema.")
+        if session.get(PensumCurso, (id_pensum, id_curso)) is not None:
+            raise ValueError("El curso ya está asignado a este pensum.")
+        assignment = PensumCurso(
+            id_pensum=id_pensum,
+            id_curso=id_curso,
+            nivel_ciclo_sugerido=ciclo,
+            obligatorio=obligatorio,
+        )
+        session.add(assignment)
+        session.flush()
+        return assignment
+
+    if db_session is not None:
+        return _execute(db_session)
+    with get_db_session() as session:
+        return _execute(session)
+
+
+def update_pensum_course(
+    id_pensum: int,
+    id_curso: int,
+    data: dict[str, Any],
+    db_session: Session | None = None,
+) -> PensumCurso:
+    """Actualiza ciclo y obligatoriedad de una asignación."""
+    _id_curso, ciclo, obligatorio = _validate_pensum_course_data(
+        {**data, "id_curso": id_curso}
+    )
+
+    def _execute(session: Session) -> PensumCurso:
+        assignment = session.get(PensumCurso, (id_pensum, id_curso))
+        if assignment is None:
+            raise ValueError("El curso no está asignado a este pensum.")
+        assignment.nivel_ciclo_sugerido = ciclo
+        assignment.obligatorio = obligatorio
+        session.flush()
+        return assignment
+
+    if db_session is not None:
+        return _execute(db_session)
+    with get_db_session() as session:
+        return _execute(session)
+
+
+def delete_pensum_course(
+    id_pensum: int,
+    id_curso: int,
+    db_session: Session | None = None,
+) -> None:
+    """Retira una asignación si no participa en prerrequisitos."""
+
+    def _execute(session: Session) -> None:
+        assignment = session.get(PensumCurso, (id_pensum, id_curso))
+        if assignment is None:
+            raise ValueError("El curso no está asignado a este pensum.")
+        dependency_count = session.scalar(
+            text(
+                "SELECT COUNT(*) FROM PRERREQUISITO "
+                "WHERE id_pensum = :id_pensum "
+                "AND (id_curso_objetivo = :id_curso "
+                "OR id_curso_requerido = :id_curso)"
+            ),
+            {"id_pensum": id_pensum, "id_curso": id_curso},
+        ) or 0
+        if dependency_count:
+            raise ValueError(
+                "No se puede retirar el curso porque participa en prerrequisitos."
+            )
+        session.delete(assignment)
+        session.flush()
+
+    if db_session is not None:
+        _execute(db_session)
+        return
+    with get_db_session() as session:
+        _execute(session)
+
+
+def _validate_prerequisite_ids(data: dict[str, Any]) -> tuple[int, int]:
+    try:
+        objective = int(data.get("id_curso_objetivo"))
+        required = int(data.get("id_curso_requerido"))
+    except (TypeError, ValueError):
+        raise ValueError("Los cursos seleccionados no son válidos.")
+    if objective <= 0 or required <= 0:
+        raise ValueError("Los cursos seleccionados no son válidos.")
+    if objective == required:
+        raise ValueError("Un curso no puede ser prerrequisito de sí mismo.")
+    return objective, required
+
+
+def _get_pensum_assignment(
+    session: Session, id_pensum: int, id_curso: int
+) -> PensumCurso:
+    assignment = session.get(PensumCurso, (id_pensum, id_curso))
+    if assignment is None:
+        raise ValueError("Ambos cursos deben pertenecer a la malla del Pensum.")
+    return assignment
+
+
+def _would_create_prerequisite_cycle(
+    session: Session,
+    id_pensum: int,
+    id_curso_objetivo: int,
+    id_curso_requerido: int,
+    exclude: tuple[int, int] | None = None,
+) -> bool:
+    """Comprueba si required -> objective cerraría un ciclo dirigido."""
+    edges: dict[int, set[int]] = {}
+    stmt = select(Prerrequisito).where(Prerrequisito.id_pensum == id_pensum)
+    for relation in session.scalars(stmt):
+        if exclude and (
+            relation.id_curso_objetivo,
+            relation.id_curso_requerido,
+        ) == exclude:
+            continue
+        edges.setdefault(
+            relation.id_curso_requerido, set()
+        ).add(relation.id_curso_objetivo)
+
+    pending = [id_curso_objetivo]
+    visited: set[int] = set()
+    while pending:
+        current = pending.pop()
+        if current == id_curso_requerido:
+            return True
+        if current in visited:
+            continue
+        visited.add(current)
+        pending.extend(edges.get(current, ()))
+    return False
+
+
+def list_prerequisites(
+    id_pensum: int,
+    id_curso_objetivo: int | None = None,
+    db_session: Session | None = None,
+) -> list[Prerrequisito]:
+    """Lista prerrequisitos con los datos de ambos cursos precargados."""
+    session, should_close = _get_session(db_session)
+    try:
+        if session.get(Pensum, id_pensum) is None:
+            raise ValueError(f"El pensum con ID {id_pensum} no existe en el sistema.")
+        stmt = select(Prerrequisito).where(Prerrequisito.id_pensum == id_pensum)
+        if id_curso_objetivo is not None:
+            stmt = stmt.where(
+                Prerrequisito.id_curso_objetivo == id_curso_objetivo
+            )
+        stmt = stmt.options(
+            joinedload(Prerrequisito.objetivo).joinedload(PensumCurso.curso),
+            joinedload(Prerrequisito.requerido).joinedload(PensumCurso.curso),
+        ).order_by(
+            Prerrequisito.id_curso_objetivo,
+            Prerrequisito.id_curso_requerido,
+        )
+        result = list(session.scalars(stmt).unique().all())
+        if should_close:
+            session.expunge_all()
+        return result
+    finally:
+        if should_close:
+            session.close()
+
+
+def add_prerequisite(
+    id_pensum: int,
+    data: dict[str, Any],
+    db_session: Session | None = None,
+) -> Prerrequisito:
+    """Agrega una relación y rechaza duplicados y ciclos."""
+    objective, required = _validate_prerequisite_ids(data)
+
+    def _execute(session: Session) -> Prerrequisito:
+        if session.get(Pensum, id_pensum) is None:
+            raise ValueError(f"El pensum con ID {id_pensum} no existe en el sistema.")
+        _get_pensum_assignment(session, id_pensum, objective)
+        _get_pensum_assignment(session, id_pensum, required)
+        if session.get(Prerrequisito, (id_pensum, objective, required)):
+            raise ValueError("El prerrequisito ya existe.")
+        if _would_create_prerequisite_cycle(
+            session, id_pensum, objective, required
+        ):
+            raise ValueError("La relación crearía un ciclo de prerrequisitos.")
+        relation = Prerrequisito(
+            id_pensum=id_pensum,
+            id_curso_objetivo=objective,
+            id_curso_requerido=required,
+        )
+        session.add(relation)
+        session.flush()
+        return relation
+
+    if db_session is not None:
+        return _execute(db_session)
+    with get_db_session() as session:
+        return _execute(session)
+
+
+def update_prerequisite(
+    id_pensum: int,
+    id_curso_objetivo: int,
+    id_curso_requerido: int,
+    data: dict[str, Any],
+    db_session: Session | None = None,
+) -> Prerrequisito:
+    """Cambia el curso requerido manteniendo el objetivo."""
+    objective, required = _validate_prerequisite_ids(
+        {
+            "id_curso_objetivo": id_curso_objetivo,
+            "id_curso_requerido": data.get("id_curso_requerido"),
+        }
+    )
+
+    def _execute(session: Session) -> Prerrequisito:
+        relation = session.get(
+            Prerrequisito,
+            (id_pensum, id_curso_objetivo, id_curso_requerido),
+        )
+        if relation is None:
+            raise ValueError("El prerrequisito no existe.")
+        _get_pensum_assignment(session, id_pensum, objective)
+        _get_pensum_assignment(session, id_pensum, required)
+        if required != id_curso_requerido and session.get(
+            Prerrequisito, (id_pensum, objective, required)
+        ):
+            raise ValueError("El prerrequisito ya existe.")
+        if _would_create_prerequisite_cycle(
+            session,
+            id_pensum,
+            objective,
+            required,
+            exclude=(objective, id_curso_requerido),
+        ):
+            raise ValueError("La relación crearía un ciclo de prerrequisitos.")
+        relation.id_curso_requerido = required
+        session.flush()
+        return relation
+
+    if db_session is not None:
+        return _execute(db_session)
+    with get_db_session() as session:
+        return _execute(session)
+
+
+def delete_prerequisite(
+    id_pensum: int,
+    id_curso_objetivo: int,
+    id_curso_requerido: int,
+    db_session: Session | None = None,
+) -> None:
+    """Elimina solo la relación, nunca los cursos ni sus asignaciones."""
+
+    def _execute(session: Session) -> None:
+        relation = session.get(
+            Prerrequisito,
+            (id_pensum, id_curso_objetivo, id_curso_requerido),
+        )
+        if relation is None:
+            raise ValueError("El prerrequisito no existe.")
+        session.delete(relation)
+        session.flush()
+
+    if db_session is not None:
+        _execute(db_session)
+        return
     with get_db_session() as session:
         _execute(session)

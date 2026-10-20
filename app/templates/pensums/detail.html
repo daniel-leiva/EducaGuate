@@ -10,6 +10,9 @@
     <a href="{{ url_for('pensums.edit_pensum_view', id_pensum=pensum.id_pensum) }}" class="btn btn-primary btn-sm">
       Editar Pensum
     </a>
+    <a href="{{ url_for('pensums.pensum_curriculum_view', id_pensum=pensum.id_pensum) }}" class="btn btn-secondary btn-sm">
+      Ver Malla Curricular
+    </a>
     {% if pensum.estado == 'VIGENTE' %}
       <form method="POST" action="{{ url_for('pensums.deactivate_pensum_view', id_pensum=pensum.id_pensum) }}">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">

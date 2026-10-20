@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Editar prerrequisito{% endblock %}
+{% block page_title %}Editar prerrequisito{% endblock %}
+{% block page_subtitle %}{{ relation.objetivo.curso.codigo }} - {{ relation.objetivo.curso.nombre }}{% endblock %}
+
+{% block content %}
+<section class="card max-w-2xl">
+  <div class="card-header">
+    <h2 class="text-base font-bold text-gray-900">Curso requerido</h2>
+  </div>
+  <div class="card-body">
+    <form method="POST" class="space-y-4">
+      {{ form.hidden_tag() }}
+      <div>
+        {{ form.id_curso_requerido.label(class="form-label") }}
+        {{ form.id_curso_requerido(class="form-select") }}
+        {% for error in form.id_curso_requerido.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+        <a href="{{ url_for('pensums.pensum_curriculum_view', id_pensum=pensum.id_pensum) }}" class="btn btn-secondary">Cancelar</a>
+      </div>
+    </form>
+  </div>
+</section>
+{% endblock %}

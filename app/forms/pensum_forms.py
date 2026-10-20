@@ -60,3 +60,105 @@ class PensumDeleteForm(FlaskForm):
             )
         ],
     )
+
+
+class PensumCursoCreateForm(FlaskForm):
+    """Formulario para asignar un curso a una malla curricular."""
+
+    id_curso = SelectField(
+        "Curso",
+        choices=[],
+        coerce=int,
+        validators=[DataRequired(message="Debe seleccionar un curso.")],
+    )
+    nivel_ciclo_sugerido = IntegerField(
+        "Ciclo sugerido",
+        validators=[
+            InputRequired(message="El ciclo sugerido es obligatorio."),
+            NumberRange(
+                min=1,
+                max=99,
+                message="El ciclo sugerido debe estar entre 1 y 99.",
+            ),
+        ],
+    )
+    obligatorio = SelectField(
+        "Obligatorio",
+        choices=[("S", "Sí"), ("N", "No")],
+        validators=[DataRequired(message="Debe indicar si el curso es obligatorio.")],
+    )
+
+
+class PensumCursoEditForm(FlaskForm):
+    """Formulario para editar ciclo y obligatoriedad de una asignación."""
+
+    nivel_ciclo_sugerido = IntegerField(
+        "Ciclo sugerido",
+        validators=[
+            InputRequired(message="El ciclo sugerido es obligatorio."),
+            NumberRange(
+                min=1,
+                max=99,
+                message="El ciclo sugerido debe estar entre 1 y 99.",
+            ),
+        ],
+    )
+    obligatorio = SelectField(
+        "Obligatorio",
+        choices=[("S", "Sí"), ("N", "No")],
+        validators=[DataRequired(message="Debe indicar si el curso es obligatorio.")],
+    )
+
+
+class PensumCursoDeleteForm(FlaskForm):
+    """Confirmación explícita para retirar un curso de una malla."""
+
+    confirmar_retiro = BooleanField(
+        "Confirmo el retiro del curso de esta malla curricular",
+        validators=[
+            DataRequired(
+                message="Debe marcar la casilla de confirmación para retirar el curso."
+            )
+        ],
+    )
+
+
+class PrerrequisitoCreateForm(FlaskForm):
+    """Formulario para agregar un prerrequisito dentro de una malla."""
+
+    id_curso_objetivo = SelectField(
+        "Curso objetivo",
+        choices=[],
+        coerce=int,
+        validators=[DataRequired(message="Debe seleccionar el curso objetivo.")],
+    )
+    id_curso_requerido = SelectField(
+        "Curso requerido",
+        choices=[],
+        coerce=int,
+        validators=[DataRequired(message="Debe seleccionar el curso requerido.")],
+    )
+
+
+class PrerrequisitoEditForm(FlaskForm):
+    """Formulario para cambiar el curso requerido de una relación."""
+
+    id_curso_requerido = SelectField(
+        "Curso requerido",
+        choices=[],
+        coerce=int,
+        validators=[DataRequired(message="Debe seleccionar el curso requerido.")],
+    )
+
+
+class PrerrequisitoDeleteForm(FlaskForm):
+    """Confirmación explícita para eliminar una relación."""
+
+    confirmar_eliminacion = BooleanField(
+        "Confirmo la eliminación del prerrequisito",
+        validators=[
+            DataRequired(
+                message="Debe marcar la casilla de confirmación para eliminar el prerrequisito."
+            )
+        ],
+    )

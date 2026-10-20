@@ -42,8 +42,8 @@ class TestPensumMutationsOracle(unittest.TestCase):
         cls.db_user = os.environ["TEST_DB_USER"].upper()
         cls.db_password = os.environ["TEST_DB_PASSWORD"]
 
-        if cls.db_host not in {"127.0.0.1", "localhost"}:
-            raise AssertionError("BLOQUEO: Oracle debe ser un host local.")
+        if cls.db_host != "127.0.0.1":
+            raise AssertionError("BLOQUEO: Oracle debe usar exclusivamente 127.0.0.1.")
         if cls.db_port != "1522":
             raise AssertionError("BLOQUEO: las pruebas requieren el puerto 1522.")
         if cls.db_service != "FREEPDB1":

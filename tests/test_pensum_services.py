@@ -11,6 +11,7 @@ from app.models.academic import (
     Estudiante,
     EstudiantePensum,
     Pensum,
+    PensumCurso,
 )
 from app.models.base import Base
 from app.services import pensum_service
@@ -22,20 +23,7 @@ class TestPensumServices(unittest.TestCase):
         cls.engine = create_engine("sqlite:///:memory:")
         Base.metadata.create_all(cls.engine)
         with cls.engine.begin() as connection:
-            connection.execute(text("PRAGMA foreign_keys = ON"))
-            connection.execute(
-                text(
-                    """
-                    CREATE TABLE PENSUM_CURSO (
-                        id_pensum INTEGER NOT NULL,
-                        id_curso INTEGER NOT NULL,
-                        PRIMARY KEY (id_pensum, id_curso),
-                        FOREIGN KEY (id_pensum) REFERENCES PENSUM (id_pensum),
-                        FOREIGN KEY (id_curso) REFERENCES CURSO (id_curso)
-                    )
-                    """
-                )
-            )
+            connection.exec_driver_sql("PRAGMA foreign_keys = ON")
         cls.Session = sessionmaker(bind=cls.engine, autoflush=False, autocommit=False)
 
         with cls.Session() as session:
@@ -390,8 +378,9 @@ class TestPensumServices(unittest.TestCase):
         self.session.flush()
         self.session.execute(
             text(
-                "INSERT INTO PENSUM_CURSO (id_pensum, id_curso) "
-                "VALUES (:id_pensum, :id_curso)"
+                "INSERT INTO PENSUM_CURSO "
+                "(id_pensum, id_curso, nivel_ciclo_sugerido, obligatorio) "
+                "VALUES (:id_pensum, :id_curso, 1, 'S')"
             ),
             {"id_pensum": id_pensum, "id_curso": course.id_curso},
         )
@@ -500,24 +489,14 @@ class TestPensumServices(unittest.TestCase):
                 tables=[
                     CarreraPrograma.__table__,
                     Pensum.__table__,
+                    Curso.__table__,
                     Estudiante.__table__,
                     EstudiantePensum.__table__,
+                    PensumCurso.__table__,
                 ],
             )
             with isolated_engine.begin() as connection:
                 connection.execute(text("PRAGMA foreign_keys = ON"))
-                connection.execute(
-                    text(
-                        """
-                        CREATE TABLE PENSUM_CURSO (
-                            id_pensum INTEGER NOT NULL,
-                            id_curso INTEGER NOT NULL,
-                            PRIMARY KEY (id_pensum, id_curso),
-                            FOREIGN KEY (id_pensum) REFERENCES PENSUM (id_pensum)
-                        )
-                        """
-                    )
-                )
 
             IsolatedSession = sessionmaker(
                 bind=isolated_engine, autoflush=False, autocommit=False
