@@ -34,6 +34,12 @@ from app.forms.operations_forms import (
     AsignacionForm,
     SeccionDocenteForm,
 )
+from app.forms.evaluation_forms import (
+    ActividadForm,
+    NotaForm,
+    SesionClaseForm,
+    AsistenciaForm,
+)
 
 __all__ = [
     "CareerCreateForm",
@@ -62,4 +68,8 @@ __all__ = [
     "HorarioSeccionForm",
     "AsignacionForm",
     "SeccionDocenteForm",
+    "ActividadForm",
+    "NotaForm",
+    "SesionClaseForm",
+    "AsistenciaForm",
 ]

@@ -5,6 +5,9 @@
 {% block page_actions %}
 <a class="btn-secondary" href="{{ url_for('operations.secciones') }}">Volver</a>
 <a class="btn-primary" href="{{ url_for('operations.edit_seccion', id_seccion=seccion.id_seccion) }}">Editar sección</a>
+<a class="btn-secondary" href="{{ url_for('operations.activities', id_seccion=seccion.id_seccion) }}">Actividades</a>
+<a class="btn-secondary" href="{{ url_for('operations.grades', id_seccion=seccion.id_seccion) }}">Notas</a>
+<a class="btn-secondary" href="{{ url_for('operations.attendance', id_seccion=seccion.id_seccion) }}">Asistencia</a>
 {% endblock %}
 {% block content %}
 <div class="grid gap-4 md:grid-cols-2">

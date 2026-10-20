@@ -18,6 +18,7 @@ from .operations import (
     IntentoAsignacion,
     Asignacion,
 )
+from .evaluation import ActividadEvaluativa, NotaActividad, SesionClase, Asistencia
 
 __all__ = [
     "Base",
@@ -36,4 +37,8 @@ __all__ = [
     "HorarioSeccion",
     "IntentoAsignacion",
     "Asignacion",
+    "ActividadEvaluativa",
+    "NotaActividad",
+    "SesionClase",
+    "Asistencia",
 ]

@@ -49,3 +49,22 @@ def sections_over_90_percent(
         return _rows(db_session, "03_secciones_ocupacion_90.sql")
     with get_db_read_session() as session:
         return _rows(session, "03_secciones_ocupacion_90.sql")
+
+
+def high_average_insolvent_students(
+    search: str | None = None,
+    db_session: Session | None = None,
+) -> list[dict[str, Any]]:
+    if db_session is not None:
+        rows = _rows(db_session, "07_promedio_alto_insolvencia.sql")
+    else:
+        with get_db_read_session() as session:
+            rows = _rows(session, "07_promedio_alto_insolvencia.sql")
+    if search and search.strip():
+        term = search.strip().casefold()
+        rows = [
+            row for row in rows
+            if term in str(row.get("CARNE", "")).casefold()
+            or term in str(row.get("NOMBRE_ESTUDIANTE", "")).casefold()
+        ]
+    return rows

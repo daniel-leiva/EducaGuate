@@ -60,6 +60,10 @@
               <span class="font-semibold block">Ocupación de secciones</span>
               <span class="text-gray-500 text-[11px]">Consulta 3 del ciclo activo</span>
             </a>
+            <a href="{{ url_for('operations.high_average_insolvent_report') }}" class="block px-4 py-2.5 text-xs text-gray-700 hover:bg-blue-50 hover:text-blue-900 transition-colors">
+              <span class="font-semibold block">Promedio e insolvencia</span>
+              <span class="text-gray-500 text-[11px]">Consulta 7 financiera</span>
+            </a>
           </div>
         </div>
       </div>
@@ -103,6 +107,9 @@
       </a>
       <a href="{{ url_for('operations.occupancy_report') }}" class="block px-3 py-1.5 text-sm text-blue-200 hover:text-white">
         Ocupación de secciones
+      </a>
+      <a href="{{ url_for('operations.high_average_insolvent_report') }}" class="block px-3 py-1.5 text-sm text-blue-200 hover:text-white">
+        Promedio e insolvencia
       </a>
     </div>
   </div>

@@ -7,8 +7,12 @@ from app.forms import (
     HorarioSeccionForm,
     SeccionDocenteForm,
     SeccionForm,
+    ActividadForm,
+    NotaForm,
+    SesionClaseForm,
+    AsistenciaForm,
 )
-from app.services import operations_service, report_service
+from app.services import evaluation_service, operations_service, report_service
 from app.services import course_service
 
 
@@ -44,6 +48,20 @@ def occupancy_report():
         flash("No fue posible consultar el reporte de ocupación.", "danger")
         rows = []
     return render_template("operations/occupancy.html", rows=rows)
+
+
+@operations_bp.get("/reportes/insolvencia")
+@operations_bp.get("/reportes/consulta-7")
+def high_average_insolvent_report():
+    search = request.args.get("buscar", "").strip()
+    try:
+        rows = report_service.high_average_insolvent_students(search or None)
+    except Exception:
+        flash("No fue posible consultar el reporte de solvencia.", "danger")
+        rows = []
+    return render_template(
+        "operations/high_average_insolvent.html", rows=rows, search=search
+    )
 
 
 @operations_bp.route("/docentes/nuevo", methods=["GET", "POST"])
@@ -353,6 +371,137 @@ def delete_horario(id_horario: int):
         flash("Horario eliminado correctamente.", "success")
     except ValueError as exc:
         flash(str(exc), "danger")
+    return redirect(request.referrer or url_for("operations.secciones"))
+
+
+@operations_bp.get("/secciones/<int:id_seccion>/actividades")
+def activities(id_seccion: int):
+    return render_template(
+        "operations/activities.html",
+        id_seccion=id_seccion,
+        activities=evaluation_service.list_activities(id_seccion),
+    )
+
+
+@operations_bp.route("/secciones/<int:id_seccion>/actividades/nueva", methods=["GET", "POST"])
+def create_activity(id_seccion: int):
+    form = ActividadForm()
+    if form.validate_on_submit():
+        try:
+            evaluation_service.create_activity(id_seccion, {
+                "tipo": form.tipo.data,
+                "nombre": form.nombre.data,
+                "ponderacion": form.ponderacion.data,
+                "fecha_entrega": form.fecha_entrega.data,
+            })
+            flash("Actividad registrada correctamente.", "success")
+            return redirect(url_for("operations.activities", id_seccion=id_seccion))
+        except ValueError as exc:
+            flash(str(exc), "danger")
+    return render_template("operations/form.html", form=form, title="Nueva actividad")
+
+
+@operations_bp.route("/actividades/<int:id_actividad>/editar", methods=["GET", "POST"])
+def edit_activity(id_actividad: int):
+    activity = evaluation_service.get_activity(id_actividad)
+    if activity is None:
+        return "Actividad no encontrada", 404
+    form = ActividadForm()
+    if request.method == "GET":
+        form.tipo.data = activity.tipo
+        form.nombre.data = activity.nombre
+        form.ponderacion.data = activity.ponderacion
+        form.fecha_entrega.data = activity.fecha_entrega.strftime("%Y-%m-%dT%H:%M")
+    if form.validate_on_submit():
+        try:
+            evaluation_service.update_activity(id_actividad, {
+                "tipo": form.tipo.data,
+                "nombre": form.nombre.data,
+                "ponderacion": form.ponderacion.data,
+                "fecha_entrega": form.fecha_entrega.data,
+            })
+            flash("Actividad actualizada correctamente.", "success")
+            return redirect(url_for("operations.activities", id_seccion=activity.id_seccion))
+        except ValueError as exc:
+            flash(str(exc), "danger")
+    return render_template("operations/form.html", form=form, title="Editar actividad")
+
+
+@operations_bp.post("/actividades/<int:id_actividad>/eliminar")
+def delete_activity(id_actividad: int):
+    activity = evaluation_service.get_activity(id_actividad)
+    if activity is None:
+        return "Actividad no encontrada", 404
+    try:
+        evaluation_service.delete_activity(id_actividad)
+        flash("Actividad eliminada correctamente.", "success")
+    except ValueError as exc:
+        flash(str(exc), "danger")
+    return redirect(url_for("operations.activities", id_seccion=activity.id_seccion))
+
+
+@operations_bp.get("/secciones/<int:id_seccion>/notas")
+def grades(id_seccion: int):
+    return render_template(
+        "operations/grades.html",
+        id_seccion=id_seccion,
+        rows=evaluation_service.section_grade_rows(id_seccion),
+    )
+
+
+@operations_bp.post("/asignaciones/<int:id_asignacion>/actividades/<int:id_actividad>/nota")
+def save_grade(id_asignacion: int, id_actividad: int):
+    form = NotaForm()
+    if form.validate_on_submit():
+        try:
+            evaluation_service.save_grade(id_asignacion, id_actividad, form.nota_obtenida.data)
+            flash("Nota registrada correctamente.", "success")
+        except ValueError as exc:
+            flash(str(exc), "danger")
+    else:
+        flash("La nota no es válida.", "danger")
+    return redirect(request.referrer or url_for("operations.secciones"))
+
+
+@operations_bp.route("/secciones/<int:id_seccion>/sesiones/nueva", methods=["GET", "POST"])
+def create_class_session(id_seccion: int):
+    form = SesionClaseForm()
+    if form.validate_on_submit():
+        try:
+            evaluation_service.create_class_session(id_seccion, {
+                "fecha": form.fecha.data, "tema": form.tema.data,
+            })
+            flash("Sesión de clase registrada.", "success")
+            return redirect(url_for("operations.section_detail", id_seccion=id_seccion))
+        except ValueError as exc:
+            flash(str(exc), "danger")
+    return render_template("operations/form.html", form=form, title="Nueva sesión de clase")
+
+
+@operations_bp.get("/secciones/<int:id_seccion>/asistencia")
+def attendance(id_seccion: int):
+    return render_template(
+        "operations/attendance.html",
+        id_seccion=id_seccion,
+        sessions=evaluation_service.list_class_sessions(id_seccion),
+        summary=evaluation_service.attendance_summary(id_seccion),
+        entries=evaluation_service.attendance_entries(id_seccion),
+    )
+
+
+@operations_bp.post("/asignaciones/<int:id_asignacion>/sesiones/<int:id_sesion>/asistencia")
+def save_attendance(id_asignacion: int, id_sesion: int):
+    form = AsistenciaForm()
+    if form.validate_on_submit():
+        try:
+            evaluation_service.save_attendance(
+                id_asignacion, id_sesion, form.estado.data
+            )
+            flash("Asistencia registrada correctamente.", "success")
+        except ValueError as exc:
+            flash(str(exc), "danger")
+    else:
+        flash("El estado de asistencia no es válido.", "danger")
     return redirect(request.referrer or url_for("operations.secciones"))
 
 
