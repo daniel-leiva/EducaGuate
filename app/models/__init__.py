@@ -1,5 +1,5 @@
 from .base import Base
-from .academic import CarreraPrograma, Pensum, Estudiante, EstudiantePensum
+from .academic import CarreraPrograma, Pensum, Estudiante, EstudiantePensum, Curso
 
 __all__ = [
     "Base",
@@ -7,4 +7,5 @@ __all__ = [
     "Pensum",
     "Estudiante",
     "EstudiantePensum",
+    "Curso",
 ]

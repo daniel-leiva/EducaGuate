@@ -4,6 +4,11 @@ from app.forms.career_forms import (
     CareerStatusForm,
     CareerDeleteForm,
 )
+from app.forms.course_forms import (
+    CourseCreateForm,
+    CourseEditForm,
+    CourseDeleteForm,
+)
 from app.forms.student_forms import (
     StudentCreateForm,
     StudentEditForm,
@@ -16,6 +21,9 @@ __all__ = [
     "CareerEditForm",
     "CareerStatusForm",
     "CareerDeleteForm",
+    "CourseCreateForm",
+    "CourseEditForm",
+    "CourseDeleteForm",
     "StudentCreateForm",
     "StudentEditForm",
     "StudentEnrollmentWithdrawForm",
