@@ -188,8 +188,9 @@ class TestSeguridadInfra(unittest.TestCase):
         self.assertEqual(res_json.status_code, 200)
         self.assertEqual(res_json.get_json()["proyecto"], "EducaGuate")
 
-        # /health/db
-        res_health = self.client.get('/health/db')
+        # /health/db conserva su contrato; la conexión Oracle se prueba aparte.
+        with patch("app.routes.main.verificar_conexion", return_value=26):
+            res_health = self.client.get('/health/db')
         self.assertEqual(res_health.status_code, 200)
         self.assertEqual(res_health.get_json()["tablas"], 26)
 
