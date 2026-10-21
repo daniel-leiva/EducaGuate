@@ -52,8 +52,8 @@
   </tr>{% else %}<tr><td class="table-td" colspan="6">Este estudiante no tiene cuotas registradas (sin historial financiero).</td></tr>{% endfor %}</tbody>
 </table></div>
 <div class="flex flex-wrap gap-3">
-  <a class="btn-secondary" href="{{ url_for('financial.cuotas', id_estudiante=situacion.id_estudiante) }}">Ver cuotas</a>
-  <a class="btn-secondary" href="{{ url_for('financial.pagos', id_estudiante=situacion.id_estudiante) }}">Ver pagos</a>
-  <a class="btn-secondary" href="{{ url_for('financial.solvencia') }}">Volver</a>
+  <a class="btn btn-secondary" href="{{ url_for('financial.cuotas', id_estudiante=situacion.id_estudiante) }}">Ver cuotas</a>
+  <a class="btn btn-secondary" href="{{ url_for('financial.pagos', id_estudiante=situacion.id_estudiante) }}">Ver pagos</a>
+  <a class="btn btn-secondary" href="{{ url_for('financial.solvencia') }}">Volver</a>
 </div>
 {% endblock %}

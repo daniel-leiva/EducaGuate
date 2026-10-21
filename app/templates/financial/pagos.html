@@ -2,7 +2,7 @@
 {% block title %}Pagos{% endblock %}
 {% block page_title %}Pagos{% endblock %}
 {% block page_subtitle %}Historial de pagos registrados contra cuotas{% endblock %}
-{% block page_actions %}<a class="btn-primary" href="{{ url_for('financial.create_pago') }}">Registrar pago</a>{% endblock %}
+{% block page_actions %}<a class="btn btn-primary" href="{{ url_for('financial.create_pago') }}">Registrar pago</a>{% endblock %}
 {% block content %}
 <form method="get" class="card p-5 mb-6 flex flex-col sm:flex-row gap-3 items-end">
   <div class="flex-1 w-full">
@@ -14,7 +14,7 @@
       {% endfor %}
     </select>
   </div>
-  <button class="btn-primary" type="submit">Filtrar</button>
+  <button class="btn btn-primary" type="submit">Filtrar</button>
 </form>
 <div class="table-container"><table class="table-base">
   <thead><tr>
@@ -30,7 +30,7 @@
     <td class="table-td">Q {{ '%.2f'|format(row.monto) }}</td>
     <td class="table-td">{{ row.referencia }}</td>
     <td class="table-td">{{ row.medio }}</td>
-    <td class="table-td"><a class="btn-secondary" href="{{ url_for('financial.pago_detail', id_pago=row.id_pago) }}">Ver</a></td>
+    <td class="table-td"><a class="btn btn-secondary" href="{{ url_for('financial.pago_detail', id_pago=row.id_pago) }}">Ver</a></td>
   </tr>{% else %}<tr><td class="table-td" colspan="8">No hay pagos registrados.</td></tr>{% endfor %}</tbody>
 </table></div>
 {% endblock %}

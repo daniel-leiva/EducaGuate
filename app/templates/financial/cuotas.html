@@ -2,7 +2,7 @@
 {% block title %}Cuotas{% endblock %}
 {% block page_title %}Cuotas{% endblock %}
 {% block page_subtitle %}Cobros por estudiante y periodo conforme al DDL oficial{% endblock %}
-{% block page_actions %}<a class="btn-primary" href="{{ url_for('financial.create_cuota') }}">Nueva cuota</a>{% endblock %}
+{% block page_actions %}<a class="btn btn-primary" href="{{ url_for('financial.create_cuota') }}">Nueva cuota</a>{% endblock %}
 {% block content %}
 <form method="get" class="card p-5 mb-6 flex flex-col sm:flex-row gap-3 items-end">
   <div class="flex-1 w-full">
@@ -22,7 +22,7 @@
       {% endfor %}
     </select>
   </div>
-  <button class="btn-primary" type="submit">Filtrar</button>
+  <button class="btn btn-primary" type="submit">Filtrar</button>
 </form>
 <div class="table-container"><table class="table-base">
   <thead><tr>
@@ -46,7 +46,7 @@
         {% elif row.estado == 'PAGADA' %}bg-green-100 text-green-800
         {% else %}bg-gray-200 text-gray-700{% endif %}">{{ row.estado }}</span>
     </td>
-    <td class="table-td"><a class="btn-secondary" href="{{ url_for('financial.cuota_detail', id_cuota=row.id_cuota) }}">Ver</a></td>
+    <td class="table-td"><a class="btn btn-secondary" href="{{ url_for('financial.cuota_detail', id_cuota=row.id_cuota) }}">Ver</a></td>
   </tr>{% else %}<tr><td class="table-td" colspan="9">No hay cuotas para los criterios indicados.</td></tr>{% endfor %}</tbody>
 </table></div>
 {% endblock %}

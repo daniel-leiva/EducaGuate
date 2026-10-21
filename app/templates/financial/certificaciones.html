@@ -2,7 +2,7 @@
 {% block title %}Certificaciones{% endblock %}
 {% block page_title %}Certificaciones{% endblock %}
 {% block page_subtitle %}Emisión y anulación de documentos conforme al DDL oficial{% endblock %}
-{% block page_actions %}<a class="btn-primary" href="{{ url_for('financial.create_certificacion') }}">Emitir certificación</a>{% endblock %}
+{% block page_actions %}<a class="btn btn-primary" href="{{ url_for('financial.create_certificacion') }}">Emitir certificación</a>{% endblock %}
 {% block content %}
 <form method="get" class="card p-5 mb-6 flex flex-col sm:flex-row gap-3 items-end">
   <div class="flex-1 w-full">
@@ -22,7 +22,7 @@
       {% endfor %}
     </select>
   </div>
-  <button class="btn-primary" type="submit">Filtrar</button>
+  <button class="btn btn-primary" type="submit">Filtrar</button>
 </form>
 <div class="table-container"><table class="table-base">
   <thead><tr>
@@ -41,7 +41,7 @@
         {% if row.estado == 'EMITIDA' %}bg-green-100 text-green-800
         {% else %}bg-gray-200 text-gray-700{% endif %}">{{ row.estado }}</span>
     </td>
-    <td class="table-td"><a class="btn-secondary" href="{{ url_for('financial.certificacion_detail', id_certificacion=row.id_certificacion) }}">Ver</a></td>
+    <td class="table-td"><a class="btn btn-secondary" href="{{ url_for('financial.certificacion_detail', id_certificacion=row.id_certificacion) }}">Ver</a></td>
   </tr>{% else %}<tr><td class="table-td" colspan="7">No hay certificaciones para los criterios indicados.</td></tr>{% endfor %}</tbody>
 </table></div>
 {% endblock %}

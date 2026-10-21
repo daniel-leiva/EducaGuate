@@ -3,6 +3,6 @@
 {% block page_title %}Estudiantes con promedio alto e insolvencia{% endblock %}
 {% block page_subtitle %}Consulta 7 — promedio mayor a 85 y deuda vencida{% endblock %}
 {% block content %}
-<form method="get" class="card p-5 mb-6 flex flex-col sm:flex-row gap-3 items-end"><div class="flex-1 w-full"><label class="form-label" for="buscar">Buscar estudiante</label><input class="form-input" id="buscar" name="buscar" value="{{ search }}" placeholder="Carné o nombre"></div><button class="btn-primary" type="submit">Consultar</button></form>
+<form method="get" class="card p-5 mb-6 flex flex-col sm:flex-row gap-3 items-end"><div class="flex-1 w-full"><label class="form-label" for="buscar">Buscar estudiante</label><input class="form-input" id="buscar" name="buscar" value="{{ search }}" placeholder="Carné o nombre"></div><button class="btn btn-primary" type="submit">Consultar</button></form>
 <div class="table-container"><table class="table-base"><thead><tr><th class="table-th">Carné</th><th class="table-th">Estudiante</th><th class="table-th">Promedio</th><th class="table-th">Deuda vencida</th></tr></thead><tbody>{% for row in rows %}<tr class="table-tr-hover"><td class="table-td">{{ row.CARNE }}</td><td class="table-td">{{ row.NOMBRE_ESTUDIANTE }}</td><td class="table-td">{{ row.PROMEDIO }}</td><td class="table-td">{{ row.DEUDA_VENCIDA }}</td></tr>{% else %}<tr><td class="table-td" colspan="4">No hay estudiantes que cumplan los criterios.</td></tr>{% endfor %}</tbody></table></div>
 {% endblock %}

@@ -28,8 +28,12 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 3. Menús Desplegables (Dropdowns de Reportes y Financiero)
+  // 3. Menús Desplegables (Gestión Académica, Financiero y Consultas)
+  const registeredDropdowns = [];
+  const closeAllDropdowns = () => registeredDropdowns.forEach(close => close());
+
   [
+    ['academic-dropdown-btn', 'academic-dropdown-menu'],
     ['reports-dropdown-btn', 'reports-dropdown-menu'],
     ['financial-dropdown-btn', 'financial-dropdown-menu'],
   ].forEach(([btnId, menuId]) => {
@@ -37,16 +41,36 @@ document.addEventListener('DOMContentLoaded', () => {
     const dropdownMenu = document.getElementById(menuId);
 
     if (dropdownBtn && dropdownMenu) {
+      dropdownBtn.setAttribute('aria-expanded', 'false');
+
+      const closeDropdown = () => {
+        dropdownMenu.classList.add('hidden');
+        dropdownBtn.setAttribute('aria-expanded', 'false');
+      };
+
       dropdownBtn.addEventListener('click', (e) => {
         e.stopPropagation();
-        dropdownMenu.classList.toggle('hidden');
+        const willOpen = dropdownMenu.classList.contains('hidden');
+        closeAllDropdowns();
+        if (willOpen) {
+          dropdownMenu.classList.remove('hidden');
+          dropdownBtn.setAttribute('aria-expanded', 'true');
+        }
       });
 
       document.addEventListener('click', (e) => {
         if (!dropdownMenu.contains(e.target) && !dropdownBtn.contains(e.target)) {
-          dropdownMenu.classList.add('hidden');
+          closeDropdown();
         }
       });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeDropdown();
+        }
+      });
+
+      registeredDropdowns.push(closeDropdown);
     }
   });
 
