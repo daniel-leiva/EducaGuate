@@ -507,9 +507,18 @@ def assign_student(
         cursor = raw_connection.cursor()
         try:
             output = cursor.var(str)
+            # El procedimiento compara con igualdad exacta contra códigos
+            # institucionales en mayúsculas (SECCION.codigo, PERIODO_ACADEMICO.ciclo),
+            # por lo que la normalización debe ser la misma que la de ESTUDIANTE.carne.
             cursor.callproc(
                 "sp_ProcesarAsignacionEstudiante",
-                [carne.strip().upper(), codigo_seccion.strip(), anio, ciclo.strip(), output],
+                [
+                    carne.strip().upper(),
+                    codigo_seccion.strip().upper(),
+                    anio,
+                    ciclo.strip().upper(),
+                    output,
+                ],
             )
             value = output.getvalue()
         finally:

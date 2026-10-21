@@ -255,7 +255,9 @@ class TestOperationsIsolated(unittest.TestCase):
         self.assertEqual(result, "EXITO")
         cursor.callproc.assert_called_once()
         params = cursor.callproc.call_args.args[1]
-        self.assertEqual(params[:4], ["EG-01", "sec-a", 2026, "primero"])
+        # El SP compara con igualdad exacta (SECCION.codigo, PERIODO_ACADEMICO.ciclo);
+        # los tres identificadores institucionales se normalizan a mayúsculas.
+        self.assertEqual(params[:4], ["EG-01", "SEC-A", 2026, "PRIMERO"])
 
     def test_assignment_rejection_is_returned_and_cursor_is_closed(self):
         session = MagicMock()
@@ -297,6 +299,74 @@ class TestOperationsIsolated(unittest.TestCase):
             self.assertEqual(
                 self.client.get("/operaciones/reportes/ocupacion").status_code, 200
             )
+
+    def test_assignment_callproc_keeps_four_in_and_one_out_contract(self):
+        """El SP expone 4 parámetros IN y 1 OUT (5 en total); Python respeta la firma."""
+        session = MagicMock()
+        raw_connection = MagicMock()
+        cursor = raw_connection.cursor.return_value
+        output = MagicMock()
+        output.getvalue.return_value = "EXITO"
+        cursor.var.return_value = output
+        session.connection.return_value.connection.dbapi_connection = raw_connection
+
+        operations_service.assign_student("EG-10", "SEC-A", 2026, "PRIMERO", db_session=session)
+
+        args = cursor.callproc.call_args.args
+        self.assertEqual(args[0], "sp_ProcesarAsignacionEstudiante")
+        # 4 IN (carne, seccion, anio, ciclo) + 1 OUT (resultado) = 5 argumentos.
+        self.assertEqual(len(args[1]), 5)
+        self.assertIs(args[1][4], output)
+        # El último parámetro es el OUT: el cursor lo declara como var de salida.
+        cursor.var.assert_called_once_with(str)
+
+    def test_assignment_unwraps_fetchall_style_output_list(self):
+        """algunos drivers devuelven el OUT como lista; debe tomar el primer valor."""
+        session = MagicMock()
+        raw_connection = MagicMock()
+        cursor = raw_connection.cursor.return_value
+        output = MagicMock()
+        output.getvalue.return_value = ["EXITO"]
+        cursor.var.return_value = output
+        session.connection.return_value.connection.dbapi_connection = raw_connection
+
+        result = operations_service.assign_student(
+            "EG-11", "SEC-A", 2026, "PRIMERO", db_session=session
+        )
+        self.assertEqual(result, "EXITO")
+
+    def test_business_rejection_is_not_confused_with_technical_error(self):
+        """Un rechazo de negocio se devuelve como texto; no debe elevar excepción."""
+        session = MagicMock()
+        raw_connection = MagicMock()
+        cursor = raw_connection.cursor.return_value
+        output = MagicMock()
+        output.getvalue.return_value = "RECHAZADO: FALTA_PRERREQUISITO"
+        cursor.var.return_value = output
+        session.connection.return_value.connection.dbapi_connection = raw_connection
+
+        result = operations_service.assign_student(
+            "EG-12", "SEC-B", 2026, "SEGUNDO", db_session=session
+        )
+        self.assertEqual(result, "RECHAZADO: FALTA_PRERREQUISITO")
+        self.assertTrue(result.startswith("RECHAZADO:"))
+        cursor.close.assert_called_once()
+
+    def test_nonexistent_student_and_section_are_distinct_business_results(self):
+        """Los códigos de negocio del SP no se colapsan en un rechazo genérico."""
+        for sp_result in ("ESTUDIANTE_INEXISTENTE", "SECCION_INEXISTENTE", "DUPLICADO"):
+            with self.subTest(sp_result=sp_result):
+                session = MagicMock()
+                raw_connection = MagicMock()
+                cursor = raw_connection.cursor.return_value
+                output = MagicMock()
+                output.getvalue.return_value = sp_result
+                cursor.var.return_value = output
+                session.connection.return_value.connection.dbapi_connection = raw_connection
+                result = operations_service.assign_student(
+                    "EG-13", "SEC-C", 2026, "PRIMERO", db_session=session
+                )
+                self.assertEqual(result, sp_result)
 
     def test_report_service_uses_official_sql_and_filters_career(self):
         row = MagicMock()
