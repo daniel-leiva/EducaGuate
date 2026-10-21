@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Certificaciones{% endblock %}
+{% block page_title %}Certificaciones{% endblock %}
+{% block page_subtitle %}Emisión y anulación de documentos conforme al DDL oficial{% endblock %}
+{% block page_actions %}<a class="btn btn-primary" href="{{ url_for('financial.create_certificacion') }}">Emitir certificación</a>{% endblock %}
+{% block content %}
+<form method="get" class="card p-5 mb-6 flex flex-col sm:flex-row gap-3 items-end">
+  <div class="flex-1 w-full">
+    <label class="form-label" for="id_estudiante">Estudiante</label>
+    <select class="form-select" id="id_estudiante" name="id_estudiante">
+      <option value="">Todos</option>
+      {% for value, label in estudiantes %}
+        <option value="{{ value }}" {% if id_estudiante_actual == value %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="flex-1 w-full">
+    <label class="form-label" for="estado">Estado</label>
+    <select class="form-select" id="estado" name="estado">
+      {% for value, label in [("", "Todos"), ("EMITIDA", "Emitida"), ("ANULADA", "Anulada")] %}
+        <option value="{{ value }}" {% if estado_actual == value %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <button class="btn btn-primary" type="submit">Filtrar</button>
+</form>
+<div class="table-container"><table class="table-base">
+  <thead><tr>
+    <th class="table-th">Código</th><th class="table-th">Tipo</th><th class="table-th">Carné</th>
+    <th class="table-th">Estudiante</th><th class="table-th">Emisión</th><th class="table-th">Estado</th>
+    <th class="table-th">Acciones</th>
+  </tr></thead>
+  <tbody>{% for row in certificaciones %}<tr class="table-tr-hover">
+    <td class="table-td">{{ row.codigo_verificacion }}</td>
+    <td class="table-td">{{ row.tipo }}</td>
+    <td class="table-td">{{ row.carne }}</td>
+    <td class="table-td">{{ row.estudiante }}</td>
+    <td class="table-td">{{ row.fecha_emision.strftime('%Y-%m-%d %H:%M') }}</td>
+    <td class="table-td">
+      <span class="text-xs font-semibold px-2 py-0.5 rounded-full
+        {% if row.estado == 'EMITIDA' %}bg-green-100 text-green-800
+        {% else %}bg-gray-200 text-gray-700{% endif %}">{{ row.estado }}</span>
+    </td>
+    <td class="table-td"><a class="btn btn-secondary" href="{{ url_for('financial.certificacion_detail', id_certificacion=row.id_certificacion) }}">Ver</a></td>
+  </tr>{% else %}<tr><td class="table-td" colspan="7">No hay certificaciones para los criterios indicados.</td></tr>{% endfor %}</tbody>
+</table></div>
+{% endblock %}

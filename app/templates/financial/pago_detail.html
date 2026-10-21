@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Pago {{ pago.id_pago }}{% endblock %}
+{% block page_title %}Pago {{ pago.referencia }}{% endblock %}
+{% block page_subtitle %}Detalle del pago registrado{% endblock %}
+{% block content %}
+<div class="card p-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+  <div>
+    <p class="text-xs uppercase tracking-wide text-gray-500">Estudiante</p>
+    <p class="font-semibold">{{ info.carne if info else '' }} — {{ info.estudiante if info else '' }}</p>
+  </div>
+  <div>
+    <p class="text-xs uppercase tracking-wide text-gray-500">Cuota</p>
+    <p class="font-semibold">
+      <a class="text-blue-800 underline" href="{{ url_for('financial.cuota_detail', id_cuota=pago.id_cuota) }}">Período {{ info.periodo_cobro if info else pago.id_cuota }}</a>
+    </p>
+  </div>
+  <div>
+    <p class="text-xs uppercase tracking-wide text-gray-500">Monto</p>
+    <p class="font-semibold">Q {{ '%.2f'|format(pago.monto) }}</p>
+  </div>
+  <div>
+    <p class="text-xs uppercase tracking-wide text-gray-500">Fecha</p>
+    <p class="font-semibold">{{ pago.fecha.strftime('%Y-%m-%d %H:%M') }}</p>
+  </div>
+  <div>
+    <p class="text-xs uppercase tracking-wide text-gray-500">Referencia</p>
+    <p class="font-semibold">{{ pago.referencia }}</p>
+  </div>
+  <div>
+    <p class="text-xs uppercase tracking-wide text-gray-500">Medio de pago</p>
+    <p class="font-semibold">{{ pago.medio }}</p>
+  </div>
+  <div class="sm:col-span-2 text-sm text-gray-600">
+    Los pagos son registros definitivos: el modelo oficial no contempla edición ni anulación de pagos.
+  </div>
+</div>
+<a class="btn btn-secondary" href="{{ url_for('financial.pagos') }}">Volver al historial</a>
+{% endblock %}

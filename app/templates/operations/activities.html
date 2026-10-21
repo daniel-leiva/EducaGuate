@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Actividades evaluativas{% endblock %}
+{% block page_title %}Actividades evaluativas{% endblock %}
+{% block page_subtitle %}Distribución de ponderaciones de la sección{% endblock %}
+{% block page_actions %}<a class="btn btn-primary" href="{{ url_for('operations.create_activity', id_seccion=id_seccion) }}">Nueva actividad</a>{% endblock %}
+{% block content %}
+<div class="table-container"><table class="table-base">
+<thead><tr><th class="table-th">Tipo</th><th class="table-th">Nombre</th><th class="table-th">Ponderación</th><th class="table-th">Entrega</th><th class="table-th">Acciones</th></tr></thead>
+<tbody>{% for item in activities %}<tr class="table-tr-hover">
+<td class="table-td">{{ item.tipo }}</td><td class="table-td">{{ item.nombre }}</td><td class="table-td">{{ item.ponderacion }}%</td><td class="table-td">{{ item.fecha_entrega }}</td>
+<td class="table-td"><a class="btn btn-secondary" href="{{ url_for('operations.edit_activity', id_actividad=item.id_actividad) }}">Editar</a>
+<form class="inline" method="post" action="{{ url_for('operations.delete_activity', id_actividad=item.id_actividad) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-danger" type="submit">Eliminar</button></form></td>
+</tr>{% else %}<tr><td class="table-td" colspan="5">No hay actividades registradas.</td></tr>{% endfor %}</tbody>
+</table></div>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Notas{% endblock %}
+{% block page_title %}Registro de notas{% endblock %}
+{% block page_subtitle %}Calificaciones por actividad y estudiante asignado{% endblock %}
+{% block content %}
+<section class="card mb-6">
+  <div class="card-body">
+    <h2 class="text-lg font-semibold mb-3">Resumen de zona acumulada</h2>
+    {% if summary %}
+    <div class="table-container">
+      <table class="table-base">
+        <thead><tr><th class="table-th">Carné</th><th class="table-th">Estudiante</th><th class="table-th">Actividades calificadas</th><th class="table-th">Zona acumulada</th><th class="table-th">Ponderación total</th></tr></thead>
+        <tbody>
+          {% for item in summary %}<tr class="table-tr-hover">
+            <td class="table-td font-mono text-sm">{{ item.carne }}</td>
+            <td class="table-td">{{ item.estudiante_nombre }}</td>
+            <td class="table-td">{{ item.calificadas }}</td>
+            <td class="table-td font-semibold">{{ item.zona_acumulada }}</td>
+            <td class="table-td">{{ item.ponderacion_total }}%</td>
+          </tr>{% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <p class="text-sm text-gray-500">No hay estudiantes asignados a esta sección.</p>
+    {% endif %}
+  </div>
+</section>
+
+<section class="table-container">
+  <table class="table-base">
+    <thead><tr><th class="table-th">Carné</th><th class="table-th">Estudiante</th><th class="table-th">Actividad</th><th class="table-th">Ponderación</th><th class="table-th">Nota</th><th class="table-th">Acción</th></tr></thead>
+    <tbody>{% for row in rows %}<tr class="table-tr-hover">
+      <td class="table-td font-mono text-sm">{{ row.carne }}</td>
+      <td class="table-td">{{ row.estudiante_nombre }}</td>
+      <td class="table-td">{{ row.nombre }}</td><td class="table-td">{{ row.ponderacion }}%</td>
+      <td class="table-td">{{ row.nota_obtenida if row.nota_obtenida is not none else "Sin nota" }}</td>
+      <td class="table-td"><form class="flex gap-2" method="post" action="{{ url_for('operations.save_grade', id_asignacion=row.id_asignacion, id_actividad=row.id_actividad) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input class="form-input w-24" name="nota_obtenida" value="{{ row.nota_obtenida if row.nota_obtenida is not none else '' }}" type="number" min="0" max="100" step="0.01"><button class="btn btn-primary" type="submit">Guardar</button></form></td>
+    </tr>{% else %}<tr><td class="table-td" colspan="6">No hay estudiantes o actividades para calificar.</td></tr>{% endfor %}</tbody>
+  </table>
+</section>
+{% endblock %}

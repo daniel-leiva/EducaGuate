@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Docentes{% endblock %}
+{% block page_title %}Docentes{% endblock %}
+{% block page_subtitle %}Catedráticos disponibles para la programación académica{% endblock %}
+{% block page_actions %}<a class="btn btn-primary" href="{{ url_for('operations.create_docente') }}">Nuevo docente</a>{% endblock %}
+{% block content %}
+<div class="table-container"><table class="table-base">
+  <thead><tr><th class="table-th">Código</th><th class="table-th">Nombre</th><th class="table-th">Correo</th><th class="table-th">Estado</th><th class="table-th">Acciones</th></tr></thead>
+  <tbody>{% for docente in docentes %}<tr class="table-tr-hover">
+    <td class="table-td">{{ docente.codigo }}</td><td class="table-td">{{ docente.nombres }} {{ docente.apellidos }}</td><td class="table-td">{{ docente.correo }}</td><td class="table-td">{{ docente.estado }}</td>
+    <td class="table-td"><a class="btn btn-secondary" href="{{ url_for('operations.edit_docente', id_docente=docente.id_docente) }}">Editar</a><form class="inline" method="post" action="{{ url_for('operations.delete_docente', id_docente=docente.id_docente) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-danger" type="submit">Eliminar</button></form></td>
+  </tr>{% else %}<tr><td class="table-td" colspan="5">No hay docentes registrados.</td></tr>{% endfor %}</tbody>
+</table></div>
+{% endblock %}

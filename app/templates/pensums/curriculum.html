@@ -1,0 +1,178 @@
+{% extends "base.html" %}
+
+{% block title %}Malla Curricular: {{ pensum.version }}{% endblock %}
+{% block page_title %}Malla Curricular{% endblock %}
+{% block page_subtitle %}{{ pensum.programa.codigo }} - {{ pensum.programa.nombre }} · {{ pensum.version }}{% endblock %}
+
+{% block page_actions %}
+  <a href="{{ url_for('pensums.pensum_detail_view', id_pensum=pensum.id_pensum) }}" class="btn btn-secondary btn-sm">
+    &larr; Detalle del Pensum
+  </a>
+{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+  <section class="card" aria-labelledby="assign-title">
+    <div class="card-header">
+      <h2 id="assign-title" class="text-base font-bold text-gray-900">Asignar curso</h2>
+    </div>
+    <div class="card-body">
+      <form method="POST" action="{{ url_for('pensums.add_pensum_course_view', id_pensum=pensum.id_pensum) }}" class="grid grid-cols-1 gap-4 items-end md:grid-cols-4">
+        {{ assign_form.hidden_tag() }}
+        <div class="md:col-span-2">
+          {{ assign_form.id_curso.label(class="form-label") }}
+          {% if available_courses %}
+            {{ assign_form.id_curso(class="form-select", aria_describedby="course-help") }}
+            <p id="course-help" class="form-hint">Solo se muestran cursos que aún no pertenecen a esta malla.</p>
+          {% else %}
+            <p class="form-hint rounded-lg border border-dashed border-gray-300 bg-gray-50 px-3 py-2">
+              Todos los cursos del catálogo ya están asignados.
+            </p>
+          {% endif %}
+          {% for error in assign_form.id_curso.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+        </div>
+        <div>
+          {{ assign_form.nivel_ciclo_sugerido.label(class="form-label") }}
+          {{ assign_form.nivel_ciclo_sugerido(class="form-input", min="1", max="99", placeholder="1 a 99") }}
+          {% for error in assign_form.nivel_ciclo_sugerido.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+        </div>
+        <div>
+          {{ assign_form.obligatorio.label(class="form-label") }}
+          {{ assign_form.obligatorio(class="form-select") }}
+          {% for error in assign_form.obligatorio.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+        </div>
+        <div class="md:col-span-1">
+          <button type="submit" class="btn btn-primary w-full" {% if not available_courses %}disabled{% endif %}>Asignar Curso</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="curriculum-title">
+    <div class="card-header">
+      <h2 id="curriculum-title" class="text-base font-bold text-gray-900">Cursos por ciclo</h2>
+    </div>
+    <div class="card-body">
+      {% if curriculum %}
+        <div class="table-container">
+          <table class="table-base">
+            <caption class="text-left text-sm text-gray-600">Cursos asignados a la malla curricular</caption>
+            <thead>
+              <tr>
+                <th class="table-th">Ciclo</th><th class="table-th">Código</th><th class="table-th">Curso</th><th class="table-th text-right">Créditos</th>
+                <th class="table-th">Obligatorio</th><th class="table-th text-right">Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for assignment in curriculum %}
+                <tr class="table-tr-hover">
+                  <td class="table-td font-semibold text-blue-900">{{ assignment.nivel_ciclo_sugerido }}</td>
+                  <td class="table-td font-mono font-semibold">{{ assignment.curso.codigo }}</td>
+                  <td class="table-td whitespace-normal font-medium">{{ assignment.curso.nombre }}</td>
+                  <td class="table-td text-right">{{ assignment.curso.creditos }}</td>
+                  <td class="table-td">
+                    <span class="badge {{ 'badge-success' if assignment.obligatorio == 'S' else 'badge-neutral' }}">
+                      {{ "Sí" if assignment.obligatorio == "S" else "No" }}
+                    </span>
+                  </td>
+                  <td class="table-td text-right">
+                    <div class="flex flex-wrap justify-end gap-2">
+                      <a href="{{ url_for('pensums.edit_pensum_course_view', id_pensum=pensum.id_pensum, id_curso=assignment.id_curso) }}" class="btn btn-secondary btn-sm">Editar</a>
+                      {% set blocked = assignment.id_curso in blocked_course_ids %}
+                      {% if blocked %}
+                        <span class="form-hint" title="Tiene dependencias académicas">Retiro bloqueado</span>
+                      {% else %}
+                        <form method="POST" action="{{ url_for('pensums.remove_pensum_course_view', id_pensum=pensum.id_pensum, id_curso=assignment.id_curso) }}" class="flex flex-wrap items-center justify-end gap-2">
+                          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                          <label class="inline-flex items-center gap-1 text-xs text-gray-600">
+                            <input type="checkbox" name="confirmar_retiro" value="y" required>
+                            Confirmar
+                          </label>
+                          <button type="submit" class="btn btn-danger btn-sm">Retirar</button>
+                        </form>
+                      {% endif %}
+                    </div>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p class="text-sm text-gray-600">Aún no hay cursos asignados a esta malla curricular.</p>
+      {% endif %}
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="prerequisites-title">
+    <div class="card-header">
+      <h2 id="prerequisites-title" class="text-base font-bold text-gray-900">Prerrequisitos</h2>
+    </div>
+    <div class="card-body space-y-5">
+      <form method="POST" action="{{ url_for('pensums.add_prerequisite_view', id_pensum=pensum.id_pensum) }}" class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+        {{ prerequisite_form.hidden_tag() }}
+        <div>
+          {{ prerequisite_form.id_curso_objetivo.label(class="form-label") }}
+          {{ prerequisite_form.id_curso_objetivo(class="form-select") }}
+          {% for error in prerequisite_form.id_curso_objetivo.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+        </div>
+        <div>
+          {{ prerequisite_form.id_curso_requerido.label(class="form-label") }}
+          {{ prerequisite_form.id_curso_requerido(class="form-select") }}
+          {% for error in prerequisite_form.id_curso_requerido.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+        </div>
+        <button type="submit" class="btn btn-primary">Agregar Prerrequisito</button>
+      </form>
+      {% if prerequisite_form.form_errors %}
+        {% for error in prerequisite_form.form_errors %}
+          <p class="form-error">{{ error }}</p>
+        {% endfor %}
+      {% endif %}
+
+      {% if prerequisites %}
+        <div class="table-container">
+          <table class="table-base">
+            <caption class="text-left text-sm text-gray-600">Relaciones académicas de prerrequisito</caption>
+            <thead>
+              <tr>
+                <th class="table-th">Curso objetivo</th>
+                <th class="table-th">Curso requerido</th>
+                <th class="table-th text-right">Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for relation in prerequisites %}
+                <tr class="table-tr-hover">
+                  <td class="table-td">
+                    <span class="font-mono">{{ relation.objetivo.curso.codigo }}</span>
+                    <span class="block text-sm">{{ relation.objetivo.curso.nombre }}</span>
+                  </td>
+                  <td class="table-td">
+                    <span class="font-mono">{{ relation.requerido.curso.codigo }}</span>
+                    <span class="block text-sm">{{ relation.requerido.curso.nombre }}</span>
+                  </td>
+                  <td class="table-td text-right">
+                    <div class="flex flex-wrap justify-end gap-2">
+                      <a href="{{ url_for('pensums.edit_prerequisite_view', id_pensum=pensum.id_pensum, id_curso_objetivo=relation.id_curso_objetivo, id_curso_requerido=relation.id_curso_requerido) }}" class="btn btn-secondary btn-sm">Editar</a>
+                      <form method="POST" action="{{ url_for('pensums.delete_prerequisite_view', id_pensum=pensum.id_pensum, id_curso_objetivo=relation.id_curso_objetivo, id_curso_requerido=relation.id_curso_requerido) }}">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <label class="inline-flex items-center gap-1 text-xs text-gray-600">
+                          <input type="checkbox" name="confirmar_eliminacion" value="y" required>
+                          Confirmar
+                        </label>
+                        <button type="submit" class="btn btn-danger btn-sm">Eliminar</button>
+                      </form>
+                    </div>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p class="text-sm text-gray-600">No hay prerrequisitos definidos para esta malla curricular.</p>
+      {% endif %}
+    </div>
+  </section>
+</div>
+{% endblock %}

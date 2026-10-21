@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Solvencia{% endblock %}
+{% block page_title %}Situación financiera{% endblock %}
+{% block page_subtitle %}Consulta derivada de cuotas y pagos (sin tabla SOLVENCIA en el DDL){% endblock %}
+{% block content %}
+<form method="get" class="card p-5 mb-6 flex flex-col sm:flex-row gap-3 items-end">
+  <div class="flex-1 w-full">
+    <label class="form-label" for="buscar">Buscar estudiante (carné o nombre)</label>
+    <input class="form-input" id="buscar" name="buscar" value="{{ search }}" placeholder="Carné o nombre">
+  </div>
+  <button class="btn btn-primary" type="submit">Consultar</button>
+</form>
+<div class="table-container"><table class="table-base">
+  <thead><tr>
+    <th class="table-th">Carné</th><th class="table-th">Estudiante</th><th class="table-th">Cuotas</th>
+    <th class="table-th">Total monto</th><th class="table-th">Pagado</th><th class="table-th">Saldo</th>
+    <th class="table-th">Vencidas</th><th class="table-th">Condición</th><th class="table-th">Acciones</th>
+  </tr></thead>
+  <tbody>{% for item in situaciones %}<tr class="table-tr-hover">
+    <td class="table-td">{{ item.carne }}</td>
+    <td class="table-td">{{ item.nombre_completo }}</td>
+    <td class="table-td">{{ item.total_cuotas }}</td>
+    <td class="table-td">Q {{ '%.2f'|format(item.total_monto) }}</td>
+    <td class="table-td">Q {{ '%.2f'|format(item.total_pagado) }}</td>
+    <td class="table-td">Q {{ '%.2f'|format(item.saldo_pendiente) }}</td>
+    <td class="table-td">{{ item.cuotas_vencidas_count }}</td>
+    <td class="table-td">
+      <span class="text-xs font-semibold px-2 py-0.5 rounded-full
+        {% if item.estado_solvencia == 'INSOLVENTE' %}bg-red-100 text-red-800
+        {% else %}bg-green-100 text-green-800{% endif %}">{{ item.estado_solvencia }}</span>
+    </td>
+    <td class="table-td"><a class="btn btn-secondary" href="{{ url_for('financial.solvencia_detail', id_estudiante=item.id_estudiante) }}">Detalle</a></td>
+  </tr>{% else %}<tr><td class="table-td" colspan="9">No hay estudiantes para los criterios indicados.</td></tr>{% endfor %}</tbody>
+</table></div>
+{% endblock %}

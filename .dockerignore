@@ -12,3 +12,14 @@ __pycache__
 *:Zone.Identifier
 node_modules
 npm-debug.log*
+
+# Material que la imagen web no necesita servir ni transportar.
+# database/queries/ SÍ se copia: es la única dependencia externa en runtime.
+# src/ NO se ignora: la etapa css-builder lo necesita para compilar Tailwind.
+database/demo
+tests
+migrations
+docs
+odd
+alembic.ini
+test_queries_it2.py

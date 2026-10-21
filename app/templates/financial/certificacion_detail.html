@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Certificación {{ certificacion.codigo_verificacion }}{% endblock %}
+{% block page_title %}Certificación {{ certificacion.tipo }}{% endblock %}
+{% block page_subtitle %}Detalle del documento emitido{% endblock %}
+{% block content %}
+<div class="card p-6 mb-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+  <div>
+    <p class="text-xs uppercase tracking-wide text-gray-500">Código de verificación</p>
+    <p class="font-semibold">{{ certificacion.codigo_verificacion }}</p>
+  </div>
+  <div>
+    <p class="text-xs uppercase tracking-wide text-gray-500">Token QR</p>
+    <p class="font-mono text-sm break-all">{{ certificacion.token_qr }}</p>
+  </div>
+  <div>
+    <p class="text-xs uppercase tracking-wide text-gray-500">Estudiante</p>
+    <p class="font-semibold">{{ situacion.carne }} — {{ situacion.nombre_completo }}</p>
+  </div>
+  <div>
+    <p class="text-xs uppercase tracking-wide text-gray-500">Fecha de emisión</p>
+    <p class="font-semibold">{{ certificacion.fecha_emision.strftime('%Y-%m-%d %H:%M') }}</p>
+  </div>
+  <div>
+    <p class="text-xs uppercase tracking-wide text-gray-500">Estado</p>
+    <p>
+      <span class="text-xs font-semibold px-2 py-0.5 rounded-full
+        {% if certificacion.estado == 'EMITIDA' %}bg-green-100 text-green-800
+        {% else %}bg-gray-200 text-gray-700{% endif %}">{{ certificacion.estado }}</span>
+    </p>
+  </div>
+  <div>
+    <p class="text-xs uppercase tracking-wide text-gray-500">Condición financiera (informativa)</p>
+    <p>
+      <span class="text-xs font-semibold px-2 py-0.5 rounded-full
+        {% if situacion.estado_solvencia == 'INSOLVENTE' %}bg-red-100 text-red-800
+        {% else %}bg-green-100 text-green-800{% endif %}">{{ situacion.estado_solvencia }}</span>
+      <a class="text-xs text-blue-800 underline ml-2" href="{{ url_for('financial.solvencia_detail', id_estudiante=certificacion.id_estudiante) }}">Ver detalle</a>
+    </p>
+  </div>
+  <div class="sm:col-span-2 text-sm text-gray-600">
+    El DDL no exige solvencia para emitir certificaciones; la condición financiera se muestra solo como referencia.
+  </div>
+</div>
+{% if certificacion.estado == 'EMITIDA' %}
+<form class="inline" method="post" action="{{ url_for('financial.anular_certificacion', id_certificacion=certificacion.id_certificacion) }}">
+  {{ anular_form.hidden_tag() }}
+  <button class="btn btn-danger" type="submit">Anular certificación</button>
+</form>
+{% endif %}
+<a class="btn btn-secondary" href="{{ url_for('financial.certificaciones') }}">Volver al listado</a>
+{% endblock %}

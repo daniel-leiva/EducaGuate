@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Detalle de sección{% endblock %}
+{% block page_title %}{{ seccion.codigo }} · {{ seccion.curso.nombre }}{% endblock %}
+{% block page_subtitle %}{{ seccion.periodo.anio }} / {{ seccion.periodo.ciclo }} · {{ seccion.modalidad }}{% endblock %}
+{% block page_actions %}
+<a class="btn btn-secondary" href="{{ url_for('operations.secciones') }}">Volver</a>
+<a class="btn btn-primary" href="{{ url_for('operations.edit_seccion', id_seccion=seccion.id_seccion) }}">Editar sección</a>
+<a class="btn btn-secondary" href="{{ url_for('operations.activities', id_seccion=seccion.id_seccion) }}">Actividades</a>
+<a class="btn btn-secondary" href="{{ url_for('operations.grades', id_seccion=seccion.id_seccion) }}">Notas</a>
+<a class="btn btn-secondary" href="{{ url_for('operations.attendance', id_seccion=seccion.id_seccion) }}">Asistencia</a>
+{% endblock %}
+{% block content %}
+<div class="grid gap-6 lg:grid-cols-2">
+  <section class="card">
+    <div class="card-header"><h2 class="text-lg font-semibold">Información académica</h2></div>
+    <div class="card-body">
+      <dl class="space-y-4">
+        <div><dt class="text-xs font-semibold uppercase tracking-wider text-gray-500">Curso</dt><dd class="mt-1 text-gray-800">{{ seccion.curso.codigo }} - {{ seccion.curso.nombre }}</dd></div>
+        <div><dt class="text-xs font-semibold uppercase tracking-wider text-gray-500">Cupo</dt><dd class="mt-1 text-gray-800">{{ seccion.cupo_maximo - seccion.cupo_disponible }} ocupados de {{ seccion.cupo_maximo }}</dd></div>
+        <div><dt class="text-xs font-semibold uppercase tracking-wider text-gray-500">Modalidad</dt><dd class="mt-1 text-gray-800">{{ seccion.modalidad }}</dd></div>
+        {% if seccion.enlace_virtual %}<div><dt class="text-xs font-semibold uppercase tracking-wider text-gray-500">Enlace</dt><dd class="mt-1 break-all"><a class="text-blue-800 underline font-semibold" href="{{ seccion.enlace_virtual }}">{{ seccion.enlace_virtual }}</a></dd></div>{% endif %}
+      </dl>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-header"><h2 class="text-lg font-semibold">Docentes</h2></div>
+    <div class="card-body">
+      {% for relation in seccion.docentes %}
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-gray-100 py-3 last:border-b-0 last:pb-0 first:pt-0">
+        <span class="font-medium text-gray-800">{{ relation.docente.nombres }} {{ relation.docente.apellidos }}</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <form method="post" action="{{ url_for('operations.edit_section_docente', id_seccion=seccion.id_seccion, id_docente=relation.id_docente) }}" class="flex items-center gap-2">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="id_docente" value="{{ relation.id_docente }}">
+            <select class="form-select" name="rol"><option value="TITULAR" {% if relation.rol == "TITULAR" %}selected{% endif %}>Titular</option><option value="CATEDRATICO" {% if relation.rol == "CATEDRATICO" %}selected{% endif %}>Catedrático</option><option value="INSTRUCTOR" {% if relation.rol == "INSTRUCTOR" %}selected{% endif %}>Instructor</option></select>
+            <button class="btn btn-secondary" type="submit">Guardar</button>
+          </form>
+          <form method="post" action="{{ url_for('operations.remove_section_docente', id_seccion=seccion.id_seccion, id_docente=relation.id_docente) }}" onsubmit="return confirm('¿Retirar este docente?');">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-danger" type="submit">Retirar</button>
+          </form>
+        </div>
+      </div>
+      {% else %}<p class="text-sm text-gray-500">No hay docentes asociados.</p>{% endfor %}
+    </div>
+  </section>
+
+  <section class="card lg:col-span-2">
+    <div class="card-header">
+      <h2 class="text-lg font-semibold">Horarios</h2>
+      <a class="btn btn-primary" href="{{ url_for('operations.create_horario', id_seccion=seccion.id_seccion) }}">Agregar horario</a>
+    </div>
+    <div class="card-body">
+      {% for horario in seccion.horarios %}
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-gray-100 py-3 last:border-b-0 last:pb-0 first:pt-0">
+        <span class="text-gray-800">{{ horario.dia_semana }} · {{ horario.hora_inicio }} - {{ horario.hora_fin }}{% if horario.aula %} · {{ horario.aula.codigo }}{% endif %}</span>
+        <span class="flex flex-wrap items-center gap-2"><a class="btn btn-secondary" href="{{ url_for('operations.edit_horario', id_horario=horario.id_horario) }}">Editar</a><form method="post" action="{{ url_for('operations.delete_horario', id_horario=horario.id_horario) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-danger" type="submit">Eliminar</button></form></span>
+      </div>
+      {% else %}<p class="text-sm text-gray-500">No hay horarios registrados.</p>{% endfor %}
+    </div>
+  </section>
+</div>
+{% endblock %}

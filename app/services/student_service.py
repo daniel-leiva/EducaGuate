@@ -53,6 +53,7 @@ def get_student_by_id(id_estudiante: int, db_session: Session | None = None) -> 
             session.close()
 
 
+
 def get_student_by_carne(carne: str, db_session: Session | None = None) -> Estudiante | None:
     """
     Obtiene un estudiante por su carné institucional único (búsqueda exacta).
@@ -61,7 +62,7 @@ def get_student_by_carne(carne: str, db_session: Session | None = None) -> Estud
     try:
         stmt = (
             select(Estudiante)
-            .where(Estudiante.carne == carne.strip())
+            .where(Estudiante.carne == carne.strip().upper())
             .options(
                 selectinload(Estudiante.matriculas).options(
                     joinedload(EstudiantePensum.pensum).joinedload(Pensum.programa),
@@ -911,4 +912,3 @@ def get_student_study_certification(
     finally:
         if should_close:
             session.close()
-

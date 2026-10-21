@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Cursos reprobados{% endblock %}
+{% block page_title %}Top 5 de cursos con más reprobaciones{% endblock %}
+{% block page_subtitle %}Consulta 9 — cantidad de estudiantes reprobados por curso{% endblock %}
+{% block content %}
+<div class="table-container"><table class="table-base">
+<thead><tr><th class="table-th">Posición</th><th class="table-th">Código</th><th class="table-th">Curso</th><th class="table-th">Total de reprobaciones</th></tr></thead>
+<tbody>{% for row in rows %}<tr class="table-tr-hover"><td class="table-td">{{ row.get("POSICION", row.get("posicion")) }}</td><td class="table-td">{{ row.get("CODIGO_CURSO", row.get("codigo_curso")) }}</td><td class="table-td">{{ row.get("NOMBRE_CURSO", row.get("nombre_curso")) }}</td><td class="table-td">{{ row.get("TOTAL_REPROBACIONES", row.get("total_reprobaciones")) }}</td></tr>{% else %}<tr><td class="table-td" colspan="4">No hay actas cerradas con reprobaciones registradas.</td></tr>{% endfor %}</tbody>
+</table></div>
+{% endblock %}

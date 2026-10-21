@@ -1,0 +1,156 @@
+{% extends "base.html" %}
+
+{% block title %}Nuevo Curso{% endblock %}
+
+{% block page_title %}Nuevo Curso{% endblock %}
+{% block page_subtitle %}Registro de un curso en el catálogo académico institucional{% endblock %}
+
+{% block page_actions %}
+  <a href="{{ url_for('courses.list_courses_view') }}" class="btn btn-secondary btn-sm">
+    &larr; Volver al Listado
+  </a>
+{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto space-y-6">
+  <section class="card" aria-labelledby="course-create-heading">
+    <div class="card-header">
+      <h2 id="course-create-heading" class="text-base font-bold text-gray-900">Datos del Curso</h2>
+      <span class="text-xs text-gray-500"><span class="text-rose-600">*</span> Campos obligatorios</span>
+    </div>
+
+    <div class="card-body">
+      <form method="POST" action="{{ url_for('courses.create_course_view') }}" class="space-y-5" novalidate>
+        {{ form.csrf_token }}
+
+        <div>
+          <label for="codigo" class="form-label">
+            Código Oficial del Curso <span class="text-rose-600" aria-hidden="true">*</span>
+          </label>
+          {{ form.codigo(
+            id="codigo",
+            class="form-input" ~ (" border-rose-500 focus:border-rose-500 focus:ring-rose-500" if form.codigo.errors else ""),
+            placeholder="Ej. MAT-101",
+            maxlength=20,
+            required=true,
+            **{'aria-invalid': 'true' if form.codigo.errors else 'false'}
+          ) }}
+          <p class="form-hint">Máximo 20 caracteres. El código se normaliza automáticamente a mayúsculas.</p>
+          {% if form.codigo.errors %}
+            <ul id="codigo-errors" class="mt-1 space-y-1" aria-label="Errores del código">
+              {% for error in form.codigo.errors %}
+                <li class="form-error">{{ error }}</li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        </div>
+
+        <div>
+          <label for="nombre" class="form-label">
+            Nombre del Curso <span class="text-rose-600" aria-hidden="true">*</span>
+          </label>
+          {{ form.nombre(
+            id="nombre",
+            class="form-input" ~ (" border-rose-500 focus:border-rose-500 focus:ring-rose-500" if form.nombre.errors else ""),
+            placeholder="Ej. Fundamentos de Matemática",
+            maxlength=120,
+            required=true,
+            **{'aria-invalid': 'true' if form.nombre.errors else 'false'}
+          ) }}
+          <p class="form-hint">Nombre oficial institucional, hasta 120 caracteres.</p>
+          {% if form.nombre.errors %}
+            <ul id="nombre-errors" class="mt-1 space-y-1" aria-label="Errores del nombre">
+              {% for error in form.nombre.errors %}
+                <li class="form-error">{{ error }}</li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label for="creditos" class="form-label">
+              Créditos <span class="text-rose-600" aria-hidden="true">*</span>
+            </label>
+            {{ form.creditos(
+              id="creditos",
+              class="form-input" ~ (" border-rose-500 focus:border-rose-500 focus:ring-rose-500" if form.creditos.errors else ""),
+              min=1,
+              max=999,
+              step=1,
+              placeholder="Ej. 4",
+              required=true,
+              **{'aria-invalid': 'true' if form.creditos.errors else 'false'}
+            ) }}
+            <p class="form-hint">Número entero entre 1 y 999.</p>
+            {% if form.creditos.errors %}
+              <ul id="creditos-errors" class="mt-1 space-y-1" aria-label="Errores de créditos">
+                {% for error in form.creditos.errors %}
+                  <li class="form-error">{{ error }}</li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+          </div>
+
+          <div>
+            <label for="horas_teoricas" class="form-label">
+              Horas Teóricas <span class="text-rose-600" aria-hidden="true">*</span>
+            </label>
+            {{ form.horas_teoricas(
+              id="horas_teoricas",
+              class="form-input" ~ (" border-rose-500 focus:border-rose-500 focus:ring-rose-500" if form.horas_teoricas.errors else ""),
+              min="0",
+              max="999.99",
+              step="0.01",
+              placeholder="Ej. 3.00",
+              required=true,
+              **{'aria-invalid': 'true' if form.horas_teoricas.errors else 'false'}
+            ) }}
+            <p class="form-hint">De 0 a 999.99, máximo dos decimales.</p>
+            {% if form.horas_teoricas.errors %}
+              <ul id="horas-teoricas-errors" class="mt-1 space-y-1" aria-label="Errores de horas teóricas">
+                {% for error in form.horas_teoricas.errors %}
+                  <li class="form-error">{{ error }}</li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+          </div>
+
+          <div class="sm:col-span-2">
+            <label for="horas_practicas" class="form-label">
+              Horas Prácticas <span class="text-rose-600" aria-hidden="true">*</span>
+            </label>
+            {{ form.horas_practicas(
+              id="horas_practicas",
+              class="form-input" ~ (" border-rose-500 focus:border-rose-500 focus:ring-rose-500" if form.horas_practicas.errors else ""),
+              min="0",
+              max="999.99",
+              step="0.01",
+              placeholder="Ej. 2.00",
+              required=true,
+              **{'aria-invalid': 'true' if form.horas_practicas.errors else 'false'}
+            ) }}
+            <p class="form-hint">De 0 a 999.99, máximo dos decimales. Puede ser 0 si las horas teóricas son mayores que 0; la suma debe ser mayor que 0.</p>
+            {% if form.horas_practicas.errors %}
+              <ul id="horas-practicas-errors" class="mt-1 space-y-1" aria-label="Errores de horas prácticas">
+                {% for error in form.horas_practicas.errors %}
+                  <li class="form-error">{{ error }}</li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+          </div>
+        </div>
+
+        <div class="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-3 pt-4 border-t border-gray-100">
+          <a href="{{ url_for('courses.list_courses_view') }}" class="btn btn-secondary text-center">
+            Cancelar
+          </a>
+          <button type="submit" class="btn btn-primary">
+            Guardar Curso
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+</div>
+{% endblock %}

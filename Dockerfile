@@ -31,6 +31,10 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY app/ ./app/
 COPY run.py .
+# Única dependencia externa a app/ en runtime: report_service carga los SQL
+# oficiales desde <raíz>/database/queries. Se copia solo esa carpeta: DDL, DML,
+# procedimientos y scripts de demostración no se necesitan para servir la web.
+COPY database/queries/ ./database/queries/
 
 # Copiar el archivo CSS compilado desde la etapa de build
 COPY --from=css-builder /build/app/static/css/styles.css ./app/static/css/styles.css

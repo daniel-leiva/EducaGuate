@@ -34,7 +34,7 @@ class TestAcademicMutationsOracle(unittest.TestCase):
         cls.db_port = os.environ.get("TEST_DB_PORT", "1522")
         cls.db_service = os.environ.get("TEST_DB_SERVICE", "FREEPDB1")
         cls.db_user = os.environ.get("TEST_DB_USER", "EDUCA_TEST").upper()
-        cls.db_pass = os.environ.get("TEST_DB_PASSWORD", "EducaTestPass_2026#")
+        cls.db_pass = os.environ["TEST_DB_PASSWORD"]
 
         # =====================================================================
         # PROTOCOLO DE AISLAMIENTO MULTIFACTOR OBLIGATORIO (BLOQUEO PREVIO)

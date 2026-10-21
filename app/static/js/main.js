@@ -28,22 +28,51 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 3. Menú Desplegable de Reportes (Dropdown)
-  const dropdownBtn = document.getElementById('reports-dropdown-btn');
-  const dropdownMenu = document.getElementById('reports-dropdown-menu');
+  // 3. Menús Desplegables (Gestión Académica, Financiero y Consultas)
+  const registeredDropdowns = [];
+  const closeAllDropdowns = () => registeredDropdowns.forEach(close => close());
 
-  if (dropdownBtn && dropdownMenu) {
-    dropdownBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      dropdownMenu.classList.toggle('hidden');
-    });
+  [
+    ['academic-dropdown-btn', 'academic-dropdown-menu'],
+    ['reports-dropdown-btn', 'reports-dropdown-menu'],
+    ['financial-dropdown-btn', 'financial-dropdown-menu'],
+  ].forEach(([btnId, menuId]) => {
+    const dropdownBtn = document.getElementById(btnId);
+    const dropdownMenu = document.getElementById(menuId);
 
-    document.addEventListener('click', (e) => {
-      if (!dropdownMenu.contains(e.target) && !dropdownBtn.contains(e.target)) {
+    if (dropdownBtn && dropdownMenu) {
+      dropdownBtn.setAttribute('aria-expanded', 'false');
+
+      const closeDropdown = () => {
         dropdownMenu.classList.add('hidden');
-      }
-    });
-  }
+        dropdownBtn.setAttribute('aria-expanded', 'false');
+      };
+
+      dropdownBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const willOpen = dropdownMenu.classList.contains('hidden');
+        closeAllDropdowns();
+        if (willOpen) {
+          dropdownMenu.classList.remove('hidden');
+          dropdownBtn.setAttribute('aria-expanded', 'true');
+        }
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!dropdownMenu.contains(e.target) && !dropdownBtn.contains(e.target)) {
+          closeDropdown();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeDropdown();
+        }
+      });
+
+      registeredDropdowns.push(closeDropdown);
+    }
+  });
 
   // 4. Modal de Confirmación Genérico
   const modal = document.getElementById('confirmation-modal');

@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block title %}Cursos{% endblock %}
+
+{% block page_title %}Cursos{% endblock %}
+{% block page_subtitle %}Catálogo institucional de cursos y su carga académica{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+
+  <div class="card">
+    <div class="card-body">
+      <form method="GET" action="{{ url_for('courses.list_courses_view') }}" class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+        <div class="md:col-span-12">
+          <label for="search" class="form-label whitespace-nowrap">Buscar curso</label>
+          <input
+            type="search"
+            name="search"
+            id="search"
+            value="{{ search }}"
+            placeholder="Código o nombre del curso..."
+            class="form-input w-full"
+            aria-label="Buscar cursos por código o nombre"
+          >
+          <span class="form-hint">Búsqueda por código o nombre del curso</span>
+        </div>
+
+        <div class="md:col-span-12 flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-2 pt-2 border-t border-gray-100">
+          <a href="{{ url_for('courses.list_courses_view') }}" class="btn btn-secondary btn-sm">
+            Limpiar Filtros
+          </a>
+          <button type="submit" class="btn btn-primary btn-sm">
+            Aplicar Filtros
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+    <p class="text-sm text-gray-700" aria-live="polite">
+      Se encontraron <span class="font-bold text-gray-900">{{ total }}</span>
+      curso{{ 's' if total != 1 else '' }}.
+    </p>
+    <a href="{{ url_for('courses.create_course_view') }}" class="btn btn-primary btn-sm inline-flex items-center justify-center gap-1.5 self-start sm:self-auto">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+      </svg>
+      Nuevo Curso
+    </a>
+  </div>
+
+  {% if courses %}
+    <div class="table-container">
+      <table class="table-base">
+        <caption class="sr-only">Cursos encontrados y datos de carga académica</caption>
+        <thead>
+          <tr>
+            <th scope="col" class="table-th">Código</th>
+            <th scope="col" class="table-th">Nombre</th>
+            <th scope="col" class="table-th text-right">Créditos</th>
+            <th scope="col" class="table-th text-right">Horas teóricas</th>
+            <th scope="col" class="table-th text-right">Horas prácticas</th>
+            <th scope="col" class="table-th text-right">Total de horas</th>
+            <th scope="col" class="table-th text-right">Acciones</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-100 bg-white">
+          {% for course in courses %}
+            <tr class="table-tr-hover">
+              <th scope="row" class="table-td font-bold font-mono text-blue-900">
+                <a href="{{ url_for('courses.course_detail_view', id_curso=course.id_curso) }}" class="hover:underline focus:outline-none focus:ring-1 focus:ring-blue-700 rounded">
+                  {{ course.codigo }}
+                </a>
+              </th>
+              <td class="table-td font-semibold text-gray-900">{{ course.nombre }}</td>
+              <td class="table-td text-right tabular-nums">{{ course.creditos }}</td>
+              <td class="table-td text-right tabular-nums">{{ '%.2f'|format(course.horas_teoricas) }}</td>
+              <td class="table-td text-right tabular-nums">{{ '%.2f'|format(course.horas_practicas) }}</td>
+              <td class="table-td text-right font-semibold tabular-nums">{{ '%.2f'|format(course.total_horas) }}</td>
+              <td class="table-td text-right">
+                <a href="{{ url_for('courses.course_detail_view', id_curso=course.id_curso) }}" class="btn btn-secondary btn-sm">
+                  Ver ficha
+                </a>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    {% from 'components/pagination.html' import render_pagination %}
+    {{ render_pagination(pagina_actual=page, total_paginas=total_pages, ruta_endpoint='courses.list_courses_view', params=current_filters) }}
+  {% else %}
+    <div class="card p-12 text-center">
+      <div class="w-12 h-12 mx-auto rounded-full bg-blue-50 text-blue-800 flex items-center justify-center mb-4" aria-hidden="true">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v12m6-6H6" />
+        </svg>
+      </div>
+      <h2 class="text-lg font-bold text-gray-900 mb-1">No se encontraron cursos</h2>
+      <p class="text-sm text-gray-500 max-w-md mx-auto mb-6">
+        No hay cursos que coincidan con el criterio de búsqueda.
+      </p>
+      <div>
+        <a href="{{ url_for('courses.list_courses_view') }}" class="btn btn-secondary btn-sm">
+          Limpiar búsqueda
+        </a>
+      </div>
+    </div>
+  {% endif %}
+
+</div>
+{% endblock %}

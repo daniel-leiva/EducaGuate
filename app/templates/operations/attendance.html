@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Asistencia{% endblock %}
+{% block page_title %}Control de asistencia{% endblock %}
+{% block page_subtitle %}Sesiones y porcentaje acumulado de la sección{% endblock %}
+{% block page_actions %}<a class="btn btn-primary" href="{{ url_for('operations.create_class_session', id_seccion=id_seccion) }}">Nueva sesión</a>{% endblock %}
+{% block content %}
+<section class="card mb-6">
+  <div class="card-body">
+    <h2 class="text-lg font-semibold mb-3">Sesiones registradas</h2>
+    <ul class="space-y-2 text-sm text-gray-700">
+      {% for session in sessions %}<li>{{ session.fecha }}{% if session.tema %} · {{ session.tema }}{% endif %}</li>
+      {% else %}<li class="text-gray-500">No hay sesiones registradas.</li>{% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="table-container mb-6">
+  <table class="table-base"><thead><tr><th class="table-th">Sesión</th><th class="table-th">Carné</th><th class="table-th">Estudiante</th><th class="table-th">Estado</th><th class="table-th">Acción</th></tr></thead>
+  <tbody>{% for row in entries %}<tr class="table-tr-hover">
+    <td class="table-td">{{ row.fecha }}</td>
+    <td class="table-td font-mono text-sm">{{ row.carne }}</td>
+    <td class="table-td">{{ row.estudiante_nombre }}</td>
+    <td class="table-td">{% if row.estado %}<span class="badge {% if row.estado == 'PRESENTE' %}badge-success{% elif row.estado == 'AUSENTE' %}badge-danger{% elif row.estado == 'TARDE' %}badge-warning{% else %}badge-info{% endif %}">{{ row.estado }}</span>{% else %}<span class="text-gray-400">Sin registrar</span>{% endif %}</td>
+    <td class="table-td"><form class="flex gap-2" method="post" action="{{ url_for('operations.save_attendance', id_asignacion=row.id_asignacion, id_sesion=row.id_sesion) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><select class="form-select" name="estado"><option value="PRESENTE" {% if row.estado == "PRESENTE" %}selected{% endif %}>Presente</option><option value="AUSENTE" {% if row.estado == "AUSENTE" %}selected{% endif %}>Ausente</option><option value="TARDE" {% if row.estado == "TARDE" %}selected{% endif %}>Tarde</option><option value="JUSTIFICADA" {% if row.estado == "JUSTIFICADA" %}selected{% endif %}>Justificada</option></select><button class="btn btn-primary" type="submit">Guardar</button></form></td>
+  </tr>{% else %}<tr><td class="table-td" colspan="5">No hay estudiantes asignados o sesiones registradas.</td></tr>{% endfor %}</tbody></table>
+</section>
+
+<section class="table-container">
+  <table class="table-base"><thead><tr><th class="table-th">Carné</th><th class="table-th">Estudiante</th><th class="table-th">Sesiones</th><th class="table-th">Asistidas</th><th class="table-th">Porcentaje</th></tr></thead>
+  <tbody>{% for row in summary %}<tr class="table-tr-hover">
+    <td class="table-td font-mono text-sm">{{ row.carne }}</td>
+    <td class="table-td">{{ row.estudiante_nombre }}</td>
+    <td class="table-td">{{ row.sesiones }}</td><td class="table-td">{{ row.asistidas }}</td>
+    <td class="table-td">
+      {% if not row.has_sessions %}<span class="badge badge-neutral">Sin sesiones</span>
+      {% else %}{{ "%.2f"|format(row.porcentaje) }}%{% if row.cumple_minimo %} <span class="badge badge-success">Cumple</span>{% else %} <span class="badge badge-danger">Bajo mínimo</span>{% endif %}{% endif %}
+    </td>
+  </tr>{% else %}<tr><td class="table-td" colspan="5">No hay registros de asistencia.</td></tr>{% endfor %}</tbody></table>
+</section>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Pagos{% endblock %}
+{% block page_title %}Pagos{% endblock %}
+{% block page_subtitle %}Historial de pagos registrados contra cuotas{% endblock %}
+{% block page_actions %}<a class="btn btn-primary" href="{{ url_for('financial.create_pago') }}">Registrar pago</a>{% endblock %}
+{% block content %}
+<form method="get" class="card p-5 mb-6 flex flex-col sm:flex-row gap-3 items-end">
+  <div class="flex-1 w-full">
+    <label class="form-label" for="id_estudiante">Estudiante</label>
+    <select class="form-select" id="id_estudiante" name="id_estudiante">
+      <option value="">Todos</option>
+      {% for value, label in estudiantes %}
+        <option value="{{ value }}" {% if id_estudiante_actual == value %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <button class="btn btn-primary" type="submit">Filtrar</button>
+</form>
+<div class="table-container"><table class="table-base">
+  <thead><tr>
+    <th class="table-th">Fecha</th><th class="table-th">Carné</th><th class="table-th">Estudiante</th>
+    <th class="table-th">Periodo</th><th class="table-th">Monto</th><th class="table-th">Referencia</th>
+    <th class="table-th">Medio</th><th class="table-th">Acciones</th>
+  </tr></thead>
+  <tbody>{% for row in pagos %}<tr class="table-tr-hover">
+    <td class="table-td">{{ row.fecha.strftime('%Y-%m-%d %H:%M') }}</td>
+    <td class="table-td">{{ row.carne }}</td>
+    <td class="table-td">{{ row.estudiante }}</td>
+    <td class="table-td">{{ row.periodo_cobro }}</td>
+    <td class="table-td">Q {{ '%.2f'|format(row.monto) }}</td>
+    <td class="table-td">{{ row.referencia }}</td>
+    <td class="table-td">{{ row.medio }}</td>
+    <td class="table-td"><a class="btn btn-secondary" href="{{ url_for('financial.pago_detail', id_pago=row.id_pago) }}">Ver</a></td>
+  </tr>{% else %}<tr><td class="table-td" colspan="8">No hay pagos registrados.</td></tr>{% endfor %}</tbody>
+</table></div>
+{% endblock %}
