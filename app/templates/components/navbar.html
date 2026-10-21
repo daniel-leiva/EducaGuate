@@ -35,6 +35,38 @@
           Pensums
         </a>
 
+        <!-- Desplegable Financiero -->
+        <div class="relative">
+          <button id="financial-dropdown-btn" type="button" class="flex items-center gap-1.5 px-3 py-2 rounded-md text-sm font-medium hover:bg-blue-800 transition-colors focus:outline-none">
+            <span>Financiero</span>
+            <svg class="w-4 h-4 text-blue-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+
+          <div id="financial-dropdown-menu" class="hidden absolute right-0 mt-2 w-56 rounded-xl shadow-xl bg-white text-gray-800 border border-gray-100 py-1.5 z-50 ring-1 ring-black/5 animate-fade-in">
+            <div class="px-4 py-2 border-b border-gray-100 text-xs font-semibold text-gray-500 uppercase tracking-wider">
+              Cuotas y Pagos
+            </div>
+            <a href="{{ url_for('financial.cuotas') }}" class="block px-4 py-2.5 text-xs text-gray-700 hover:bg-blue-50 hover:text-blue-900 transition-colors">
+              <span class="font-semibold block">Cuotas</span>
+              <span class="text-gray-500 text-[11px]">Cobros por estudiante y periodo</span>
+            </a>
+            <a href="{{ url_for('financial.pagos') }}" class="block px-4 py-2.5 text-xs text-gray-700 hover:bg-blue-50 hover:text-blue-900 transition-colors">
+              <span class="font-semibold block">Pagos</span>
+              <span class="text-gray-500 text-[11px]">Historial y registro de pagos</span>
+            </a>
+            <a href="{{ url_for('financial.solvencia') }}" class="block px-4 py-2.5 text-xs text-gray-700 hover:bg-blue-50 hover:text-blue-900 transition-colors">
+              <span class="font-semibold block">Solvencia</span>
+              <span class="text-gray-500 text-[11px]">Situación financiera por estudiante</span>
+            </a>
+            <a href="{{ url_for('financial.certificaciones') }}" class="block px-4 py-2.5 text-xs text-gray-700 hover:bg-blue-50 hover:text-blue-900 transition-colors">
+              <span class="font-semibold block">Certificaciones</span>
+              <span class="text-gray-500 text-[11px]">Emisión y anulación de documentos</span>
+            </a>
+          </div>
+        </div>
+
         <!-- Desplegable de Consultas Académicas -->
         <div class="relative">
           <button id="reports-dropdown-btn" type="button" class="flex items-center gap-1.5 px-3 py-2 rounded-md text-sm font-medium hover:bg-blue-800 transition-colors focus:outline-none">
@@ -63,6 +95,10 @@
             <a href="{{ url_for('operations.high_average_insolvent_report') }}" class="block px-4 py-2.5 text-xs text-gray-700 hover:bg-blue-50 hover:text-blue-900 transition-colors">
               <span class="font-semibold block">Promedio e insolvencia</span>
               <span class="text-gray-500 text-[11px]">Consulta 7 financiera</span>
+            </a>
+            <a href="{{ url_for('operations.top_reprobados_report') }}" class="block px-4 py-2.5 text-xs text-gray-700 hover:bg-blue-50 hover:text-blue-900 transition-colors">
+              <span class="font-semibold block">Cursos reprobados</span>
+              <span class="text-gray-500 text-[11px]">Consulta 9 — top 5 de reprobaciones</span>
             </a>
           </div>
         </div>
@@ -98,6 +134,21 @@
       Pensums
     </a>
     <div class="pt-2 border-t border-blue-800">
+      <div class="px-3 py-1 text-xs font-semibold text-amber-400 uppercase">Financiero</div>
+      <a href="{{ url_for('financial.cuotas') }}" class="block px-3 py-1.5 text-sm text-blue-200 hover:text-white">
+        Cuotas
+      </a>
+      <a href="{{ url_for('financial.pagos') }}" class="block px-3 py-1.5 text-sm text-blue-200 hover:text-white">
+        Pagos
+      </a>
+      <a href="{{ url_for('financial.solvencia') }}" class="block px-3 py-1.5 text-sm text-blue-200 hover:text-white">
+        Solvencia
+      </a>
+      <a href="{{ url_for('financial.certificaciones') }}" class="block px-3 py-1.5 text-sm text-blue-200 hover:text-white">
+        Certificaciones
+      </a>
+    </div>
+    <div class="pt-2 border-t border-blue-800">
       <div class="px-3 py-1 text-xs font-semibold text-amber-400 uppercase">Consultas Académicas</div>
       <a href="{{ url_for('students.student_certification_view') }}" class="block px-3 py-1.5 text-sm text-blue-200 hover:text-white">
         Certificación de Estudios
@@ -110,6 +161,9 @@
       </a>
       <a href="{{ url_for('operations.high_average_insolvent_report') }}" class="block px-3 py-1.5 text-sm text-blue-200 hover:text-white">
         Promedio e insolvencia
+      </a>
+      <a href="{{ url_for('operations.top_reprobados_report') }}" class="block px-3 py-1.5 text-sm text-blue-200 hover:text-white">
+        Cursos reprobados
       </a>
     </div>
   </div>

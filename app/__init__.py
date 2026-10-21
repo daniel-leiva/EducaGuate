@@ -30,6 +30,7 @@ def create_app(config_class=Config):
     from app.routes.courses import courses_bp
     from app.routes.pensums import pensums_bp
     from app.routes.operations import operations_bp
+    from app.routes.financial import financial_bp
 
     app.register_blueprint(main_bp)
     app.register_blueprint(students_bp, url_prefix="/estudiantes")
@@ -37,5 +38,6 @@ def create_app(config_class=Config):
     app.register_blueprint(courses_bp, url_prefix="/cursos")
     app.register_blueprint(pensums_bp, url_prefix="/pensums")
     app.register_blueprint(operations_bp, url_prefix="/operaciones")
+    app.register_blueprint(financial_bp, url_prefix="/financiero")
 
     return app

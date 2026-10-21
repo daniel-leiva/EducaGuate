@@ -28,22 +28,27 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 3. Menú Desplegable de Reportes (Dropdown)
-  const dropdownBtn = document.getElementById('reports-dropdown-btn');
-  const dropdownMenu = document.getElementById('reports-dropdown-menu');
+  // 3. Menús Desplegables (Dropdowns de Reportes y Financiero)
+  [
+    ['reports-dropdown-btn', 'reports-dropdown-menu'],
+    ['financial-dropdown-btn', 'financial-dropdown-menu'],
+  ].forEach(([btnId, menuId]) => {
+    const dropdownBtn = document.getElementById(btnId);
+    const dropdownMenu = document.getElementById(menuId);
 
-  if (dropdownBtn && dropdownMenu) {
-    dropdownBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      dropdownMenu.classList.toggle('hidden');
-    });
+    if (dropdownBtn && dropdownMenu) {
+      dropdownBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        dropdownMenu.classList.toggle('hidden');
+      });
 
-    document.addEventListener('click', (e) => {
-      if (!dropdownMenu.contains(e.target) && !dropdownBtn.contains(e.target)) {
-        dropdownMenu.classList.add('hidden');
-      }
-    });
-  }
+      document.addEventListener('click', (e) => {
+        if (!dropdownMenu.contains(e.target) && !dropdownBtn.contains(e.target)) {
+          dropdownMenu.classList.add('hidden');
+        }
+      });
+    }
+  });
 
   // 4. Modal de Confirmación Genérico
   const modal = document.getElementById('confirmation-modal');

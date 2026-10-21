@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Solvencia — {{ situacion.carne }}{% endblock %}
+{% block page_title %}Situación financiera de {{ situacion.nombre_completo }}{% endblock %}
+{% block page_subtitle %}Carné {{ situacion.carne }} — derivada de cuotas y pagos oficiales{% endblock %}
+{% block content %}
+<div class="card p-6 mb-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
+  <div>
+    <p class="text-xs uppercase tracking-wide text-gray-500">Total de cuotas (no anuladas)</p>
+    <p class="text-xl font-bold">{{ situacion.total_cuotas }}</p>
+  </div>
+  <div>
+    <p class="text-xs uppercase tracking-wide text-gray-500">Monto total</p>
+    <p class="text-xl font-bold">Q {{ '%.2f'|format(situacion.total_monto) }}</p>
+  </div>
+  <div>
+    <p class="text-xs uppercase tracking-wide text-gray-500">Pagos registrados</p>
+    <p class="text-xl font-bold">Q {{ '%.2f'|format(situacion.total_pagado) }}</p>
+  </div>
+  <div>
+    <p class="text-xs uppercase tracking-wide text-gray-500">Saldo pendiente</p>
+    <p class="text-xl font-bold">Q {{ '%.2f'|format(situacion.saldo_pendiente) }}</p>
+  </div>
+  <div>
+    <p class="text-xs uppercase tracking-wide text-gray-500">Deuda vencida</p>
+    <p class="text-xl font-bold">Q {{ '%.2f'|format(situacion.deuda_vencida) }}</p>
+  </div>
+  <div>
+    <p class="text-xs uppercase tracking-wide text-gray-500">Condición</p>
+    <p>
+      <span class="text-xs font-semibold px-2 py-0.5 rounded-full
+        {% if situacion.estado_solvencia == 'INSOLVENTE' %}bg-red-100 text-red-800
+        {% else %}bg-green-100 text-green-800{% endif %}">{{ situacion.estado_solvencia }}</span>
+    </p>
+  </div>
+</div>
+
+<h2 class="text-lg font-semibold mb-3">Detalle de cuotas no anuladas</h2>
+<div class="table-container mb-6"><table class="table-base">
+  <thead><tr>
+    <th class="table-th">Periodo</th><th class="table-th">Monto</th><th class="table-th">Pagado</th>
+    <th class="table-th">Saldo</th><th class="table-th">Vencimiento</th><th class="table-th">Estado</th>
+  </tr></thead>
+  <tbody>{% for cuota in situacion.detalle %}<tr class="table-tr-hover">
+    <td class="table-td">{{ cuota.periodo_cobro }}</td>
+    <td class="table-td">Q {{ '%.2f'|format(cuota.monto) }}</td>
+    <td class="table-td">Q {{ '%.2f'|format(cuota.pagado) }}</td>
+    <td class="table-td">Q {{ '%.2f'|format(cuota.saldo) }}</td>
+    <td class="table-td">{{ cuota.fecha_vencimiento.strftime('%Y-%m-%d') }}
+      {% if cuota.es_vencida %}<span class="text-xs font-semibold text-red-700 ml-1">VENCIDA</span>{% endif %}
+    </td>
+    <td class="table-td">{{ cuota.estado }}</td>
+  </tr>{% else %}<tr><td class="table-td" colspan="6">Este estudiante no tiene cuotas registradas (sin historial financiero).</td></tr>{% endfor %}</tbody>
+</table></div>
+<div class="flex flex-wrap gap-3">
+  <a class="btn-secondary" href="{{ url_for('financial.cuotas', id_estudiante=situacion.id_estudiante) }}">Ver cuotas</a>
+  <a class="btn-secondary" href="{{ url_for('financial.pagos', id_estudiante=situacion.id_estudiante) }}">Ver pagos</a>
+  <a class="btn-secondary" href="{{ url_for('financial.solvencia') }}">Volver</a>
+</div>
+{% endblock %}

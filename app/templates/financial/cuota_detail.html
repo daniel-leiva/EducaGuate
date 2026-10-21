@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Cuota {{ cuota.id_cuota }}{% endblock %}
+{% block page_title %}Cuota {{ cuota.periodo_cobro }}{% endblock %}
+{% block page_subtitle %}Detalle de cobro y pagos asociados{% endblock %}
+{% block page_actions %}
+<a class="btn-secondary" href="{{ url_for('financial.pagos', id_estudiante=cuota.id_estudiante) }}">Historial de pagos</a>
+<a class="btn-primary" href="{{ url_for('financial.create_pago', cuota=cuota.id_cuota) }}">Registrar pago</a>
+{% endblock %}
+{% block content %}
+<div class="card p-6 mb-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+  <div>
+    <p class="text-xs uppercase tracking-wide text-gray-500">Estudiante</p>
+    <p class="font-semibold">{{ info.carne if info else '' }} — {{ info.estudiante if info else '' }}</p>
+  </div>
+  <div>
+    <p class="text-xs uppercase tracking-wide text-gray-500">Estado</p>
+    <p class="font-semibold">{{ cuota.estado }}{% if info and info.es_vencida %} <span class="text-red-700 text-xs">(VENCIDA)</span>{% endif %}</p>
+  </div>
+  <div>
+    <p class="text-xs uppercase tracking-wide text-gray-500">Monto</p>
+    <p class="font-semibold">Q {{ '%.2f'|format(cuota.monto) }}</p>
+  </div>
+  <div>
+    <p class="text-xs uppercase tracking-wide text-gray-500">Fecha de vencimiento</p>
+    <p class="font-semibold">{{ cuota.fecha_vencimiento.strftime('%Y-%m-%d') }}</p>
+  </div>
+  {% if info %}
+  <div>
+    <p class="text-xs uppercase tracking-wide text-gray-500">Pagado</p>
+    <p class="font-semibold">Q {{ '%.2f'|format(info.pagado) }}</p>
+  </div>
+  <div>
+    <p class="text-xs uppercase tracking-wide text-gray-500">Saldo pendiente</p>
+    <p class="font-semibold">Q {{ '%.2f'|format(info.saldo) }}</p>
+  </div>
+  {% endif %}
+</div>
+
+<h2 class="text-lg font-semibold mb-3">Pagos de esta cuota</h2>
+<div class="table-container mb-6"><table class="table-base">
+  <thead><tr><th class="table-th">Fecha</th><th class="table-th">Monto</th><th class="table-th">Referencia</th><th class="table-th">Medio</th></tr></thead>
+  <tbody>{% for pago in pagos %}<tr class="table-tr-hover">
+    <td class="table-td">{{ pago.fecha.strftime('%Y-%m-%d %H:%M') }}</td>
+    <td class="table-td">Q {{ '%.2f'|format(pago.monto) }}</td>
+    <td class="table-td">{{ pago.referencia }}</td>
+    <td class="table-td">{{ pago.medio }}</td>
+  </tr>{% else %}<tr><td class="table-td" colspan="4">Esta cuota no tiene pagos registrados.</td></tr>{% endfor %}</tbody>
+</table></div>
+
+<div class="flex flex-wrap gap-3">
+  <a class="btn-secondary" href="{{ url_for('financial.edit_cuota', id_cuota=cuota.id_cuota) }}">Editar cuota</a>
+  <form class="inline" method="post" action="{{ url_for('financial.anular_cuota', id_cuota=cuota.id_cuota) }}">
+    {{ anular_form.hidden_tag() }}
+    <button class="btn-danger" type="submit">Anular cuota</button>
+  </form>
+  <form class="inline" method="post" action="{{ url_for('financial.delete_cuota', id_cuota=cuota.id_cuota) }}">
+    {{ eliminar_form.hidden_tag() }}
+    <button class="btn-danger" type="submit">Eliminar cuota</button>
+  </form>
+  <a class="btn-secondary" href="{{ url_for('financial.cuotas') }}">Volver al listado</a>
+</div>
+{% endblock %}

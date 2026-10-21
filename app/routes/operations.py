@@ -64,6 +64,17 @@ def high_average_insolvent_report():
     )
 
 
+@operations_bp.get("/reportes/reprobados")
+@operations_bp.get("/reportes/consulta-9")
+def top_reprobados_report():
+    try:
+        rows = report_service.top_reproved_courses()
+    except Exception:
+        flash("No fue posible consultar el reporte de reprobaciones.", "danger")
+        rows = []
+    return render_template("operations/top_reprobados.html", rows=rows)
+
+
 @operations_bp.route("/docentes/nuevo", methods=["GET", "POST"])
 def create_docente():
     form = DocenteForm()

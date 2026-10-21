@@ -68,3 +68,13 @@ def high_average_insolvent_students(
             or term in str(row.get("NOMBRE_ESTUDIANTE", "")).casefold()
         ]
     return rows
+
+
+def top_reproved_courses(
+    db_session: Session | None = None,
+) -> list[dict[str, Any]]:
+    """Ejecuta Consulta 9: los cinco cursos con mayor cantidad de estudiantes reprobados."""
+    if db_session is not None:
+        return _rows(db_session, "09_top5_asignaturas_reprobadas.sql")
+    with get_db_read_session() as session:
+        return _rows(session, "09_top5_asignaturas_reprobadas.sql")
