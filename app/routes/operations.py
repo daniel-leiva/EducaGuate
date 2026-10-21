@@ -1,3 +1,5 @@
+import logging
+
 from flask import Blueprint, flash, redirect, render_template, request, url_for
 
 from app.forms import (
@@ -14,6 +16,9 @@ from app.forms import (
 )
 from app.services import evaluation_service, operations_service, report_service
 from app.services import course_service
+
+
+logger = logging.getLogger(__name__)
 
 
 def _populate_section_form(form):
@@ -34,6 +39,10 @@ def top_students_report():
     try:
         rows = report_service.top_students_by_career(career or None)
     except Exception:
+        logger.exception(
+            "Fallo al ejecutar la Consulta 2 (promedios por carrera); "
+            "el filtro de carrera no se registra por privacidad."
+        )
         flash("No fue posible consultar el reporte de promedios.", "danger")
         rows = []
     return render_template("operations/top_students.html", rows=rows, career=career)
@@ -45,6 +54,7 @@ def occupancy_report():
     try:
         rows = report_service.sections_over_90_percent()
     except Exception:
+        logger.exception("Fallo al ejecutar la Consulta 3 (ocupación de secciones).")
         flash("No fue posible consultar el reporte de ocupación.", "danger")
         rows = []
     return render_template("operations/occupancy.html", rows=rows)
@@ -57,6 +67,10 @@ def high_average_insolvent_report():
     try:
         rows = report_service.high_average_insolvent_students(search or None)
     except Exception:
+        logger.exception(
+            "Fallo al ejecutar la Consulta 7 (promedio alto con insolvencia); "
+            "el término de búsqueda no se registra por privacidad."
+        )
         flash("No fue posible consultar el reporte de solvencia.", "danger")
         rows = []
     return render_template(
@@ -70,6 +84,7 @@ def top_reprobados_report():
     try:
         rows = report_service.top_reproved_courses()
     except Exception:
+        logger.exception("Fallo al ejecutar la Consulta 9 (cursos reprobados).")
         flash("No fue posible consultar el reporte de reprobaciones.", "danger")
         rows = []
     return render_template("operations/top_reprobados.html", rows=rows)
@@ -457,6 +472,7 @@ def grades(id_seccion: int):
         "operations/grades.html",
         id_seccion=id_seccion,
         rows=evaluation_service.section_grade_rows(id_seccion),
+        summary=evaluation_service.grade_summary(id_seccion),
     )
 
 
