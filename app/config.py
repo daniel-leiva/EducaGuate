@@ -9,7 +9,20 @@ class Config:
     """Configuración base y de seguridad para la aplicación EducaGuate."""
 
     ENV = os.getenv("FLASK_ENV", "development").lower()
-    DEBUG = os.getenv("FLASK_DEBUG", "0") in ("1", "true", "True")
+
+    # El depurador interactivo de Werkzeug sólo puede habilitarse fuera de
+    # producción. En producción/entorno accesible a terceros se ignora
+    # FLASK_DEBUG para no exponer el depurador remoto (ejecución de código).
+    _debug_requested = os.getenv("FLASK_DEBUG", "0") in ("1", "true", "True")
+    DEBUG = _debug_requested and ENV not in ("production", "prod")
+    if _debug_requested and ENV in ("production", "prod"):
+        import warnings
+
+        warnings.warn(
+            "FLASK_DEBUG fue ignorado porque FLASK_ENV=production: el depurador "
+            "interactivo de Werkzeug nunca se habilita en producción.",
+            stacklevel=2,
+        )
 
     # Gestión segura de SECRET_KEY
     _secret = os.getenv("FLASK_SECRET_KEY")

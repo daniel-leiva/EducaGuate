@@ -11,13 +11,23 @@ _QUERY_DIR = Path(__file__).resolve().parents[2] / "database" / "queries"
 
 
 def _load_query(filename: str) -> str:
+    """Carga un archivo SQL oficial; falla explícitamente si no está disponible.
+
+    Un archivo ausente indica un despliegue incompleto (por ejemplo, la imagen
+    Docker sin el directorio database/), no una consulta sin resultados.
+    """
     path = _QUERY_DIR / filename
     if not path.is_file():
-        raise RuntimeError(f"No existe la consulta oficial requerida: {path}")
+        raise RuntimeError(
+            f"No existe la consulta oficial requerida: {path}. "
+            f"Verifique que el directorio '{_QUERY_DIR.parent}' esté presente "
+            f"en el despliegue."
+        )
     return path.read_text(encoding="utf-8")
 
 
 def _rows(session: Session, filename: str) -> list[dict[str, Any]]:
+    """Ejecuta la consulta oficial y normaliza los nombres de columna a mayúsculas."""
     result = session.execute(text(_load_query(filename)))
     return [
         {str(key).upper(): value for key, value in row._mapping.items()}
