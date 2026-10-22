@@ -1,4 +1,12 @@
-from flask import Blueprint, flash, redirect, render_template, request, url_for
+from flask import (
+    Blueprint,
+    Response,
+    flash,
+    redirect,
+    render_template,
+    request,
+    url_for,
+)
 
 from app.forms import (
     CertificacionAnularForm,
@@ -11,6 +19,7 @@ from app.forms import (
 from app.services import (
     certification_service,
     payment_service,
+    qr_service,
     quota_service,
     solvencia_service,
     student_service,
@@ -291,7 +300,91 @@ def certificacion_detail(id_certificacion: int):
         "financial/certificacion_detail.html",
         certificacion=cert,
         situacion=situacion,
+        cursos=certification_service.list_cursos_aprobados(cert.id_estudiante),
+        url_verificacion=qr_service.verification_url(cert.token_qr),
         anular_form=CertificacionAnularForm(),
+    )
+
+
+@financial_bp.get("/certificaciones/<int:id_certificacion>/qr.svg")
+def certificacion_qr(id_certificacion: int):
+    """Imagen QR (SVG) que codifica la URL pública de verificación."""
+    try:
+        cert = certification_service.get_certificacion(id_certificacion)
+    except ValueError as exc:
+        flash(str(exc), "danger")
+        return redirect(url_for("financial.certificaciones"))
+    svg = qr_service.build_qr_svg(qr_service.verification_url(cert.token_qr))
+    return Response(svg, mimetype="image/svg+xml")
+
+
+@financial_bp.get("/certificaciones/<int:id_certificacion>/imprimir")
+def certificacion_imprimir(id_certificacion: int):
+    """Vista imprimible de la certificación con el QR visible en impresión."""
+    try:
+        cert = certification_service.get_certificacion(id_certificacion)
+    except ValueError as exc:
+        flash(str(exc), "danger")
+        return redirect(url_for("financial.certificaciones"))
+    estudiante = student_service.get_student_by_id(cert.id_estudiante)
+    return render_template(
+        "financial/certificacion_imprimir.html",
+        certificacion=cert,
+        estudiante=estudiante,
+        cursos=certification_service.list_cursos_aprobados(cert.id_estudiante),
+        url_verificacion=qr_service.verification_url(cert.token_qr),
+    )
+
+
+@financial_bp.get("/verificar")
+def verificar_certificacion_form():
+    """Formulario público de verificación por código o token."""
+    codigo = (request.args.get("codigo") or "").strip().upper()
+    if codigo:
+        cert = certification_service.get_certificacion_por_token(codigo)
+        if cert is None:
+            return render_template(
+                "financial/certificacion_verificacion.html",
+                estado="NO_ENCONTRADA",
+                codigo_buscado=codigo,
+                certificacion=None,
+                estudiante=None,
+                cursos=[],
+                url_verificacion="",
+            ), 404
+        return redirect(url_for("financial.verificar_certificacion", token=cert.token_qr))
+    return render_template("financial/certificacion_verificar.html", codigo=codigo)
+
+
+@financial_bp.get("/verificar/<token>")
+def verificar_certificacion(token):
+    """Verificación pública: confirma la autenticidad del documento.
+
+    Estados posibles: documento válido, documento anulado o documento no
+    encontrado. La respuesta expone únicamente datos académicos (carné, nombre,
+    tipo, fecha, código y cursos aprobados); nunca datos personales sensibles.
+    """
+    cert = certification_service.get_certificacion_por_token(token)
+    if cert is None:
+        return render_template(
+            "financial/certificacion_verificacion.html",
+            estado="NO_ENCONTRADA",
+            codigo_buscado=(token or "").strip().upper(),
+            certificacion=None,
+            estudiante=None,
+            cursos=[],
+            url_verificacion="",
+        ), 404
+    estudiante = student_service.get_student_by_id(cert.id_estudiante)
+    estado = "VALIDA" if cert.estado == "EMITIDA" else "ANULADA"
+    return render_template(
+        "financial/certificacion_verificacion.html",
+        estado=estado,
+        codigo_buscado=cert.codigo_verificacion,
+        certificacion=cert,
+        estudiante=estudiante,
+        cursos=certification_service.list_cursos_aprobados(cert.id_estudiante),
+        url_verificacion=qr_service.verification_url(cert.token_qr),
     )
 
 

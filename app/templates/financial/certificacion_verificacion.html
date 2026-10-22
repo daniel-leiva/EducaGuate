@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}Verificación de certificación{% endblock %}
+{% block page_title %}Verificación de certificación{% endblock %}
+{% block page_subtitle %}Resultado de la consulta de autenticidad{% endblock %}
+{% block content %}
+{% if estado == 'NO_ENCONTRADA' %}
+<div class="card p-6 max-w-2xl">
+  <p class="text-xs uppercase tracking-wide text-gray-500">Resultado</p>
+  <p class="mt-1">
+    <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-red-100 text-red-800">NO ENCONTRADA</span>
+  </p>
+  <p class="text-sm text-gray-700 mt-4">
+    No existe ninguna certificación con el código <strong>{{ codigo_buscado }}</strong>.
+    Verifique que el código esté completo o escanee nuevamente el código QR del documento.
+  </p>
+  <a class="btn btn-secondary mt-4" href="{{ url_for('financial.verificar_certificacion_form') }}">Intentar con otro código</a>
+</div>
+{% else %}
+<div class="card p-6 max-w-2xl">
+  <p class="text-xs uppercase tracking-wide text-gray-500">Resultado</p>
+  <p class="mt-1">
+    {% if estado == 'VALIDA' %}
+    <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-green-100 text-green-800">DOCUMENTO VÁLIDO</span>
+    {% else %}
+    <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-red-100 text-red-800">DOCUMENTO ANULADO</span>
+    {% endif %}
+  </p>
+  {% if estado == 'ANULADA' %}
+  <p class="text-sm text-gray-700 mt-4">
+    La certificación existe en el registro institucional, pero fue <strong>anulada</strong>.
+    No acredita resultados académicos y no debe considerarse vigente.
+  </p>
+  {% else %}
+  <p class="text-sm text-gray-700 mt-4">
+    La certificación existe en el registro institucional de EducaGuate y se encuentra <strong>emitida</strong>.
+  </p>
+  {% endif %}
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+    <div>
+      <p class="text-xs uppercase tracking-wide text-gray-500">Código de verificación</p>
+      <p class="font-semibold">{{ certificacion.codigo_verificacion }}</p>
+    </div>
+    <div>
+      <p class="text-xs uppercase tracking-wide text-gray-500">Tipo de certificación</p>
+      <p class="font-semibold">{{ certificacion.tipo }}</p>
+    </div>
+    <div>
+      <p class="text-xs uppercase tracking-wide text-gray-500">Estudiante</p>
+      <p class="font-semibold">{{ estudiante.carne }} — {{ estudiante.nombres }} {{ estudiante.apellidos }}</p>
+    </div>
+    <div>
+      <p class="text-xs uppercase tracking-wide text-gray-500">Fecha de emisión</p>
+      <p class="font-semibold">{{ certificacion.fecha_emision.strftime('%Y-%m-%d %H:%M') }}</p>
+    </div>
+  </div>
+
+  <p class="text-xs uppercase tracking-wide text-gray-500 mt-4">Cursos aprobados</p>
+  {% if cursos %}
+  <div class="table-container mt-2">
+    <table class="table-base">
+      <thead><tr>
+        <th class="table-th">Código</th>
+        <th class="table-th">Curso</th>
+        <th class="table-th">Ciclo</th>
+        <th class="table-th">Nota final</th>
+        <th class="table-th">Resultado</th>
+      </tr></thead>
+      <tbody>
+        {% for curso in cursos %}
+        <tr>
+          <td class="table-td">{{ curso.codigo_asignatura }}</td>
+          <td class="table-td">{{ curso.nombre_curso }}</td>
+          <td class="table-td">{{ curso.periodo_display }}</td>
+          <td class="table-td">{{ '%.2f'|format(curso.nota_final) }}</td>
+          <td class="table-td">{{ curso.estado_resultado }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="text-sm text-gray-600 mt-2">El expediente no registra cursos aprobados en actas cerradas.</p>
+  {% endif %}
+
+  <p class="text-xs text-gray-500 mt-4">
+    Esta verificación pública solo expone datos académicos del documento. Para cualquier otro dato
+    debe presentarse una solicitud formal ante la institución.
+  </p>
+</div>
+{% endif %}
+{% endblock %}

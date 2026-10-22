@@ -188,3 +188,23 @@ Por el momento, existe una barrera de seguridad explícita en `migrations/env.py
 ## 20. Advertencias de seguridad
 - **PELIGRO:** Ejecutar `docker compose down -v` destruirá el volumen persistente `educaguate-oracle-data`. Oracle se borrará completamente y perderás todos los cambios no guardados en scripts.
 - Nunca compartas tu `.env` real en chats ni foros públicos.
+
+## 21. Módulos de cierre de actas, reporte de riesgo y certificación verificable
+Estos tres módulos se agregaron sobre el DDL oficial de 26 tablas: no crean tablas, columnas ni procedimientos nuevos.
+
+### 21.1 Cierre definitivo de actas
+- Pantalla del acta por sección: `http://127.0.0.1:5000/operaciones/secciones/<id_seccion>/acta`.
+- Se captura el detalle por asignación (nota final y porcentaje de asistencia) y el resultado se deriva de la regla institucional **nota ≥ 61 y asistencia ≥ 80 → APROBADO**.
+- El cierre exige que la ponderación total sea 100 y que cada asignación vigente tenga detalle; al cerrar, el acta queda `CERRADA` con `fecha_cierre` y **no puede modificarse, reabrirse ni eliminarse** (lo garantiza el trigger `trg_acta_cierre_definitivo`).
+
+### 21.2 Reporte de inasistencias y zona de riesgo
+- Reporte: `http://127.0.0.1:5000/operaciones/reportes/riesgo` (filtros por período, carrera y sección).
+- **Primera mitad del ciclo:** punto medio del período académico, `fecha_inicio + TRUNC((fecha_fin - fecha_inicio) / 2)`. Solo se consideran actividades con `fecha_entrega <= punto medio` y sesiones de clase con `fecha <= punto medio`.
+- **Zona de riesgo:** suma de las notas de esa primera mitad; el estudiante está en riesgo cuando la zona es **menor a 31** (31 no es riesgo).
+- **Inasistencias registradas:** cantidad de asistencias en estado `AUSENTE` de las sesiones de la primera mitad. **Porcentaje de asistencia correspondiente:** `PRESENTE|TARDE|JUSTIFICADA` sobre esas mismas sesiones; la pantalla distingue "sin sesiones" de un 0 % real.
+
+### 21.3 Certificación de estudios con QR verificable
+- Emisión y detalle: `http://127.0.0.1:5000/financiero/certificaciones` y `/financiero/certificaciones/<id_certificacion>`.
+- El detalle muestra una **imagen QR real** (SVG generado en el servidor con `segno`, sin servicios externos) que codifica la ruta pública de verificación, y lista los **cursos aprobados** derivados de `DETALLE_ACTA`/`ACTA_SECCION` de actas cerradas.
+- Vista imprimible: `/financiero/certificaciones/<id_certificacion>/imprimir`.
+- Verificación pública: `/financiero/verificar` (buscar por código `CERT-…` o token `EG-CERT-…`) y `/financiero/verificar/<token>`, que distingue documento **válido**, **anulado** y **no encontrado** y solo expone datos académicos (sin DPI, correo, teléfono ni dirección).
