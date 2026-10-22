@@ -17,7 +17,7 @@ from app.forms import (
     ActaDetalleForm,
 )
 from app.services import acta_service, evaluation_service, operations_service, report_service
-from app.services import course_service
+from app.services import course_service, career_service, risk_service
 
 
 logger = logging.getLogger(__name__)
@@ -90,6 +90,46 @@ def top_reprobados_report():
         flash("No fue posible consultar el reporte de reprobaciones.", "danger")
         rows = []
     return render_template("operations/top_reprobados.html", rows=rows)
+
+
+@operations_bp.get("/reportes/riesgo")
+def risk_report():
+    """Reporte de inasistencias y zona de riesgo de la primera mitad del ciclo."""
+    id_periodo = request.args.get("id_periodo", type=int)
+    id_carrera = request.args.get("id_carrera", type=int)
+    id_seccion = request.args.get("id_seccion", type=int)
+    solo_riesgo = request.args.get("solo_riesgo", "1") != "0"
+    try:
+        payload = risk_service.reporte_riesgo(
+            id_periodo=id_periodo,
+            id_carrera=id_carrera,
+            id_seccion=id_seccion,
+            solo_riesgo=solo_riesgo,
+        )
+    except Exception:
+        logger.exception("Fallo al construir el reporte de zona de riesgo.")
+        flash("No fue posible consultar el reporte de zona de riesgo.", "danger")
+        payload = {
+            "periodo": None,
+            "punto_medio": None,
+            "umbral": risk_service.UMBRAL_ZONA_RIESGO,
+            "filas": [],
+            "mensaje": "",
+            "solo_riesgo": solo_riesgo,
+        }
+    periodos = operations_service.list_periodos()
+    carreras = career_service.list_careers(per_page=100)["items"]
+    secciones = operations_service.list_secciones()
+    return render_template(
+        "operations/risk.html",
+        periodos=periodos,
+        carreras=carreras,
+        secciones=secciones,
+        id_periodo=id_periodo,
+        id_carrera=id_carrera,
+        id_seccion=id_seccion,
+        **payload,
+    )
 
 
 @operations_bp.route("/docentes/nuevo", methods=["GET", "POST"])
