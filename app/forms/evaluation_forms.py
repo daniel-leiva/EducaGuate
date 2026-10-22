@@ -1,6 +1,13 @@
 from flask_wtf import FlaskForm
-from wtforms import DecimalField, SelectField, StringField
+from wtforms import (
+    DecimalField,
+    IntegerField,
+    SelectField,
+    StringField,
+    SubmitField,
+)
 from wtforms.validators import DataRequired, Length, NumberRange, Optional, Regexp
+from wtforms.widgets import HiddenInput
 
 
 class ActividadForm(FlaskForm):
@@ -47,3 +54,23 @@ class AsistenciaForm(FlaskForm):
         ],
         validators=[DataRequired()],
     )
+
+
+class ActaDetalleForm(FlaskForm):
+    """Detalle oficial del acta por asignación."""
+
+    id_asignacion = IntegerField("Asignación", [DataRequired()], widget=HiddenInput())
+    nota_final = DecimalField(
+        "Nota final", validators=[DataRequired(), NumberRange(min=0, max=100)], places=2
+    )
+    porcentaje_asistencia = DecimalField(
+        "Porcentaje de asistencia",
+        validators=[DataRequired(), NumberRange(min=0, max=100)],
+        places=2,
+    )
+
+
+class ActaCierreForm(FlaskForm):
+    """Confirmación explícita del cierre definitivo del acta."""
+
+    submit = SubmitField("Cerrar acta definitivamente")

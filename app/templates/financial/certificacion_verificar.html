@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Verificar certificación{% endblock %}
+{% block page_title %}Verificación de certificaciones{% endblock %}
+{% block page_subtitle %}Confirme la autenticidad de un documento de estudios{% endblock %}
+{% block content %}
+<div class="card p-6 max-w-2xl">
+  <p class="text-sm text-gray-600 mb-4">
+    Ingrese el código de verificación (<strong>CERT-…</strong>) o el token del código QR
+    (<strong>EG-CERT-…</strong>) para comprobar si el documento existe y está vigente.
+  </p>
+  <form method="get" action="{{ url_for('financial.verificar_certificacion_form') }}" class="flex flex-wrap items-end gap-3">
+    <div class="flex-1">
+      <label class="form-label" for="codigo">Código o token de verificación</label>
+      <input class="form-input" type="text" id="codigo" name="codigo" value="{{ codigo }}"
+             placeholder="CERT-XXXXXXXXXXXX o EG-CERT-…" autocomplete="off">
+    </div>
+    <button class="btn btn-primary" type="submit">Verificar</button>
+  </form>
+</div>
+{% endblock %}

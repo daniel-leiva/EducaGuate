@@ -41,11 +41,62 @@
     El DDL no exige solvencia para emitir certificaciones; la condición financiera se muestra solo como referencia.
   </div>
 </div>
-{% if certificacion.estado == 'EMITIDA' %}
-<form class="inline" method="post" action="{{ url_for('financial.anular_certificacion', id_certificacion=certificacion.id_certificacion) }}">
-  {{ anular_form.hidden_tag() }}
-  <button class="btn btn-danger" type="submit">Anular certificación</button>
-</form>
-{% endif %}
-<a class="btn btn-secondary" href="{{ url_for('financial.certificaciones') }}">Volver al listado</a>
+
+<div class="card p-6 mb-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+  <div>
+    <p class="text-xs uppercase tracking-wide text-gray-500">Verificación pública</p>
+    <img src="{{ url_for('financial.certificacion_qr', id_certificacion=certificacion.id_certificacion) }}"
+         alt="Código QR de verificación de la certificación"
+         style="width: 180px; height: 180px;" class="mt-2">
+    <p class="text-xs text-gray-500 mt-2">Escanee el código o ingrese a:</p>
+    <a class="text-xs text-blue-800 underline break-all"
+       href="{{ url_verificacion }}">{{ url_verificacion }}</a>
+  </div>
+  <div>
+    <p class="text-xs uppercase tracking-wide text-gray-500">Cursos aprobados</p>
+    {% if cursos %}
+    <div class="table-container mt-2">
+      <table class="table-base">
+        <thead><tr>
+          <th class="table-th">Código</th>
+          <th class="table-th">Curso</th>
+          <th class="table-th">Ciclo</th>
+          <th class="table-th">Nota final</th>
+          <th class="table-th">Resultado</th>
+        </tr></thead>
+        <tbody>
+          {% for curso in cursos %}
+          <tr>
+            <td class="table-td">{{ curso.codigo_asignatura }}</td>
+            <td class="table-td">{{ curso.nombre_curso }}</td>
+            <td class="table-td">{{ curso.periodo_display }}</td>
+            <td class="table-td">{{ '%.2f'|format(curso.nota_final) }}</td>
+            <td class="table-td">
+              <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-green-100 text-green-800">{{ curso.estado_resultado }}</span>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="text-xs text-gray-500 mt-2">
+      {{ cursos|length }} curso(s) aprobado(s) según las actas cerradas del expediente.
+    </p>
+    {% else %}
+    <p class="text-sm text-gray-600 mt-2">El expediente no registra cursos aprobados en actas cerradas.</p>
+    {% endif %}
+  </div>
+</div>
+
+<div class="flex flex-wrap items-center gap-3">
+  {% if certificacion.estado == 'EMITIDA' %}
+  <form class="inline" method="post" action="{{ url_for('financial.anular_certificacion', id_certificacion=certificacion.id_certificacion) }}">
+    {{ anular_form.hidden_tag() }}
+    <button class="btn btn-danger" type="submit">Anular certificación</button>
+  </form>
+  {% endif %}
+  <a class="btn btn-primary" href="{{ url_for('financial.certificacion_imprimir', id_certificacion=certificacion.id_certificacion) }}">Vista imprimible</a>
+  <a class="btn btn-secondary" href="{{ url_verificacion }}">Abrir verificación pública</a>
+  <a class="btn btn-secondary" href="{{ url_for('financial.certificaciones') }}">Volver al listado</a>
+</div>
 {% endblock %}

@@ -132,6 +132,14 @@
               <span class="font-semibold block">Cursos reprobados</span>
               <span class="text-gray-500 text-[11px]">Consulta 9 — top 5 de reprobaciones</span>
             </a>
+            <a href="{{ url_for('operations.risk_report') }}" class="block px-4 py-2.5 text-xs text-gray-700 hover:bg-blue-50 hover:text-blue-900 transition-colors">
+              <span class="font-semibold block">Zona de riesgo</span>
+              <span class="text-gray-500 text-[11px]">Inasistencias y zona de la primera mitad</span>
+            </a>
+            <a href="{{ url_for('financial.verificar_certificacion_form') }}" class="block px-4 py-2.5 text-xs text-gray-700 hover:bg-blue-50 hover:text-blue-900 transition-colors">
+              <span class="font-semibold block">Verificar certificación</span>
+              <span class="text-gray-500 text-[11px]">Autenticidad de un documento por código o QR</span>
+            </a>
           </div>
         </div>
       </div>
@@ -208,6 +216,12 @@
       </a>
       <a href="{{ url_for('operations.top_reprobados_report') }}" class="block px-3 py-1.5 text-sm text-blue-200 hover:text-white">
         Cursos reprobados
+      </a>
+      <a href="{{ url_for('operations.risk_report') }}" class="block px-3 py-1.5 text-sm text-blue-200 hover:text-white">
+        Zona de riesgo
+      </a>
+      <a href="{{ url_for('financial.verificar_certificacion_form') }}" class="block px-3 py-1.5 text-sm text-blue-200 hover:text-white">
+        Verificar certificación
       </a>
     </div>
   </div>

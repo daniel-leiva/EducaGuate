@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block title %}Zona de riesgo{% endblock %}
+{% block page_title %}Reporte de inasistencias y zona de riesgo{% endblock %}
+{% block page_subtitle %}Primera mitad del ciclo — zona menor a {{ umbral }} puntos{% endblock %}
+{% block content %}
+<form method="get" class="card p-5 mb-6">
+  <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <div>
+      <label class="form-label" for="id_periodo">Período académico</label>
+      <select class="form-input" id="id_periodo" name="id_periodo">
+        <option value="">Activo o más reciente</option>
+        {% for periodo in periodos %}
+        <option value="{{ periodo.id_periodo }}" {% if id_periodo == periodo.id_periodo %}selected{% endif %}>{{ periodo.anio }} - {{ periodo.ciclo }} ({{ periodo.estado }})</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div>
+      <label class="form-label" for="id_carrera">Carrera</label>
+      <select class="form-input" id="id_carrera" name="id_carrera">
+        <option value="">Todas</option>
+        {% for carrera in carreras %}
+        <option value="{{ carrera.id_programa }}" {% if id_carrera == carrera.id_programa %}selected{% endif %}>{{ carrera.codigo }} - {{ carrera.nombre }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div>
+      <label class="form-label" for="id_seccion">Sección</label>
+      <select class="form-input" id="id_seccion" name="id_seccion">
+        <option value="">Todas</option>
+        {% for seccion in secciones %}
+        <option value="{{ seccion.id_seccion }}" {% if id_seccion == seccion.id_seccion %}selected{% endif %}>{{ seccion.codigo }} - {{ seccion.curso.nombre if seccion.curso else '' }}</option>
+        {% endfor %}
+      </select>
+    </div>
+  </div>
+  <div class="flex flex-wrap items-center gap-4 mt-4">
+    <label class="flex items-center gap-2 text-sm text-gray-700" for="solo_riesgo">
+      <input class="form-input w-4 h-4" type="checkbox" id="solo_riesgo" name="solo_riesgo" value="1" {% if solo_riesgo %}checked{% endif %}>
+      Solo estudiantes en riesgo
+    </label>
+    <input type="hidden" name="solo_riesgo" value="0">
+    <button class="btn btn-primary" type="submit">Consultar</button>
+  </div>
+</form>
+
+{% if periodo %}
+<div class="card mb-6">
+  <div class="card-body flex flex-wrap items-center justify-between gap-3">
+    <p class="text-sm text-gray-700">
+      Período <strong>{{ periodo.anio }} - {{ periodo.ciclo }}</strong> ({{ periodo.fecha_inicio }} a {{ periodo.fecha_fin }}).
+      Primera mitad del ciclo: hasta el <strong>{{ punto_medio }}</strong>.
+    </p>
+    <span class="badge badge-warning">Zona en riesgo: menor a {{ umbral }} puntos</span>
+  </div>
+</div>
+{% endif %}
+
+{% if mensaje %}
+<div class="alert alert-info mb-6">{{ mensaje }}</div>
+{% endif %}
+
+<div class="table-container">
+  <table class="table-base">
+    <thead><tr>
+      <th class="table-th">Carné</th>
+      <th class="table-th">Estudiante</th>
+      <th class="table-th">Carrera</th>
+      <th class="table-th">Sección / Curso</th>
+      <th class="table-th">Zona</th>
+      <th class="table-th">Inasistencias registradas</th>
+      <th class="table-th">Porcentaje de asistencia</th>
+    </tr></thead>
+    <tbody>
+      {% for fila in filas %}
+      <tr class="table-tr-hover">
+        <td class="table-td font-mono text-sm">{{ fila.carne }}</td>
+        <td class="table-td">{{ fila.estudiante_nombre }}</td>
+        <td class="table-td">{{ fila.carrera if fila.carrera else '—' }}</td>
+        <td class="table-td">{{ fila.seccion_codigo }} · {{ fila.curso }}</td>
+        <td class="table-td">
+          <span class="badge {% if fila.en_riesgo %}badge-danger{% else %}badge-success{% endif %}">{{ '%.2f'|format(fila.zona|float) }}</span>
+        </td>
+        <td class="table-td">{{ fila.inasistencias }}</td>
+        <td class="table-td">
+          {% if fila.has_sesiones %}
+          {{ '%.2f'|format(fila.porcentaje_asistencia|float) }}%
+          {% else %}
+          <span class="text-gray-400">Sin sesiones</span>
+          {% endif %}
+        </td>
+      </tr>
+      {% else %}
+      <tr><td class="table-td" colspan="7">No hay estudiantes que cumplan los criterios indicados.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+<p class="mt-3 text-xs text-gray-500">Zona e inasistencias se calculan sobre la primera mitad del ciclo: actividades con entrega anterior o igual al punto medio del período y sesiones de clase de ese mismo tramo. Una zona de {{ umbral }} puntos no se considera riesgo.</p>
+{% endblock %}

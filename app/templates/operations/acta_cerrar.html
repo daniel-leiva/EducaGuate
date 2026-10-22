@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Cerrar acta{% endblock %}
+{% block page_title %}Cerrar acta · {{ seccion.codigo }}{% endblock %}
+{% block page_subtitle %}El cierre es definitivo y no se puede revertir{% endblock %}
+{% block page_actions %}
+<a class="btn btn-secondary" href="{{ url_for('operations.acta_view', id_seccion=seccion.id_seccion) }}">Volver al acta</a>
+{% endblock %}
+{% block content %}
+<section class="card mb-6">
+  <div class="card-body">
+    <h2 class="text-lg font-semibold">Confirmación de cierre definitivo</h2>
+    <p class="mt-3 text-sm text-gray-700">
+      Al cerrar el acta de <strong>{{ seccion.codigo }}</strong> ({{ seccion.curso }}) se fijará la fecha de cierre y el acta quedará
+      <strong>definitiva</strong>: no podrá modificarse, reabrirse ni eliminarse, y las notas de la sección quedarán bloqueadas.
+    </p>
+    <dl class="mt-4 grid gap-4 sm:grid-cols-3">
+      <div><dt class="text-xs font-semibold uppercase tracking-wider text-gray-500">Ponderación total</dt><dd class="mt-1 text-gray-800">{{ ponderacion_total }}%</dd></div>
+      <div><dt class="text-xs font-semibold uppercase tracking-wider text-gray-500">Asignaciones</dt><dd class="mt-1 text-gray-800">{{ filas|length }}</dd></div>
+      <div><dt class="text-xs font-semibold uppercase tracking-wider text-gray-500">Detalles pendientes</dt><dd class="mt-1 text-gray-800">{{ pendientes }}</dd></div>
+    </dl>
+    {% if bloqueos %}
+    <div class="alert alert-warning mt-4">
+      <p class="font-semibold">No se puede cerrar el acta todavía:</p>
+      <ul class="list-disc pl-3">
+        {% for bloqueo in bloqueos %}<li>{{ bloqueo }}</li>{% endfor %}
+      </ul>
+    </div>
+    {% else %}
+    <div class="alert alert-info mt-4">
+      Todas las validaciones están satisfechas: las ponderaciones suman 100 puntos y existe un detalle por cada asignación no anulada.
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<form method="post" action="{{ url_for('operations.close_acta', id_seccion=seccion.id_seccion) }}">
+  {{ form.hidden_tag() }}
+  <div class="flex flex-wrap items-center gap-3">
+    <button class="btn btn-danger" type="submit" {% if bloqueos %}disabled{% endif %}>Cerrar acta definitivamente</button>
+    <a class="btn btn-secondary" href="{{ url_for('operations.acta_view', id_seccion=seccion.id_seccion) }}">Cancelar</a>
+  </div>
+</form>
+{% endblock %}

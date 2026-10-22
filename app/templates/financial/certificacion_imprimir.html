@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full bg-white text-gray-900 antialiased">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Certificación {{ certificacion.codigo_verificacion }} — EducaGuate</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  <style>
+    /* Vista imprimible: sin márgenes de pantalla y sin controles de pantalla. */
+    @page { margin: 16mm; }
+    body { background: #ffffff; }
+    @media print {
+      #acciones-impresion { display: none !important; }
+      .documento { box-shadow: none !important; border: none !important; }
+    }
+  </style>
+</head>
+<body class="min-h-full font-sans">
+  <main class="max-w-4xl w-full mx-auto px-4 py-8">
+    <div id="acciones-impresion" class="mb-6 flex flex-wrap items-center gap-3">
+      <button class="btn btn-primary" type="button" onclick="window.print()">Imprimir</button>
+      <a class="btn btn-secondary" href="{{ url_for('financial.certificacion_detail', id_certificacion=certificacion.id_certificacion) }}">Volver al detalle</a>
+    </div>
+
+    <div class="documento card p-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div class="sm:col-span-2 border-b border-gray-200 pb-4">
+        <p class="text-xs uppercase tracking-wide text-gray-500">Sistema Académico EducaGuate</p>
+        <h1 class="text-2xl font-bold tracking-tight text-gray-900 mt-1">{{ certificacion.tipo }}</h1>
+        <p class="text-sm text-gray-500 mt-1">
+          Documento emitido el {{ certificacion.fecha_emision.strftime('%Y-%m-%d %H:%M') }} ·
+          Código de verificación <strong>{{ certificacion.codigo_verificacion }}</strong>
+        </p>
+      </div>
+
+      <div>
+        <p class="text-xs uppercase tracking-wide text-gray-500">Estudiante</p>
+        <p class="font-semibold">{{ estudiante.carne }} — {{ estudiante.nombres }} {{ estudiante.apellidos }}</p>
+      </div>
+      <div>
+        <p class="text-xs uppercase tracking-wide text-gray-500">Estado del documento</p>
+        <p>
+          <span class="text-xs font-semibold px-2 py-0.5 rounded-full
+            {% if certificacion.estado == 'EMITIDA' %}bg-green-100 text-green-800
+            {% else %}bg-gray-200 text-gray-700{% endif %}">{{ certificacion.estado }}</span>
+        </p>
+      </div>
+
+      <div class="sm:col-span-2">
+        <p class="text-xs uppercase tracking-wide text-gray-500">Cursos aprobados</p>
+        {% if cursos %}
+        <div class="table-container mt-2">
+          <table class="table-base">
+            <thead><tr>
+              <th class="table-th">Código</th>
+              <th class="table-th">Curso</th>
+              <th class="table-th">Ciclo</th>
+              <th class="table-th">Nota final</th>
+              <th class="table-th">Resultado</th>
+            </tr></thead>
+            <tbody>
+              {% for curso in cursos %}
+              <tr>
+                <td class="table-td">{{ curso.codigo_asignatura }}</td>
+                <td class="table-td">{{ curso.nombre_curso }}</td>
+                <td class="table-td">{{ curso.periodo_display }}</td>
+                <td class="table-td">{{ '%.2f'|format(curso.nota_final) }}</td>
+                <td class="table-td">{{ curso.estado_resultado }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% else %}
+        <p class="text-sm text-gray-600 mt-2">El expediente no registra cursos aprobados en actas cerradas.</p>
+        {% endif %}
+      </div>
+
+      <div class="sm:col-span-2 flex flex-wrap items-center gap-6 border-t border-gray-200 pt-4">
+        <div>
+          <img src="{{ url_for('financial.certificacion_qr', id_certificacion=certificacion.id_certificacion) }}"
+               alt="Código QR de verificación de la certificación"
+               style="width: 180px; height: 180px;">
+          <p class="text-xs text-gray-500 mt-2">Verificación pública en:</p>
+          <p class="text-xs text-blue-800 underline break-all">{{ url_verificacion }}</p>
+        </div>
+        <div class="text-xs text-gray-600">
+          <p>
+            Este documento refleja los resultados registrados en actas cerradas del expediente del
+            estudiante. Su autenticidad puede confirmarse escaneando el código QR o ingresando a la
+            dirección de verificación pública.
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
