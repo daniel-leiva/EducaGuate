@@ -18,7 +18,14 @@ from .operations import (
     IntentoAsignacion,
     Asignacion,
 )
-from .evaluation import ActividadEvaluativa, NotaActividad, SesionClase, Asistencia
+from .evaluation import (
+    ActividadEvaluativa,
+    NotaActividad,
+    SesionClase,
+    Asistencia,
+    ActaSeccion,
+    DetalleActa,
+)
 from .financial import Cuota, Pago, Certificacion
 
 __all__ = [
@@ -42,6 +49,8 @@ __all__ = [
     "NotaActividad",
     "SesionClase",
     "Asistencia",
+    "ActaSeccion",
+    "DetalleActa",
     "Cuota",
     "Pago",
     "Certificacion",

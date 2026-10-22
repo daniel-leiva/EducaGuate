@@ -39,6 +39,8 @@ from app.forms.evaluation_forms import (
     NotaForm,
     SesionClaseForm,
     AsistenciaForm,
+    ActaDetalleForm,
+    ActaCierreForm,
 )
 from app.forms.financial_forms import (
     CuotaForm,
@@ -80,6 +82,8 @@ __all__ = [
     "NotaForm",
     "SesionClaseForm",
     "AsistenciaForm",
+    "ActaDetalleForm",
+    "ActaCierreForm",
     "CuotaForm",
     "CuotaAnularForm",
     "CuotaEliminarForm",

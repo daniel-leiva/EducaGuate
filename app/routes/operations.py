@@ -13,8 +13,10 @@ from app.forms import (
     NotaForm,
     SesionClaseForm,
     AsistenciaForm,
+    ActaCierreForm,
+    ActaDetalleForm,
 )
-from app.services import evaluation_service, operations_service, report_service
+from app.services import acta_service, evaluation_service, operations_service, report_service
 from app.services import course_service
 
 
@@ -530,6 +532,62 @@ def save_attendance(id_asignacion: int, id_sesion: int):
     else:
         flash("El estado de asistencia no es válido.", "danger")
     return redirect(request.referrer or url_for("operations.secciones"))
+
+
+@operations_bp.get("/secciones/<int:id_seccion>/acta")
+def acta_view(id_seccion: int):
+    try:
+        payload = acta_service.consultar_acta(id_seccion)
+    except ValueError as exc:
+        flash(str(exc), "danger")
+        return redirect(url_for("operations.secciones"))
+    return render_template("operations/acta.html", **payload)
+
+
+@operations_bp.post("/secciones/<int:id_seccion>/acta/crear")
+def create_acta(id_seccion: int):
+    try:
+        acta_service.preparar_acta(id_seccion)
+        flash("Acta creada en estado ABIERTA.", "success")
+    except ValueError as exc:
+        flash(str(exc), "danger")
+    return redirect(url_for("operations.acta_view", id_seccion=id_seccion))
+
+
+@operations_bp.post("/secciones/<int:id_seccion>/acta/detalle")
+def save_acta_detail(id_seccion: int):
+    form = ActaDetalleForm()
+    if form.validate_on_submit():
+        try:
+            acta_service.guardar_detalle(
+                form.id_asignacion.data,
+                form.nota_final.data,
+                form.porcentaje_asistencia.data,
+            )
+            flash("Detalle del acta registrado correctamente.", "success")
+        except ValueError as exc:
+            flash(str(exc), "danger")
+    else:
+        flash("Los datos del detalle no son válidos.", "danger")
+    return redirect(url_for("operations.acta_view", id_seccion=id_seccion))
+
+
+@operations_bp.route("/secciones/<int:id_seccion>/acta/cerrar", methods=["GET", "POST"])
+def close_acta(id_seccion: int):
+    form = ActaCierreForm()
+    try:
+        payload = acta_service.consultar_acta(id_seccion)
+    except ValueError as exc:
+        flash(str(exc), "danger")
+        return redirect(url_for("operations.secciones"))
+    if form.validate_on_submit():
+        try:
+            acta_service.cerrar_acta(id_seccion)
+            flash("Acta cerrada definitivamente.", "success")
+            return redirect(url_for("operations.acta_view", id_seccion=id_seccion))
+        except ValueError as exc:
+            flash(str(exc), "danger")
+    return render_template("operations/acta_cerrar.html", form=form, **payload)
 
 
 @operations_bp.route("/asignaciones/nueva", methods=["GET", "POST"])
