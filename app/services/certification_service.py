@@ -9,6 +9,7 @@ from app.models.academic import Curso, Estudiante
 from app.models.evaluation import ActaSeccion, DetalleActa
 from app.models.financial import Certificacion
 from app.models.operations import Asignacion, PeriodoAcademico, Seccion
+from app.services import solvencia_service
 from app.services.quota_service import _get_session
 
 ESTADOS_CERTIFICACION = ("EMITIDA", "ANULADA")
@@ -173,9 +174,13 @@ def create_certificacion(
     id_estudiante: int, data: dict[str, Any], db_session: Session | None = None
 ) -> int:
     """
-    Emite una certificación EMITIDA para un estudiante existente.
-    El DDL no exige solvencia para emitir; no se agregan flujos de autorización
-    ni firmas que no estén especificados.
+    Emite una certificación EMITIDA para un estudiante existente y solvente.
+
+    El requisito funcional exige que el estudiante esté al día en sus cuotas
+    para solicitar certificaciones académicas. Se reutiliza la lógica oficial
+    de ``solvencia_service.get_solvencia_estudiante`` (estado SOLVENTE/INSOLVENTE
+    derivado de cuotas no anuladas). El DDL no tiene esa restricción, por lo
+    que la validación vive en la capa de servicio.
     """
     session, should_close = _get_session(db_session)
     try:
@@ -183,6 +188,16 @@ def create_certificacion(
             raise ValueError("El estudiante de la certificación es obligatorio.")
         if session.get(Estudiante, id_estudiante) is None:
             raise ValueError("El estudiante indicado no existe.")
+
+        situacion = solvencia_service.get_solvencia_estudiante(
+            id_estudiante, db_session=session
+        )
+        if situacion["estado_solvencia"] != "SOLVENTE":
+            raise ValueError(
+                "No se puede emitir la certificación: el estudiante tiene "
+                f"Q{situacion['deuda_vencida']} de cuotas vencidas sin pagar. "
+                "Regularice su situación financiera e intente nuevamente."
+            )
 
         tipo = _validate_tipo(data.get("tipo"))
         codigo, token = _generar_credenciales()

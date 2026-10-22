@@ -5,12 +5,14 @@ Se ejecutan sobre SQLite en memoria para no tocar el Oracle principal.
 
 import unittest
 from datetime import date, datetime
+from decimal import Decimal
 
 from app import create_app
 from app.config import Config
 from app.models.academic import Curso, Estudiante
 from app.models.base import Base
 from app.models.evaluation import ActaSeccion, DetalleActa
+from app.models.financial import Cuota, Pago
 from app.models.operations import (
     Asignacion,
     IntentoAsignacion,
@@ -117,7 +119,45 @@ class TestCertificationQrIsolated(unittest.TestCase):
                 crear_asignacion(seccion_reprobada, "C-REPR")
                 session.commit()
 
+                # Estudiante solvente con una cuota vencida pero pagada.
+                estudiante_solvente_cuota = Estudiante(
+                    carne="CERT0002", dpi="999988887778",
+                    nombres="Solvente", apellidos="Con Cuota",
+                    correo_institucional="solvente@example.com",
+                )
+                session.add(estudiante_solvente_cuota)
+                session.flush()
+                cuota_pagada = Cuota(
+                    id_estudiante=estudiante_solvente_cuota.id_estudiante,
+                    periodo_cobro="2026-01", monto=Decimal("500.00"),
+                    fecha_vencimiento=date(2026, 1, 31), estado="PENDIENTE",
+                )
+                session.add(cuota_pagada)
+                session.flush()
+                session.add(Pago(
+                    id_cuota=cuota_pagada.id_cuota, monto=Decimal("500.00"),
+                    referencia="PAGO-SOLVENTE-001", medio="TRANSFERENCIA",
+                ))
+
+                # Estudiante insolvente: cuota vencida sin pagar.
+                estudiante_insolvente = Estudiante(
+                    carne="CERT0003", dpi="999988887779",
+                    nombres="Insolvente", apellidos="Con Cuota",
+                    correo_institucional="insolvente@example.com",
+                )
+                session.add(estudiante_insolvente)
+                session.flush()
+                session.add(Cuota(
+                    id_estudiante=estudiante_insolvente.id_estudiante,
+                    periodo_cobro="2026-01", monto=Decimal("750.00"),
+                    fecha_vencimiento=date(2026, 1, 31), estado="PENDIENTE",
+                ))
+                session.flush()
+                session.commit()
+
                 cls.id_estudiante = estudiante.id_estudiante
+                cls.id_estudiante_solvente_cuota = estudiante_solvente_cuota.id_estudiante
+                cls.id_estudiante_insolvente = estudiante_insolvente.id_estudiante
             finally:
                 session.close()
 
@@ -141,6 +181,40 @@ class TestCertificationQrIsolated(unittest.TestCase):
         self.assertTrue(self.certificacion.codigo_verificacion.startswith("CERT-"))
         self.assertTrue(self.certificacion.token_qr.startswith("EG-CERT-"))
         self.assertNotEqual(self.certificacion.codigo_verificacion, self.certificacion.token_qr)
+
+    def test_estudiante_solvente_con_cuota_pagada_puede_emitir(self):
+        with self.app.app_context():
+            id_cert = certification_service.create_certificacion(
+                self.id_estudiante_solvente_cuota, {"tipo": "Certificación de estudios"}
+            )
+            cert = certification_service.get_certificacion(id_cert)
+        self.assertEqual(cert.estado, "EMITIDA")
+
+    def test_estudiante_insolvente_no_puede_emitir(self):
+        with self.app.app_context():
+            with self.assertRaises(ValueError) as ctx:
+                certification_service.create_certificacion(
+                    self.id_estudiante_insolvente, {"tipo": "Certificación de estudios"}
+                )
+        self.assertIn("No se puede emitir la certificación", str(ctx.exception))
+        self.assertIn("cuotas vencidas", str(ctx.exception))
+
+    def test_rechazo_por_insolvencia_no_crea_certificacion(self):
+        with self.app.app_context():
+            antes = len(certification_service.list_certificaciones(
+                id_estudiante=self.id_estudiante_insolvente
+            ))
+            try:
+                certification_service.create_certificacion(
+                    self.id_estudiante_insolvente, {"tipo": "Certificación de estudios"}
+                )
+            except ValueError:
+                pass
+            despues = len(certification_service.list_certificaciones(
+                id_estudiante=self.id_estudiante_insolvente
+            ))
+        self.assertEqual(antes, despues)
+        self.assertEqual(despues, 0)
 
     def test_el_qr_codifica_la_url_publica_de_verificacion(self):
         with self.app.test_request_context():
