@@ -1,0 +1,256 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="C98DBD56-5B74-8FE1-A92F-7897AB4A6EBD" schemaObject="EA5C60B7-6DD7-2D15-8415-03032D640E76" name="HORARIO_SECCION">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>EDUCAGUATE</sourceObjSchema>
+<sourceObjName>HORARIO_SECCION</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="ID_HORARIO" id="EEAF0946-D7CB-38BB-62C9-9007EA0032AF">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>HORARIO_SECCION</sourceObjSchema>
+<sourceObjName>ID_HORARIO</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementColumn>true</autoIncrementColumn>
+<identityColumn>true</identityColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<autoIncrementDisableCache>false</autoIncrementDisableCache>
+<autoIncrementCache>20</autoIncrementCache>
+<autoIncrementOrder>false</autoIncrementOrder>
+</Column>
+<Column name="ID_SECCION" id="6D23E805-F3F5-1A77-09F4-658018A1B6F7">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>HORARIO_SECCION</sourceObjSchema>
+<sourceObjName>ID_SECCION</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="9692F175-D5A1-49E2-2403-33F07335E90F" referredColumn="F45DAC64-6B2A-CB3D-393B-7A5EEF15417D"/>
+</associations>
+</Column>
+<Column name="ID_AULA" id="D4C79A89-039F-AF41-3019-03782BCB1975">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>HORARIO_SECCION</sourceObjSchema>
+<sourceObjName>ID_AULA</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="738AF213-4EFD-DDF1-0404-EA56748C615B" referredColumn="94831961-BABF-9E3A-799F-842574E16E4F"/>
+</associations>
+</Column>
+<Column name="DIA_SEMANA" id="E01D3D32-585B-0005-9A99-ABBC4602103A">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>HORARIO_SECCION</sourceObjSchema>
+<sourceObjName>DIA_SEMANA</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<constraintName>CK_HORARIO_DIA</constraintName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>10 BYTE</dataTypeSize>
+<listOfValues>
+<valueDef value="&apos;DOMINGO&apos;" description=""/>
+<valueDef value="&apos;JUEVES&apos;" description=""/>
+<valueDef value="&apos;LUNES&apos;" description=""/>
+<valueDef value="&apos;MARTES&apos;" description=""/>
+<valueDef value="&apos;MIERCOLES&apos;" description=""/>
+<valueDef value="&apos;SABADO&apos;" description=""/>
+<valueDef value="&apos;VIERNES&apos;" description=""/>
+</listOfValues>
+<ownDataTypeParameters>10 BYTE,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="HORA_INICIO" id="2CBD6114-EE07-44D4-0B7A-83C9D9842BE1">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>HORARIO_SECCION</sourceObjSchema>
+<sourceObjName>HORA_INICIO</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<commentInRDBMS><![CDATA[Hora en formato HH24:MI. Se usa VARCHAR2(5) para representar hora del dia en Oracle.]]></commentInRDBMS>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<constraintName>CK_HORARIO_INICIO_FMT</constraintName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>5 BYTE</dataTypeSize>
+<checkConstraint>
+<implementationDef dbType="Generic Constraint" definition="
+        REGEXP_LIKE(hora_inicio, &apos;^([01][0-9]|2[0-3]):[0-5][0-9]$&apos;)
+    "/>
+<implementationDef dbType="Oracle Database 21c" definition="
+        REGEXP_LIKE(hora_inicio, &apos;^([01][0-9]|2[0-3]):[0-5][0-9]$&apos;)
+    "/>
+</checkConstraint>
+<ownDataTypeParameters>5 BYTE,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="HORA_FIN" id="B8255E39-B238-0A3B-F7A0-4FB4842761C7">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>HORARIO_SECCION</sourceObjSchema>
+<sourceObjName>HORA_FIN</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<commentInRDBMS><![CDATA[Hora en formato HH24:MI. Se usa VARCHAR2(5) para representar hora del dia en Oracle.]]></commentInRDBMS>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<constraintName>CK_HORARIO_FIN_FMT</constraintName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>5 BYTE</dataTypeSize>
+<checkConstraint>
+<implementationDef dbType="Generic Constraint" definition="
+        REGEXP_LIKE(hora_fin, &apos;^([01][0-9]|2[0-3]):[0-5][0-9]$&apos;)
+    "/>
+<implementationDef dbType="Oracle Database 21c" definition="
+        REGEXP_LIKE(hora_fin, &apos;^([01][0-9]|2[0-3]):[0-5][0-9]$&apos;)
+    "/>
+</checkConstraint>
+<ownDataTypeParameters>5 BYTE,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="EAA28C67-E251-BD56-8665-B95428D59D32" name="PK_HORARIO_SECCION">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>EDUCAGUATE</sourceObjSchema>
+<sourceObjName>PK_HORARIO_SECCION</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="EEAF0946-D7CB-38BB-62C9-9007EA0032AF"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="B8D7F05F-61A6-C9C2-B284-0DB2F7761D04" name="UQ_HORARIO_BLOQUE">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>EDUCAGUATE</sourceObjSchema>
+<sourceObjName>UQ_HORARIO_BLOQUE</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<indexState>Unique Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="6D23E805-F3F5-1A77-09F4-658018A1B6F7"/>
+<colUsage columnID="E01D3D32-585B-0005-9A99-ABBC4602103A"/>
+<colUsage columnID="2CBD6114-EE07-44D4-0B7A-83C9D9842BE1"/>
+<colUsage columnID="B8255E39-B238-0A3B-F7A0-4FB4842761C7"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="482E1FA1-28A2-18B6-AC89-88B383BDA4D4" schemaObject="EA5C60B7-6DD7-2D15-8415-03032D640E76" name="IX_HORARIO_AULA_DIA">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>EDUCAGUATE</sourceObjSchema>
+<sourceObjName>IX_HORARIO_AULA_DIA</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="D4C79A89-039F-AF41-3019-03782BCB1975"/>
+<colUsage columnID="E01D3D32-585B-0005-9A99-ABBC4602103A"/>
+<colUsage columnID="2CBD6114-EE07-44D4-0B7A-83C9D9842BE1"/>
+<colUsage columnID="B8255E39-B238-0A3B-F7A0-4FB4842761C7"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="29CFDBF0-7A2B-87B1-232F-5CA43F6219CD" schemaObject="EA5C60B7-6DD7-2D15-8415-03032D640E76" name="IX_HORARIO_SECCION">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>EDUCAGUATE</sourceObjSchema>
+<sourceObjName>IX_HORARIO_SECCION</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="6D23E805-F3F5-1A77-09F4-658018A1B6F7"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="8B177FAA-A08C-BA6D-889E-EF1D860ED9E0" schemaObject="EA5C60B7-6DD7-2D15-8415-03032D640E76" name="PK_HORARIO_SECCION">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>EDUCAGUATE</sourceObjSchema>
+<sourceObjName>PK_HORARIO_SECCION</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<indexState>Unique Plain Index</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="EEAF0946-D7CB-38BB-62C9-9007EA0032AF"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="A3E89000-8B24-9555-2378-ED8F1C189286" schemaObject="EA5C60B7-6DD7-2D15-8415-03032D640E76" name="UQ_HORARIO_BLOQUE">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>EDUCAGUATE</sourceObjSchema>
+<sourceObjName>UQ_HORARIO_BLOQUE</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<indexState>Unique Plain Index</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="6D23E805-F3F5-1A77-09F4-658018A1B6F7"/>
+<colUsage columnID="E01D3D32-585B-0005-9A99-ABBC4602103A"/>
+<colUsage columnID="2CBD6114-EE07-44D4-0B7A-83C9D9842BE1"/>
+<colUsage columnID="B8255E39-B238-0A3B-F7A0-4FB4842761C7"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="1AEBAFA5-5ABA-CC44-E61B-E4E10619BE60" name="FK_HORARIO_AULA">
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="D4C79A89-039F-AF41-3019-03782BCB1975"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="CB813852-C4EB-4B97-5192-302DB8EA45B2" name="FK_HORARIO_SECCION">
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="6D23E805-F3F5-1A77-09F4-658018A1B6F7"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+<tableCheckConstraints itemClass="oracle.dbtools.crest.model.design.constraint.TableLevelConstraint">
+<tableCheckConstraint name="CK_HORARIO_ORDEN" directorySegmentName="seg_0" id="406293E2-BEF4-9177-0EA6-03BB13A6A847">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>EDUCAGUATE</sourceObjSchema>
+<sourceObjName>CK_HORARIO_ORDEN</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<rule><![CDATA[hora_inicio < hora_fin]]></rule>
+</tableCheckConstraint>
+</tableCheckConstraints>
+</Table>

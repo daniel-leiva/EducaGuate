@@ -1,0 +1,19 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="CA005CAB-F7C7-1C85-31A6-DC78049DD2FC" containerWithKeyObject="ABC65122-0BD7-3526-A3B0-09C4683460B3" localFKIndex="206B7222-C551-AE67-E1C4-66EFE171BBB4" name="FK_HORARIO_SECCION">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>EDUCAGUATE</sourceObjSchema>
+<sourceObjName>FK_HORARIO_SECCION</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:55:44 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<referredTableLongName>EDUCAGUATE.SECCION</referredTableLongName>
+<deleteRule>NO ACTION</deleteRule>
+<referredTableID>489972D5-E99C-4968-C11B-9F09148DCC6F</referredTableID>
+<keyObject>9C6875AB-2E0E-7440-3F00-F98F61FA279F</keyObject>
+<referredKeyID>9C6875AB-2E0E-7440-3F00-F98F61FA279F</referredKeyID>
+<mandatory>true</mandatory>
+<refColNames>ID_SECCION</refColNames>
+<transferable>true</transferable>
+<rely>false</rely>
+<columnDependencyConstraintGenerateInDDL>true</columnDependencyConstraintGenerateInDDL>
+</FKIndexAssociation>

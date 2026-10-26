@@ -1,0 +1,42 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<TriggerOraclev10g class="oracle.dbtools.crest.model.design.storage.oracle.v10g.TriggerOraclev10g" name="TRG_DETALLE_VALIDA_CONTEXTO" directorySegmentName="seg_0" id="211FC757-CDAF-A11D-3452-5498586223FC">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>EDUCAGUATE</sourceObjSchema>
+<sourceObjName>TRG_DETALLE_VALIDA_CONTEXTO</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:57:27 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<actions>INSERT, UPDATE</actions>
+<body><![CDATA[DECLARE
+    v_sec_asig ASIGNACION.id_seccion%TYPE;
+    v_sec_acta ACTA_SECCION.id_seccion%TYPE;
+BEGIN
+    SELECT id_seccion
+      INTO v_sec_asig
+      FROM ASIGNACION
+     WHERE id_asignacion = :NEW.id_asignacion;
+
+    SELECT id_seccion
+      INTO v_sec_acta
+      FROM ACTA_SECCION
+     WHERE id_acta = :NEW.id_acta;
+
+    IF v_sec_asig <> v_sec_acta THEN
+        RAISE_APPLICATION_ERROR(
+            -20006,
+            'La asignacion debe pertenecer a la misma seccion del acta.'
+        );
+    END IF;
+
+    -- Regla oficial: nota minima 61 y asistencia minima 80%.
+    IF :NEW.nota_final >= 61 AND :NEW.porcentaje_asistencia >= 80 THEN
+        :NEW.estado_resultado := 'APROBADO';
+    ELSE
+        :NEW.estado_resultado := 'REPROBADO';
+    END IF;
+END;
+]]></body>
+<triggerTime>BEFORE</triggerTime>
+<owner>32F124DE-0960-7B69-BF11-13D5C5D1BD3E</owner>
+<table>20613ADD-8F9B-77E1-A1DA-CA218858328B</table>
+</TriggerOraclev10g>

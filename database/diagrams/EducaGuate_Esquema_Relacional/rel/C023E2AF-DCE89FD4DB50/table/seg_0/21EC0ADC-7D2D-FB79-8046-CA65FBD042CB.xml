@@ -1,0 +1,181 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="21EC0ADC-7D2D-FB79-8046-CA65FBD042CB" schemaObject="EA5C60B7-6DD7-2D15-8415-03032D640E76" name="CURSO">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>EDUCAGUATE</sourceObjSchema>
+<sourceObjName>CURSO</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="ID_CURSO" id="C3F4B17F-CF0E-6A28-E219-F27CDF2F9289">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>CURSO</sourceObjSchema>
+<sourceObjName>ID_CURSO</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementColumn>true</autoIncrementColumn>
+<identityColumn>true</identityColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<autoIncrementDisableCache>false</autoIncrementDisableCache>
+<autoIncrementCache>20</autoIncrementCache>
+<autoIncrementOrder>false</autoIncrementOrder>
+</Column>
+<Column name="CODIGO" id="A2C4A505-3F38-56F9-F072-0459A0892D9B">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>CURSO</sourceObjSchema>
+<sourceObjName>CODIGO</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>20 BYTE</dataTypeSize>
+<ownDataTypeParameters>20 BYTE,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="NOMBRE" id="DD2BA522-112B-0AB7-1D30-55F2D3FD07C0">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>CURSO</sourceObjSchema>
+<sourceObjName>NOMBRE</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>120 BYTE</dataTypeSize>
+<ownDataTypeParameters>120 BYTE,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="CREDITOS" id="DD58E7BD-0C00-E919-A3B1-7313F96605E3">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>CURSO</sourceObjSchema>
+<sourceObjName>CREDITOS</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<constraintName>CK_CURSO_CREDITOS</constraintName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>3</dataTypePrecision>
+<dataTypeScale>0</dataTypeScale>
+<checkConstraint>
+<implementationDef dbType="Generic Constraint" definition="creditos &gt; 0"/>
+<implementationDef dbType="Oracle Database 21c" definition="creditos &gt; 0"/>
+</checkConstraint>
+<ownDataTypeParameters>,3,0</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="HORAS_TEORICAS" id="DC2D1737-8904-C129-5D9D-1D0949E436EB">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>CURSO</sourceObjSchema>
+<sourceObjName>HORAS_TEORICAS</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>5</dataTypePrecision>
+<dataTypeScale>2</dataTypeScale>
+<defaultValue>0</defaultValue>
+<ownDataTypeParameters>,5,2</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="HORAS_PRACTICAS" id="70910C56-0B65-9776-5BDA-134FAABE62FC">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>CURSO</sourceObjSchema>
+<sourceObjName>HORAS_PRACTICAS</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>5</dataTypePrecision>
+<dataTypeScale>2</dataTypeScale>
+<defaultValue>0</defaultValue>
+<ownDataTypeParameters>,5,2</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="96B9606B-A977-AB57-7037-8935DD72E313" name="PK_CURSO">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>EDUCAGUATE</sourceObjSchema>
+<sourceObjName>PK_CURSO</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="C3F4B17F-CF0E-6A28-E219-F27CDF2F9289"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="BE6B7136-56C4-127E-FAEB-EC0A3020F2E7" name="UQ_CURSO_CODIGO">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>EDUCAGUATE</sourceObjSchema>
+<sourceObjName>UQ_CURSO_CODIGO</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<indexState>Unique Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="A2C4A505-3F38-56F9-F072-0459A0892D9B"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="65989336-C5C7-D073-CE71-0657CF43F283" schemaObject="EA5C60B7-6DD7-2D15-8415-03032D640E76" name="PK_CURSO">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>EDUCAGUATE</sourceObjSchema>
+<sourceObjName>PK_CURSO</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<indexState>Unique Plain Index</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="C3F4B17F-CF0E-6A28-E219-F27CDF2F9289"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="E2BC842E-F4B5-E62F-9D82-C565AB0E2E86" schemaObject="EA5C60B7-6DD7-2D15-8415-03032D640E76" name="UQ_CURSO_CODIGO">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>EDUCAGUATE</sourceObjSchema>
+<sourceObjName>UQ_CURSO_CODIGO</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<indexState>Unique Plain Index</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="A2C4A505-3F38-56F9-F072-0459A0892D9B"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+<tableCheckConstraints itemClass="oracle.dbtools.crest.model.design.constraint.TableLevelConstraint">
+<tableCheckConstraint name="CK_CURSO_HORAS" directorySegmentName="seg_0" id="3BD6B75F-0282-5EC9-6331-83D456676427">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>EDUCAGUATE</sourceObjSchema>
+<sourceObjName>CK_CURSO_HORAS</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<rule><![CDATA[
+        horas_teoricas >= 0 AND horas_practicas >= 0
+        AND (horas_teoricas + horas_practicas) > 0
+    ]]></rule>
+</tableCheckConstraint>
+</tableCheckConstraints>
+</Table>

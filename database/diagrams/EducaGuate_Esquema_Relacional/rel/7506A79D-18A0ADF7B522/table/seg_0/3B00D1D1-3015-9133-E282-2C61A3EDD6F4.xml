@@ -1,0 +1,176 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="3B00D1D1-3015-9133-E282-2C61A3EDD6F4" schemaObject="8E57BBFE-A189-B8AD-A57F-ED4580AFAB96" name="MODULO_TEMATICO">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>EDUCAGUATE</sourceObjSchema>
+<sourceObjName>MODULO_TEMATICO</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:54:00 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="ID_MODULO" id="11A65D22-3A4B-DA10-A21F-14C1109B9A32">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>MODULO_TEMATICO</sourceObjSchema>
+<sourceObjName>ID_MODULO</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:54:00 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementColumn>true</autoIncrementColumn>
+<identityColumn>true</identityColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<autoIncrementDisableCache>false</autoIncrementDisableCache>
+<autoIncrementCache>20</autoIncrementCache>
+<autoIncrementOrder>false</autoIncrementOrder>
+</Column>
+<Column name="ID_CURSO" id="6AE151BB-4EE3-C593-20AB-2130718729C2">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>MODULO_TEMATICO</sourceObjSchema>
+<sourceObjName>ID_CURSO</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:54:00 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="AA2B0351-168E-B855-CC38-F48D5A9348A5" referredColumn="31B2611D-F1CD-3284-6FD7-DCEAB6DD6AD4"/>
+</associations>
+</Column>
+<Column name="NOMBRE" id="04DC4F00-D4A1-2CD3-A777-023BF3F28E6F">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>MODULO_TEMATICO</sourceObjSchema>
+<sourceObjName>NOMBRE</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:54:00 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>150 BYTE</dataTypeSize>
+<ownDataTypeParameters>150 BYTE,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="DESCRIPCION" id="A192509F-2DCE-A8D2-EADA-41228D75BDC3">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>MODULO_TEMATICO</sourceObjSchema>
+<sourceObjName>DESCRIPCION</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:54:00 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>1000 BYTE</dataTypeSize>
+<ownDataTypeParameters>1000 BYTE,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="ORDEN" id="E6E463F6-A247-713D-1AC8-82E1A0B44A58">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>MODULO_TEMATICO</sourceObjSchema>
+<sourceObjName>ORDEN</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:54:00 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<constraintName>CK_MODULO_ORDEN</constraintName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>3</dataTypePrecision>
+<dataTypeScale>0</dataTypeScale>
+<checkConstraint>
+<implementationDef dbType="Generic Constraint" definition="orden &gt; 0"/>
+<implementationDef dbType="Oracle Database 21c" definition="orden &gt; 0"/>
+</checkConstraint>
+<ownDataTypeParameters>,3,0</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="F311D45B-09C7-8FB7-9DA0-DA8493DA7AE5" name="PK_MODULO_TEMATICO">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>EDUCAGUATE</sourceObjSchema>
+<sourceObjName>PK_MODULO_TEMATICO</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:54:00 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="11A65D22-3A4B-DA10-A21F-14C1109B9A32"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="D95BA02E-7799-B28A-8C91-DB9738A59CFB" name="UQ_MODULO_CURSO_ORDEN">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>EDUCAGUATE</sourceObjSchema>
+<sourceObjName>UQ_MODULO_CURSO_ORDEN</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:54:00 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<indexState>Unique Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="6AE151BB-4EE3-C593-20AB-2130718729C2"/>
+<colUsage columnID="E6E463F6-A247-713D-1AC8-82E1A0B44A58"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="2C83D323-4D62-B6B3-634D-855C1A476BFF" schemaObject="8E57BBFE-A189-B8AD-A57F-ED4580AFAB96" name="IX_MODULO_CURSO">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>EDUCAGUATE</sourceObjSchema>
+<sourceObjName>IX_MODULO_CURSO</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:54:00 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="6AE151BB-4EE3-C593-20AB-2130718729C2"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="2383F315-ABFE-5BBF-80EB-04EDAED11410" schemaObject="8E57BBFE-A189-B8AD-A57F-ED4580AFAB96" name="PK_MODULO_TEMATICO">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>EDUCAGUATE</sourceObjSchema>
+<sourceObjName>PK_MODULO_TEMATICO</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:54:00 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<indexState>Unique Plain Index</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="11A65D22-3A4B-DA10-A21F-14C1109B9A32"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="E5BD5785-2365-11DF-D4EF-9EB24B979334" schemaObject="8E57BBFE-A189-B8AD-A57F-ED4580AFAB96" name="UQ_MODULO_CURSO_ORDEN">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>EDUCAGUATE</sourceObjSchema>
+<sourceObjName>UQ_MODULO_CURSO_ORDEN</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:54:00 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<indexState>Unique Plain Index</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="6AE151BB-4EE3-C593-20AB-2130718729C2"/>
+<colUsage columnID="E6E463F6-A247-713D-1AC8-82E1A0B44A58"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="36A29F33-9956-D8E8-82E3-C7AB5B4D8716" name="FK_MODULO_CURSO">
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:54:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="6AE151BB-4EE3-C593-20AB-2130718729C2"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

@@ -1,0 +1,4 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<oracle.dbtools.crest.model.design.relational.RelationalDesign>
+   <object objectType="main_view" objectID="E67C5736-BE08-D14E-77D2-57DDE3A6BE36" name="03_Evaluacion_Actas" visible="false"/>
+</oracle.dbtools.crest.model.design.relational.RelationalDesign>

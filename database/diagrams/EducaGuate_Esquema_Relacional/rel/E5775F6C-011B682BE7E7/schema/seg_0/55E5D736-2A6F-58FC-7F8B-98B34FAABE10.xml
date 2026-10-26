@@ -1,0 +1,6 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<SchemaObject class="oracle.dbtools.crest.model.design.relational.SchemaObject" name="EDUCAGUATE" directorySegmentName="seg_0" id="55E5D736-2A6F-58FC-7F8B-98B34FAABE10">
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:59:19 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+</SchemaObject>

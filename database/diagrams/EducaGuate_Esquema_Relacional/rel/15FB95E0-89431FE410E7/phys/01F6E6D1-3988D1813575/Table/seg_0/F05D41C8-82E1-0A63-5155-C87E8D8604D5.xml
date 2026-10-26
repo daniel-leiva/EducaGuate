@@ -1,0 +1,100 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<TableProxyOraclev20c class="oracle.dbtools.crest.model.design.storage.oracle.v20c.TableProxyOraclev20c" name="PERIODO_ACADEMICO" directorySegmentName="seg_0" id="F05D41C8-82E1-0A63-5155-C87E8D8604D5">
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:55:42 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<schemaObject>4A84690D-C427-CBF1-A253-AB3509FEB7EC</schemaObject>
+<logging>YES</logging>
+<partitionedRowMovement>DISABLE</partitionedRowMovement>
+<segment>675045D5-60ED-666C-061F-DCD259A16D56</segment>
+<tableSpace>2B373C6F-3DC4-83B7-5903-179A8BA302E2</tableSpace>
+<temporaryChanged>false</temporaryChanged>
+<accessDriverType>oracle_loader</accessDriverType>
+<rejectLimit></rejectLimit>
+<inMemory>NO</inMemory>
+<columnProxies itemClass="oracle.dbtools.crest.model.design.storage.oracle.v12c.ColumnProxyOraclev12c">
+<ColumnProxy name="CICLO" id="02FA995E-302D-2C34-3E4B-E8E32A3B7B88">
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:55:42 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="ESTADO" id="110371A9-FF4A-D33C-C29A-14B1847BA7E1">
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:55:42 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<defaultValue>&apos;PLANIFICADO&apos;</defaultValue>
+</ColumnProxy>
+<ColumnProxy name="FECHA_FIN" id="28ECD223-DC65-1D8E-9AFA-08134AB84B63">
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:55:42 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="FECHA_INICIO" id="BD3ADD6D-5186-F8D9-ADCE-25D21D4D2BA1">
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:55:42 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="ANIO" id="C201559E-6DD6-735C-A4BF-2893044CB347">
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:55:42 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="ID_PERIODO" id="D5617CBD-9F2E-62B2-5CF8-5D0A19BC66CF">
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:55:42 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<autoIncrementDDL>IDENTITY_CLAUSE</autoIncrementDDL>
+</ColumnProxy>
+</columnProxies>
+<indexProxies>
+<IndexProxy class="oracle.dbtools.crest.model.design.storage.oracle.v10g.IndexProxyOraclev10g" name="PK_PERIODO_ACADEMICO" id="12A62A42-4A22-9688-3958-4C7DD8E2BA4C">
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:55:43 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<schemaObject>4A84690D-C427-CBF1-A253-AB3509FEB7EC</schemaObject>
+<segment>7529A5B5-2AAA-0770-3C4B-D3FB5DA59602</segment>
+<tableSpace>2B373C6F-3DC4-83B7-5903-179A8BA302E2</tableSpace>
+</IndexProxy>
+<IndexProxy class="oracle.dbtools.crest.model.design.storage.oracle.v10g.IndexProxyOraclev10g" name="UQ_PERIODO_ANIO_CICLO" id="E6B0E2F2-015F-0F7D-678C-B6F22476363F">
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:55:43 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<schemaObject>4A84690D-C427-CBF1-A253-AB3509FEB7EC</schemaObject>
+<segment>7529A5B5-2AAA-0770-3C4B-D3FB5DA59602</segment>
+<tableSpace>2B373C6F-3DC4-83B7-5903-179A8BA302E2</tableSpace>
+</IndexProxy>
+</indexProxies>
+<primaryKeys>
+<PrimaryKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.PKProxyOraclev10g" name="PK_PERIODO_ACADEMICO" id="EDD5108F-A1D6-7639-DFCA-D67932C31E74">
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:55:43 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<segment>7529A5B5-2AAA-0770-3C4B-D3FB5DA59602</segment>
+<tableSpace>2B373C6F-3DC4-83B7-5903-179A8BA302E2</tableSpace>
+<existingIndex>12A62A42-4A22-9688-3958-4C7DD8E2BA4C</existingIndex>
+<indexSegment>7529A5B5-2AAA-0770-3C4B-D3FB5DA59602</indexSegment>
+<indexSort>SORTED</indexSort>
+<usingIndex>BY INDEX NAME</usingIndex>
+</PrimaryKey>
+</primaryKeys>
+<tableCheckConstraints itemClass="oracle.dbtools.crest.model.design.storage.oracle.TableCheckConstraintOracle">
+<TableCheckConstraint name="CK_PERIODO_FECHAS" id="0F102ACB-A67F-E0D2-5954-A6EB2E5A9EB6">
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:55:44 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+</TableCheckConstraint>
+</tableCheckConstraints>
+<uniqueKeys>
+<UniqueKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.UniqueOraclev10g" name="UQ_PERIODO_ANIO_CICLO" id="8030A6C8-19BD-530B-215F-3422918CC0A9">
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:55:43 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<segment>7529A5B5-2AAA-0770-3C4B-D3FB5DA59602</segment>
+<tableSpace>2B373C6F-3DC4-83B7-5903-179A8BA302E2</tableSpace>
+<existingIndex>E6B0E2F2-015F-0F7D-678C-B6F22476363F</existingIndex>
+<indexSegment>7529A5B5-2AAA-0770-3C4B-D3FB5DA59602</indexSegment>
+<indexSort>SORTED</indexSort>
+<usingIndex>BY INDEX NAME</usingIndex>
+</UniqueKey>
+</uniqueKeys>
+</TableProxyOraclev20c>

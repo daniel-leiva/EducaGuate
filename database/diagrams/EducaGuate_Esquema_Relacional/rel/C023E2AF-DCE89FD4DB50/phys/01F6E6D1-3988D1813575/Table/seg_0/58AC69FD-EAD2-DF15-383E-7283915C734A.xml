@@ -1,0 +1,108 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<TableProxyOraclev20c class="oracle.dbtools.crest.model.design.storage.oracle.v20c.TableProxyOraclev20c" name="CUOTA" directorySegmentName="seg_0" id="58AC69FD-EAD2-DF15-383E-7283915C734A">
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<schemaObject>EA5C60B7-6DD7-2D15-8415-03032D640E76</schemaObject>
+<logging>YES</logging>
+<partitionedRowMovement>DISABLE</partitionedRowMovement>
+<segment>FFA807E7-E2A4-5A57-AEB6-B003EEB1A617</segment>
+<tableSpace>5BE65DCB-B843-FD8E-DF9A-E40EBA0A68EA</tableSpace>
+<temporaryChanged>false</temporaryChanged>
+<accessDriverType>oracle_loader</accessDriverType>
+<rejectLimit></rejectLimit>
+<inMemory>NO</inMemory>
+<columnProxies itemClass="oracle.dbtools.crest.model.design.storage.oracle.v12c.ColumnProxyOraclev12c">
+<ColumnProxy name="ID_ESTUDIANTE" id="2089A324-5BD1-16C0-89CD-F91A0CD4565B">
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="MONTO" id="2B2E730A-C0DD-CDE7-5067-9A3314361439">
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="PERIODO_COBRO" id="2C83DFD1-CA9E-5FF9-3972-23CEFD6A3403">
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="ID_CUOTA" id="2C85A7A6-AA01-8A83-FC38-5BEB325C1B34">
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<autoIncrementDDL>IDENTITY_CLAUSE</autoIncrementDDL>
+</ColumnProxy>
+<ColumnProxy name="FECHA_VENCIMIENTO" id="CD9F3A08-D833-73BF-B68B-307C4F1D5F7D">
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="ESTADO" id="E330E2D3-6D9E-BEE8-D49E-23EED0AA8A64">
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<defaultValue>&apos;PENDIENTE&apos;</defaultValue>
+</ColumnProxy>
+</columnProxies>
+<indexProxies>
+<IndexProxy class="oracle.dbtools.crest.model.design.storage.oracle.v10g.IndexProxyOraclev10g" name="PK_CUOTA" id="8D3324A8-3DAD-3EE0-D1DE-D4A364199838">
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<schemaObject>EA5C60B7-6DD7-2D15-8415-03032D640E76</schemaObject>
+<segment>16442867-B389-C742-538D-6AC1F465FC33</segment>
+<tableSpace>5BE65DCB-B843-FD8E-DF9A-E40EBA0A68EA</tableSpace>
+</IndexProxy>
+<IndexProxy class="oracle.dbtools.crest.model.design.storage.oracle.v10g.IndexProxyOraclev10g" name="IX_CUOTA_VENCIMIENTO" id="C81D54E9-AB47-FBC9-957B-589BC9FBB5B1">
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<schemaObject>EA5C60B7-6DD7-2D15-8415-03032D640E76</schemaObject>
+<segment>16442867-B389-C742-538D-6AC1F465FC33</segment>
+<tableSpace>5BE65DCB-B843-FD8E-DF9A-E40EBA0A68EA</tableSpace>
+</IndexProxy>
+<IndexProxy class="oracle.dbtools.crest.model.design.storage.oracle.v10g.IndexProxyOraclev10g" name="UQ_CUOTA_EST_PERIODO" id="FA1C7207-EA82-ED36-5B27-DA28727A12A0">
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<schemaObject>EA5C60B7-6DD7-2D15-8415-03032D640E76</schemaObject>
+<segment>16442867-B389-C742-538D-6AC1F465FC33</segment>
+<tableSpace>5BE65DCB-B843-FD8E-DF9A-E40EBA0A68EA</tableSpace>
+</IndexProxy>
+</indexProxies>
+<foreignKeys>
+<ForeignKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.FKProxyOraclev10g" name="FK_CUOTA_ESTUDIANTE" id="E267B25F-D733-B422-286F-2256169B15AA">
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+</ForeignKey>
+</foreignKeys>
+<primaryKeys>
+<PrimaryKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.PKProxyOraclev10g" name="PK_CUOTA" id="11D0DA1A-516A-A837-0588-0C83B25F6CE2">
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<segment>16442867-B389-C742-538D-6AC1F465FC33</segment>
+<tableSpace>5BE65DCB-B843-FD8E-DF9A-E40EBA0A68EA</tableSpace>
+<existingIndex>8D3324A8-3DAD-3EE0-D1DE-D4A364199838</existingIndex>
+<indexSegment>16442867-B389-C742-538D-6AC1F465FC33</indexSegment>
+<indexSort>SORTED</indexSort>
+<usingIndex>BY INDEX NAME</usingIndex>
+</PrimaryKey>
+</primaryKeys>
+<uniqueKeys>
+<UniqueKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.UniqueOraclev10g" name="UQ_CUOTA_EST_PERIODO" id="035550B6-8256-6B37-AE91-B515B60ACA55">
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<segment>16442867-B389-C742-538D-6AC1F465FC33</segment>
+<tableSpace>5BE65DCB-B843-FD8E-DF9A-E40EBA0A68EA</tableSpace>
+<existingIndex>FA1C7207-EA82-ED36-5B27-DA28727A12A0</existingIndex>
+<indexSegment>16442867-B389-C742-538D-6AC1F465FC33</indexSegment>
+<indexSort>SORTED</indexSort>
+<usingIndex>BY INDEX NAME</usingIndex>
+</UniqueKey>
+</uniqueKeys>
+</TableProxyOraclev20c>

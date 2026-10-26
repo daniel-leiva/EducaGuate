@@ -1,0 +1,4 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<oracle.dbtools.crest.model.design.relational.RelationalDesign>
+   <object objectType="main_view" objectID="BC4833C2-793B-DA59-9032-9F475B5EA484" name="00_Esquema_Relacional_Completo" visible="true"/>
+</oracle.dbtools.crest.model.design.relational.RelationalDesign>

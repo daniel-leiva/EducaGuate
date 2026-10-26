@@ -1,0 +1,15 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<relationalModel class="oracle.dbtools.crest.model.design.relational.RelationalDesign" name="00_Esquema_Relacional_Completo" id="C023E2AF-0479-7F99-FCDE-DCE89FD4DB50" mainViewID="BC4833C2-793B-DA59-9032-9F475B5EA484">
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:45:29 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<shouldBeOpen>false</shouldBeOpen>
+<selectedRDBMSSite>01F6E6D1-21D0-CFBD-ABDD-3988D1813575</selectedRDBMSSite>
+<importConnectionStamps>
+<importConnectionStamp class="oracle.dbtools.crest.imports.DBConnectionStamp">
+<connName>EducaGuate_Local</connName>
+<connUser>EDUCAGUATE</connUser>
+<connType>1</connType>
+</importConnectionStamp>
+</importConnectionStamps>
+</relationalModel>

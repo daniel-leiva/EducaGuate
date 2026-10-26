@@ -1,0 +1,8 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<OSDM_Design class="oracle.dbtools.crest.model.design.Design" name="EducaGuate_Esquema_Relacional" id="9FC9FDF6-6A88-6D8B-EBC4-4FF7DBC54DFD" version="3.5">
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:44:40 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<capitalNames>false</capitalNames>
+<designId>9FC9FDF6-6A88-6D8B-EBC4-4FF7DBC54DFD</designId>
+</OSDM_Design>

@@ -1,0 +1,83 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<TableProxyOraclev20c class="oracle.dbtools.crest.model.design.storage.oracle.v20c.TableProxyOraclev20c" name="SECCION_DOCENTE" directorySegmentName="seg_0" id="B05DDD6B-B3E5-66D6-A6E7-A8AE1BB05441">
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:55:42 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<schemaObject>4A84690D-C427-CBF1-A253-AB3509FEB7EC</schemaObject>
+<logging>YES</logging>
+<partitionedRowMovement>DISABLE</partitionedRowMovement>
+<segment>675045D5-60ED-666C-061F-DCD259A16D56</segment>
+<tableSpace>2B373C6F-3DC4-83B7-5903-179A8BA302E2</tableSpace>
+<temporaryChanged>false</temporaryChanged>
+<accessDriverType>oracle_loader</accessDriverType>
+<rejectLimit></rejectLimit>
+<inMemory>NO</inMemory>
+<columnProxies itemClass="oracle.dbtools.crest.model.design.storage.oracle.v12c.ColumnProxyOraclev12c">
+<ColumnProxy name="ID_SECCION" id="312CC72B-1FF4-8D39-BD29-831A0E36F8F9">
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:55:42 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="ID_DOCENTE" id="E5B4CF99-20BE-A78D-F771-F249E1D9B9D4">
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:55:42 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="ROL" id="FB32729C-8CED-662B-3E33-DC158A9617A0">
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:55:42 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+</ColumnProxy>
+</columnProxies>
+<indexProxies>
+<IndexProxy class="oracle.dbtools.crest.model.design.storage.oracle.v10g.IndexProxyOraclev10g" name="IX_SD_DOCENTE" id="2916DC62-CDC4-2E79-6333-F9A5FA2A1887">
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:55:43 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<schemaObject>4A84690D-C427-CBF1-A253-AB3509FEB7EC</schemaObject>
+<segment>7529A5B5-2AAA-0770-3C4B-D3FB5DA59602</segment>
+<tableSpace>2B373C6F-3DC4-83B7-5903-179A8BA302E2</tableSpace>
+</IndexProxy>
+<IndexProxy class="oracle.dbtools.crest.model.design.storage.oracle.v10g.IndexProxyOraclev10g" name="PK_SECCION_DOCENTE" id="3D9DF5B8-94D3-8D5D-824B-AA03BA1A097B">
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:55:43 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<schemaObject>4A84690D-C427-CBF1-A253-AB3509FEB7EC</schemaObject>
+<segment>7529A5B5-2AAA-0770-3C4B-D3FB5DA59602</segment>
+<tableSpace>2B373C6F-3DC4-83B7-5903-179A8BA302E2</tableSpace>
+</IndexProxy>
+<IndexProxy class="oracle.dbtools.crest.model.design.storage.oracle.v10g.IndexProxyOraclev10g" name="UQ_SEC_UN_TITULAR" id="B5C6C2A2-B853-39EA-7959-AE49C463613D">
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:55:43 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<schemaObject>4A84690D-C427-CBF1-A253-AB3509FEB7EC</schemaObject>
+<segment>7529A5B5-2AAA-0770-3C4B-D3FB5DA59602</segment>
+<tableSpace>2B373C6F-3DC4-83B7-5903-179A8BA302E2</tableSpace>
+</IndexProxy>
+</indexProxies>
+<foreignKeys>
+<ForeignKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.FKProxyOraclev10g" name="FK_SECCION_DOCENTE_DOCENTE" id="40FC0D37-A222-BD91-57C0-00C93D498B8C">
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:55:44 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+</ForeignKey>
+<ForeignKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.FKProxyOraclev10g" name="FK_SECCION_DOCENTE_SECCION" id="6E3ECA3B-6480-5E8D-C737-9FE0D0302895">
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:55:44 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+</ForeignKey>
+</foreignKeys>
+<primaryKeys>
+<PrimaryKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.PKProxyOraclev10g" name="PK_SECCION_DOCENTE" id="F9684838-60D6-0CA4-4EAF-16CD81B10C33">
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:55:43 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<segment>7529A5B5-2AAA-0770-3C4B-D3FB5DA59602</segment>
+<tableSpace>2B373C6F-3DC4-83B7-5903-179A8BA302E2</tableSpace>
+<existingIndex>3D9DF5B8-94D3-8D5D-824B-AA03BA1A097B</existingIndex>
+<indexSegment>7529A5B5-2AAA-0770-3C4B-D3FB5DA59602</indexSegment>
+<indexSort>SORTED</indexSort>
+<usingIndex>BY INDEX NAME</usingIndex>
+</PrimaryKey>
+</primaryKeys>
+</TableProxyOraclev20c>

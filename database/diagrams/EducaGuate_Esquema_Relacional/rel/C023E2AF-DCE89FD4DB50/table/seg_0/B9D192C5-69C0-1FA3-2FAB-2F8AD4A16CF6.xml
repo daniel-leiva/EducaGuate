@@ -1,0 +1,196 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="B9D192C5-69C0-1FA3-2FAB-2F8AD4A16CF6" schemaObject="EA5C60B7-6DD7-2D15-8415-03032D640E76" name="PAGO">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>EDUCAGUATE</sourceObjSchema>
+<sourceObjName>PAGO</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="ID_PAGO" id="24455310-F527-4848-64CB-A532549BFC7B">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>PAGO</sourceObjSchema>
+<sourceObjName>ID_PAGO</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementColumn>true</autoIncrementColumn>
+<identityColumn>true</identityColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<autoIncrementDisableCache>false</autoIncrementDisableCache>
+<autoIncrementCache>20</autoIncrementCache>
+<autoIncrementOrder>false</autoIncrementOrder>
+</Column>
+<Column name="ID_CUOTA" id="F7846F63-378C-4DA4-79CD-DBC2C945A922">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>PAGO</sourceObjSchema>
+<sourceObjName>ID_CUOTA</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="32D7A037-3852-CB73-5EA3-02362E11C09B" referredColumn="2C85A7A6-AA01-8A83-FC38-5BEB325C1B34"/>
+</associations>
+</Column>
+<Column name="FECHA" id="7FE814AA-7437-6E08-C89D-72707FAA4D75">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>PAGO</sourceObjSchema>
+<sourceObjName>FECHA</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT015</logicalDatatype>
+<dataTypePrecision>0</dataTypePrecision>
+<defaultValue>SYSTIMESTAMP</defaultValue>
+<ownDataTypeParameters>,0,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="MONTO" id="E8B772D5-5CB7-69E9-1B65-647CAC3C9FF7">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>PAGO</sourceObjSchema>
+<sourceObjName>MONTO</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<constraintName>CK_PAGO_MONTO</constraintName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<dataTypeScale>2</dataTypeScale>
+<checkConstraint>
+<implementationDef dbType="Generic Constraint" definition="monto &gt; 0"/>
+<implementationDef dbType="Oracle Database 21c" definition="monto &gt; 0"/>
+</checkConstraint>
+<ownDataTypeParameters>,10,2</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="REFERENCIA" id="A5F650F3-D827-BFCD-1C6E-81E8D71DE496">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>PAGO</sourceObjSchema>
+<sourceObjName>REFERENCIA</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>100 BYTE</dataTypeSize>
+<ownDataTypeParameters>100 BYTE,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="MEDIO" id="EE18C4F4-D44C-0E44-D722-BB4F3EDB2542">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>PAGO</sourceObjSchema>
+<sourceObjName>MEDIO</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<constraintName>CK_PAGO_MEDIO</constraintName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>20 BYTE</dataTypeSize>
+<listOfValues>
+<valueDef value="&apos;DEPOSITO&apos;" description=""/>
+<valueDef value="&apos;EFECTIVO&apos;" description=""/>
+<valueDef value="&apos;OTRO&apos;" description=""/>
+<valueDef value="&apos;TARJETA&apos;" description=""/>
+<valueDef value="&apos;TRANSFERENCIA&apos;" description=""/>
+</listOfValues>
+<ownDataTypeParameters>20 BYTE,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="2675E49B-7A9E-34DF-0464-796A268F74C9" name="PK_PAGO">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>EDUCAGUATE</sourceObjSchema>
+<sourceObjName>PK_PAGO</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="24455310-F527-4848-64CB-A532549BFC7B"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="EA9B1E54-88F8-0095-F489-B5AE9ABD5E86" name="UQ_PAGO_REFERENCIA">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>EDUCAGUATE</sourceObjSchema>
+<sourceObjName>UQ_PAGO_REFERENCIA</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<indexState>Unique Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="A5F650F3-D827-BFCD-1C6E-81E8D71DE496"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="6DC43A04-A1C0-CF59-532E-71D69F042542" schemaObject="EA5C60B7-6DD7-2D15-8415-03032D640E76" name="IX_PAGO_CUOTA">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>EDUCAGUATE</sourceObjSchema>
+<sourceObjName>IX_PAGO_CUOTA</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="F7846F63-378C-4DA4-79CD-DBC2C945A922"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="80AE95E7-C852-30E9-D433-37FBCCB71F11" schemaObject="EA5C60B7-6DD7-2D15-8415-03032D640E76" name="PK_PAGO">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>EDUCAGUATE</sourceObjSchema>
+<sourceObjName>PK_PAGO</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<indexState>Unique Plain Index</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="24455310-F527-4848-64CB-A532549BFC7B"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="D9135EF5-579E-D255-FD35-37CABA3C53E1" schemaObject="EA5C60B7-6DD7-2D15-8415-03032D640E76" name="UQ_PAGO_REFERENCIA">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>EDUCAGUATE</sourceObjSchema>
+<sourceObjName>UQ_PAGO_REFERENCIA</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<indexState>Unique Plain Index</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="A5F650F3-D827-BFCD-1C6E-81E8D71DE496"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="D3B2D78C-C730-0E31-3ED7-E28FDC730829" name="FK_PAGO_CUOTA">
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="F7846F63-378C-4DA4-79CD-DBC2C945A922"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

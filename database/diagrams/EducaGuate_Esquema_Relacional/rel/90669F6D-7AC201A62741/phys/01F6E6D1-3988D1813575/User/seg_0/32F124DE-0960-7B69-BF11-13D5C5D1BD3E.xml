@@ -1,0 +1,9 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<UserOraclev10g class="oracle.dbtools.crest.model.design.storage.oracle.v10g.UserOraclev10g" name="EDUCAGUATE" directorySegmentName="seg_0" id="32F124DE-0960-7B69-BF11-13D5C5D1BD3E">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjName>EDUCAGUATE</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:57:25 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<schemaObject>0E8824D2-044A-72F7-937E-293561AFA680</schemaObject>
+</UserOraclev10g>

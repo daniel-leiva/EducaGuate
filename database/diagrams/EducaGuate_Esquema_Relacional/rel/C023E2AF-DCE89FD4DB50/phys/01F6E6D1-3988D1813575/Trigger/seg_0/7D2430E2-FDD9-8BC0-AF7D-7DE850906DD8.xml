@@ -1,0 +1,36 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<TriggerOraclev10g class="oracle.dbtools.crest.model.design.storage.oracle.v10g.TriggerOraclev10g" name="TRG_ASIST_VALIDA_CONTEXTO" directorySegmentName="seg_0" id="7D2430E2-FDD9-8BC0-AF7D-7DE850906DD8">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>EDUCAGUATE</sourceObjSchema>
+<sourceObjName>TRG_ASIST_VALIDA_CONTEXTO</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<actions>INSERT, UPDATE</actions>
+<body><![CDATA[DECLARE
+    v_sec_asig  ASIGNACION.id_seccion%TYPE;
+    v_sec_sesion SESION_CLASE.id_seccion%TYPE;
+BEGIN
+    SELECT id_seccion
+      INTO v_sec_asig
+      FROM ASIGNACION
+     WHERE id_asignacion = :NEW.id_asignacion;
+
+    SELECT id_seccion
+      INTO v_sec_sesion
+      FROM SESION_CLASE
+     WHERE id_sesion = :NEW.id_sesion;
+
+    IF v_sec_asig <> v_sec_sesion THEN
+        RAISE_APPLICATION_ERROR(
+            -20005,
+            'La sesion y la asignacion deben pertenecer a la misma seccion.'
+        );
+    END IF;
+END;
+]]></body>
+<triggerTime>BEFORE</triggerTime>
+<columns>291F6E05-36F5-68D3-B389-C94A2A4E005B, 361DCC3E-BD9A-C2E0-8960-7D14B90385A3</columns>
+<owner>77B57410-8F2D-69DC-9E85-6A42E5FAA187</owner>
+<table>06EA7B1A-1277-5A59-C709-FAB4DA4E9360</table>
+</TriggerOraclev10g>

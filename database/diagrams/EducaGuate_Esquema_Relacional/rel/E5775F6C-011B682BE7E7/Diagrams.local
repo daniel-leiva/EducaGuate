@@ -1,0 +1,4 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<oracle.dbtools.crest.model.design.relational.RelationalDesign>
+   <object objectType="main_view" objectID="F7C03DCE-E1C6-954F-6A64-542EDE079D53" name="04_Finanzas_Certificaciones" visible="false"/>
+</oracle.dbtools.crest.model.design.relational.RelationalDesign>

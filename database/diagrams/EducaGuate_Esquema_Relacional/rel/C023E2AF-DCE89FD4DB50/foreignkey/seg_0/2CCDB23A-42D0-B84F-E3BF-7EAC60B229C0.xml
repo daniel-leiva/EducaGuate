@@ -1,0 +1,19 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="2CCDB23A-42D0-B84F-E3BF-7EAC60B229C0" containerWithKeyObject="58AC69FD-EAD2-DF15-383E-7283915C734A" localFKIndex="E267B25F-D733-B422-286F-2256169B15AA" name="FK_CUOTA_ESTUDIANTE">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>EDUCAGUATE</sourceObjSchema>
+<sourceObjName>FK_CUOTA_ESTUDIANTE</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<referredTableLongName>EDUCAGUATE.ESTUDIANTE</referredTableLongName>
+<deleteRule>NO ACTION</deleteRule>
+<referredTableID>F3539DDF-83B3-FAD6-4F0C-38F701D47284</referredTableID>
+<keyObject>879FB3F8-0407-2AB2-8B1B-D114B40E9CBA</keyObject>
+<referredKeyID>879FB3F8-0407-2AB2-8B1B-D114B40E9CBA</referredKeyID>
+<mandatory>true</mandatory>
+<refColNames>ID_ESTUDIANTE</refColNames>
+<transferable>true</transferable>
+<rely>false</rely>
+<columnDependencyConstraintGenerateInDDL>true</columnDependencyConstraintGenerateInDDL>
+</FKIndexAssociation>

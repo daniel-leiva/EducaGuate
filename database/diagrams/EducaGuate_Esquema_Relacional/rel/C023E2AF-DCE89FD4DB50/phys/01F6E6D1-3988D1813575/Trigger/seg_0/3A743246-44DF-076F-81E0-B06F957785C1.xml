@@ -1,0 +1,58 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<TriggerOraclev10g class="oracle.dbtools.crest.model.design.storage.oracle.v10g.TriggerOraclev10g" name="TRG_ACTIVIDAD_TOTAL_PONDERA" directorySegmentName="seg_0" id="3A743246-44DF-076F-81E0-B06F957785C1">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>EDUCAGUATE</sourceObjSchema>
+<sourceObjName>TRG_ACTIVIDAD_TOTAL_PONDERA</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<actions>INSERT, UPDATE, DELETE</actions>
+<body><![CDATA[COMPOUND TRIGGER
+
+    TYPE t_id_set IS TABLE OF PLS_INTEGER INDEX BY VARCHAR2(100);
+    g_secciones t_id_set;
+
+    PROCEDURE marcar_seccion(p_id NUMBER) IS
+    BEGIN
+        IF p_id IS NOT NULL THEN
+            g_secciones(TO_CHAR(p_id)) := 1;
+        END IF;
+    END;
+
+    AFTER EACH ROW IS
+    BEGIN
+        IF INSERTING OR UPDATING THEN
+            marcar_seccion(:NEW.id_seccion);
+        END IF;
+        IF DELETING OR UPDATING THEN
+            marcar_seccion(:OLD.id_seccion);
+        END IF;
+    END AFTER EACH ROW;
+
+    AFTER STATEMENT IS
+        v_key   VARCHAR2(100);
+        v_total NUMBER(7,2);
+    BEGIN
+        v_key := g_secciones.FIRST;
+        WHILE v_key IS NOT NULL LOOP
+            SELECT NVL(SUM(ponderacion), 0)
+              INTO v_total
+              FROM ACTIVIDAD_EVALUATIVA
+             WHERE id_seccion = TO_NUMBER(v_key);
+
+            IF v_total > 100.001 THEN
+                RAISE_APPLICATION_ERROR(
+                    -20014,
+                    'La suma de ponderaciones de una seccion no puede superar 100 puntos.'
+                );
+            END IF;
+
+            v_key := g_secciones.NEXT(v_key);
+        END LOOP;
+    END AFTER STATEMENT;
+END trg_actividad_total_pondera;
+]]></body>
+<triggerTime>COMPOUND</triggerTime>
+<owner>77B57410-8F2D-69DC-9E85-6A42E5FAA187</owner>
+<table>72C0390E-A702-F73E-3FB7-91F921F89648</table>
+</TriggerOraclev10g>

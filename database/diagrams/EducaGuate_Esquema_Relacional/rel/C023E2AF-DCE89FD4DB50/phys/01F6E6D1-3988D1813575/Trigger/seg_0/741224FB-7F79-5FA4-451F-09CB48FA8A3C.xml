@@ -1,0 +1,49 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<TriggerOraclev10g class="oracle.dbtools.crest.model.design.storage.oracle.v10g.TriggerOraclev10g" name="TRG_NOTA_BLOQUEO_ACTA" directorySegmentName="seg_0" id="741224FB-7F79-5FA4-451F-09CB48FA8A3C">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>EDUCAGUATE</sourceObjSchema>
+<sourceObjName>TRG_NOTA_BLOQUEO_ACTA</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<actions>INSERT, UPDATE, DELETE</actions>
+<body><![CDATA[DECLARE
+    v_cerradas NUMBER;
+BEGIN
+    IF INSERTING THEN
+        SELECT COUNT(*)
+          INTO v_cerradas
+          FROM ASIGNACION a
+          JOIN ACTA_SECCION ac ON ac.id_seccion = a.id_seccion
+         WHERE a.id_asignacion = :NEW.id_asignacion
+           AND ac.estado = 'CERRADA';
+
+    ELSIF DELETING THEN
+        SELECT COUNT(*)
+          INTO v_cerradas
+          FROM ASIGNACION a
+          JOIN ACTA_SECCION ac ON ac.id_seccion = a.id_seccion
+         WHERE a.id_asignacion = :OLD.id_asignacion
+           AND ac.estado = 'CERRADA';
+
+    ELSE
+        SELECT COUNT(*)
+          INTO v_cerradas
+          FROM ASIGNACION a
+          JOIN ACTA_SECCION ac ON ac.id_seccion = a.id_seccion
+         WHERE a.id_asignacion IN (:OLD.id_asignacion, :NEW.id_asignacion)
+           AND ac.estado = 'CERRADA';
+    END IF;
+
+    IF v_cerradas > 0 THEN
+        RAISE_APPLICATION_ERROR(
+            -20007,
+            'No se pueden modificar notas despues del cierre definitivo del acta.'
+        );
+    END IF;
+END;
+]]></body>
+<triggerTime>BEFORE</triggerTime>
+<owner>77B57410-8F2D-69DC-9E85-6A42E5FAA187</owner>
+<table>63337046-9701-B77E-3AF8-24EC37015655</table>
+</TriggerOraclev10g>

@@ -1,0 +1,185 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="F05D41C8-82E1-0A63-5155-C87E8D8604D5" schemaObject="4A84690D-C427-CBF1-A253-AB3509FEB7EC" name="PERIODO_ACADEMICO">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>EDUCAGUATE</sourceObjSchema>
+<sourceObjName>PERIODO_ACADEMICO</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:55:42 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="ID_PERIODO" id="D5617CBD-9F2E-62B2-5CF8-5D0A19BC66CF">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>PERIODO_ACADEMICO</sourceObjSchema>
+<sourceObjName>ID_PERIODO</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:55:42 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementColumn>true</autoIncrementColumn>
+<identityColumn>true</identityColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<autoIncrementDisableCache>false</autoIncrementDisableCache>
+<autoIncrementCache>20</autoIncrementCache>
+<autoIncrementOrder>false</autoIncrementOrder>
+</Column>
+<Column name="ANIO" id="C201559E-6DD6-735C-A4BF-2893044CB347">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>PERIODO_ACADEMICO</sourceObjSchema>
+<sourceObjName>ANIO</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:55:42 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<constraintName>CK_PERIODO_ANIO</constraintName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>4</dataTypePrecision>
+<dataTypeScale>0</dataTypeScale>
+<ownDataTypeParameters>,4,0</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<listOfRanges>
+<rangeDef class="oracle.dbtools.crest.model.design.constraint.AVT">
+<beginValue>2000</beginValue>
+<endValue>2100</endValue>
+</rangeDef>
+</listOfRanges>
+</Column>
+<Column name="CICLO" id="02FA995E-302D-2C34-3E4B-E8E32A3B7B88">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>PERIODO_ACADEMICO</sourceObjSchema>
+<sourceObjName>CICLO</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:55:42 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>20 BYTE</dataTypeSize>
+<ownDataTypeParameters>20 BYTE,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="FECHA_INICIO" id="BD3ADD6D-5186-F8D9-ADCE-25D21D4D2BA1">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>PERIODO_ACADEMICO</sourceObjSchema>
+<sourceObjName>FECHA_INICIO</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:55:42 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<dataTypeSize>7</dataTypeSize>
+<ownDataTypeParameters>7,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="FECHA_FIN" id="28ECD223-DC65-1D8E-9AFA-08134AB84B63">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>PERIODO_ACADEMICO</sourceObjSchema>
+<sourceObjName>FECHA_FIN</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:55:42 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<dataTypeSize>7</dataTypeSize>
+<ownDataTypeParameters>7,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="ESTADO" id="110371A9-FF4A-D33C-C29A-14B1847BA7E1">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>PERIODO_ACADEMICO</sourceObjSchema>
+<sourceObjName>ESTADO</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:55:42 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<constraintName>CK_PERIODO_ESTADO</constraintName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>15 BYTE</dataTypeSize>
+<listOfValues>
+<valueDef value="&apos;ACTIVO&apos;" description=""/>
+<valueDef value="&apos;CERRADO&apos;" description=""/>
+<valueDef value="&apos;PLANIFICADO&apos;" description=""/>
+</listOfValues>
+<defaultValue>&apos;PLANIFICADO&apos;</defaultValue>
+<ownDataTypeParameters>15 BYTE,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="EDD5108F-A1D6-7639-DFCA-D67932C31E74" name="PK_PERIODO_ACADEMICO">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>EDUCAGUATE</sourceObjSchema>
+<sourceObjName>PK_PERIODO_ACADEMICO</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:55:43 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="D5617CBD-9F2E-62B2-5CF8-5D0A19BC66CF"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="8030A6C8-19BD-530B-215F-3422918CC0A9" name="UQ_PERIODO_ANIO_CICLO">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>EDUCAGUATE</sourceObjSchema>
+<sourceObjName>UQ_PERIODO_ANIO_CICLO</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:55:43 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<indexState>Unique Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="C201559E-6DD6-735C-A4BF-2893044CB347"/>
+<colUsage columnID="02FA995E-302D-2C34-3E4B-E8E32A3B7B88"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="12A62A42-4A22-9688-3958-4C7DD8E2BA4C" schemaObject="4A84690D-C427-CBF1-A253-AB3509FEB7EC" name="PK_PERIODO_ACADEMICO">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>EDUCAGUATE</sourceObjSchema>
+<sourceObjName>PK_PERIODO_ACADEMICO</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:55:43 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<indexState>Unique Plain Index</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="D5617CBD-9F2E-62B2-5CF8-5D0A19BC66CF"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="E6B0E2F2-015F-0F7D-678C-B6F22476363F" schemaObject="4A84690D-C427-CBF1-A253-AB3509FEB7EC" name="UQ_PERIODO_ANIO_CICLO">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>EDUCAGUATE</sourceObjSchema>
+<sourceObjName>UQ_PERIODO_ANIO_CICLO</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:55:43 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<indexState>Unique Plain Index</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="C201559E-6DD6-735C-A4BF-2893044CB347"/>
+<colUsage columnID="02FA995E-302D-2C34-3E4B-E8E32A3B7B88"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+<tableCheckConstraints itemClass="oracle.dbtools.crest.model.design.constraint.TableLevelConstraint">
+<tableCheckConstraint name="CK_PERIODO_FECHAS" directorySegmentName="seg_0" id="0F102ACB-A67F-E0D2-5954-A6EB2E5A9EB6">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>EDUCAGUATE</sourceObjSchema>
+<sourceObjName>CK_PERIODO_FECHAS</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:55:44 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<rule><![CDATA[fecha_inicio < fecha_fin]]></rule>
+</tableCheckConstraint>
+</tableCheckConstraints>
+</Table>

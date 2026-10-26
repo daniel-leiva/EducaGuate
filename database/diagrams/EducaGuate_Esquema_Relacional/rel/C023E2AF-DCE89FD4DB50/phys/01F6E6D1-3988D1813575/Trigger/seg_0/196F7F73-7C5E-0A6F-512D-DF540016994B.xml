@@ -1,0 +1,46 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<TriggerOraclev10g class="oracle.dbtools.crest.model.design.storage.oracle.v10g.TriggerOraclev10g" name="TRG_DETALLE_BLOQUEO_ACTA" directorySegmentName="seg_0" id="196F7F73-7C5E-0A6F-512D-DF540016994B">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>EDUCAGUATE</sourceObjSchema>
+<sourceObjName>TRG_DETALLE_BLOQUEO_ACTA</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<actions>INSERT, UPDATE, DELETE</actions>
+<body><![CDATA[DECLARE
+    v_cerradas NUMBER;
+BEGIN
+    IF INSERTING THEN
+        SELECT COUNT(*)
+          INTO v_cerradas
+          FROM ACTA_SECCION
+         WHERE id_acta = :NEW.id_acta
+           AND estado = 'CERRADA';
+
+    ELSIF DELETING THEN
+        SELECT COUNT(*)
+          INTO v_cerradas
+          FROM ACTA_SECCION
+         WHERE id_acta = :OLD.id_acta
+           AND estado = 'CERRADA';
+
+    ELSE
+        SELECT COUNT(*)
+          INTO v_cerradas
+          FROM ACTA_SECCION
+         WHERE id_acta IN (:OLD.id_acta, :NEW.id_acta)
+           AND estado = 'CERRADA';
+    END IF;
+
+    IF v_cerradas > 0 THEN
+        RAISE_APPLICATION_ERROR(
+            -20008,
+            'No se puede modificar el detalle de un acta cerrada.'
+        );
+    END IF;
+END;
+]]></body>
+<triggerTime>BEFORE</triggerTime>
+<owner>77B57410-8F2D-69DC-9E85-6A42E5FAA187</owner>
+<table>386F24CC-0C22-5A4D-9C11-92C4E333B89A</table>
+</TriggerOraclev10g>

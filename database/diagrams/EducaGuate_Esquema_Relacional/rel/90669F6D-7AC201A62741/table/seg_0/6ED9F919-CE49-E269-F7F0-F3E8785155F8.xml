@@ -1,0 +1,163 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="6ED9F919-CE49-E269-F7F0-F3E8785155F8" schemaObject="0E8824D2-044A-72F7-937E-293561AFA680" name="ACTA_SECCION">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>EDUCAGUATE</sourceObjSchema>
+<sourceObjName>ACTA_SECCION</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:57:25 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="ID_ACTA" id="DC08EFAC-9DD0-13AB-1FD0-F261118CDCBF">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>ACTA_SECCION</sourceObjSchema>
+<sourceObjName>ID_ACTA</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:57:25 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementColumn>true</autoIncrementColumn>
+<identityColumn>true</identityColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<autoIncrementDisableCache>false</autoIncrementDisableCache>
+<autoIncrementCache>20</autoIncrementCache>
+<autoIncrementOrder>false</autoIncrementOrder>
+</Column>
+<Column name="ID_SECCION" id="67B6A4A6-91D3-7AD6-BF84-9ABA555414D1">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>ACTA_SECCION</sourceObjSchema>
+<sourceObjName>ID_SECCION</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:57:25 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="CA1ADA1D-4C43-D5E0-2738-24250EE2270B" referredColumn="432C4B4E-B1EA-E284-CA33-947F99EA1281"/>
+</associations>
+</Column>
+<Column name="FECHA_CIERRE" id="6DE294EA-3E95-80D2-449E-C2C00942536A">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>ACTA_SECCION</sourceObjSchema>
+<sourceObjName>FECHA_CIERRE</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:57:25 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT015</logicalDatatype>
+<dataTypePrecision>0</dataTypePrecision>
+<ownDataTypeParameters>,0,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="ESTADO" id="E795C05F-D7DC-4DD2-ACF5-BD932A75B8C8">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>ACTA_SECCION</sourceObjSchema>
+<sourceObjName>ESTADO</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:57:25 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<constraintName>CK_ACTA_ESTADO</constraintName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>15 BYTE</dataTypeSize>
+<listOfValues>
+<valueDef value="&apos;ABIERTA&apos;" description=""/>
+<valueDef value="&apos;CERRADA&apos;" description=""/>
+</listOfValues>
+<defaultValue>&apos;ABIERTA&apos;</defaultValue>
+<ownDataTypeParameters>15 BYTE,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="BAAA42B8-8DAE-00CA-BFB5-071E7707B453" name="PK_ACTA_SECCION">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>EDUCAGUATE</sourceObjSchema>
+<sourceObjName>PK_ACTA_SECCION</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:57:26 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="DC08EFAC-9DD0-13AB-1FD0-F261118CDCBF"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="53790C4F-D30E-52AD-CE6A-D7DB73839222" name="UQ_ACTA_SECCION">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>EDUCAGUATE</sourceObjSchema>
+<sourceObjName>UQ_ACTA_SECCION</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:57:26 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<indexState>Unique Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="67B6A4A6-91D3-7AD6-BF84-9ABA555414D1"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="43F9A6C6-F0E6-9E86-AAD3-6CDE979703E5" schemaObject="0E8824D2-044A-72F7-937E-293561AFA680" name="PK_ACTA_SECCION">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>EDUCAGUATE</sourceObjSchema>
+<sourceObjName>PK_ACTA_SECCION</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:57:26 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<indexState>Unique Plain Index</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="DC08EFAC-9DD0-13AB-1FD0-F261118CDCBF"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="A6157152-B256-9D93-454B-BF7D4AE3359B" schemaObject="0E8824D2-044A-72F7-937E-293561AFA680" name="UQ_ACTA_SECCION">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>EDUCAGUATE</sourceObjSchema>
+<sourceObjName>UQ_ACTA_SECCION</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:57:26 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<indexState>Unique Plain Index</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="67B6A4A6-91D3-7AD6-BF84-9ABA555414D1"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="636B0B39-8D54-9ABD-3AA7-C689D0B197DC" name="FK_ACTA_SECCION">
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:57:27 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="67B6A4A6-91D3-7AD6-BF84-9ABA555414D1"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+<tableCheckConstraints itemClass="oracle.dbtools.crest.model.design.constraint.TableLevelConstraint">
+<tableCheckConstraint name="CK_ACTA_CIERRE" directorySegmentName="seg_0" id="D8F7CA2D-4319-3582-4F87-CAC83265C312">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>EDUCAGUATE</sourceObjSchema>
+<sourceObjName>CK_ACTA_CIERRE</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:57:27 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<rule><![CDATA[
+        (estado = 'ABIERTA' AND fecha_cierre IS NULL)
+        OR
+        (estado = 'CERRADA' AND fecha_cierre IS NOT NULL)
+    ]]></rule>
+</tableCheckConstraint>
+</tableCheckConstraints>
+</Table>

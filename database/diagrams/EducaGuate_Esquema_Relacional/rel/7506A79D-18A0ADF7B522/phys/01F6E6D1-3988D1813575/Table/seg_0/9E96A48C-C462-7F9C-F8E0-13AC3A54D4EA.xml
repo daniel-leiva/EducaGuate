@@ -1,0 +1,82 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<TableProxyOraclev20c class="oracle.dbtools.crest.model.design.storage.oracle.v20c.TableProxyOraclev20c" name="ESTUDIANTE_PENSUM" directorySegmentName="seg_0" id="9E96A48C-C462-7F9C-F8E0-13AC3A54D4EA">
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:54:00 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<schemaObject>8E57BBFE-A189-B8AD-A57F-ED4580AFAB96</schemaObject>
+<logging>YES</logging>
+<partitionedRowMovement>DISABLE</partitionedRowMovement>
+<segment>73CA5674-641B-653E-6B8A-B4BC7227628B</segment>
+<tableSpace>E33104A6-A75B-472D-55A4-C941B195A6A0</tableSpace>
+<temporaryChanged>false</temporaryChanged>
+<accessDriverType>oracle_loader</accessDriverType>
+<rejectLimit></rejectLimit>
+<inMemory>NO</inMemory>
+<columnProxies itemClass="oracle.dbtools.crest.model.design.storage.oracle.v12c.ColumnProxyOraclev12c">
+<ColumnProxy name="FECHA_INGRESO" id="017F2923-59CA-8362-06BF-F76F75775135">
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:54:00 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<defaultValue>SYSDATE</defaultValue>
+</ColumnProxy>
+<ColumnProxy name="ESTADO" id="43319C49-242D-DFE8-E9AC-D909EACB295C">
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:54:00 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<defaultValue>&apos;ACTIVO&apos;</defaultValue>
+</ColumnProxy>
+<ColumnProxy name="ID_ESTUDIANTE" id="D0704F94-BF1E-7D25-DB41-4CD4EF753336">
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:54:00 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="ID_PENSUM" id="E45473B6-7761-F264-4402-EFBC0C4C2110">
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:54:00 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+</ColumnProxy>
+</columnProxies>
+<indexProxies>
+<IndexProxy class="oracle.dbtools.crest.model.design.storage.oracle.v10g.IndexProxyOraclev10g" name="PK_ESTUDIANTE_PENSUM" id="3324478D-36D2-C090-6A40-EA15D1C80DC5">
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:54:00 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<schemaObject>8E57BBFE-A189-B8AD-A57F-ED4580AFAB96</schemaObject>
+<segment>62E1CE6C-EFB0-651A-3253-932FB2524E90</segment>
+<tableSpace>E33104A6-A75B-472D-55A4-C941B195A6A0</tableSpace>
+</IndexProxy>
+<IndexProxy class="oracle.dbtools.crest.model.design.storage.oracle.v10g.IndexProxyOraclev10g" name="IX_EP_PENSUM" id="9BC553DC-AA36-F75B-7714-9670C0AC0EFA">
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:54:00 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<schemaObject>8E57BBFE-A189-B8AD-A57F-ED4580AFAB96</schemaObject>
+<segment>62E1CE6C-EFB0-651A-3253-932FB2524E90</segment>
+<tableSpace>E33104A6-A75B-472D-55A4-C941B195A6A0</tableSpace>
+</IndexProxy>
+</indexProxies>
+<foreignKeys>
+<ForeignKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.FKProxyOraclev10g" name="FK_ESTUDIANTE_PENSUM_PENSUM" id="41B66357-A808-798B-0321-658DF9522C7A">
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:54:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+</ForeignKey>
+<ForeignKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.FKProxyOraclev10g" name="FK_ESTUDIANTE_PENSUM_ESTUDIANTE" id="F8500844-59BE-B49A-D6F2-075B8DD5D865">
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:54:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+</ForeignKey>
+</foreignKeys>
+<primaryKeys>
+<PrimaryKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.PKProxyOraclev10g" name="PK_ESTUDIANTE_PENSUM" id="AE669D14-79BF-3BA9-D911-563FF9285E99">
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:54:00 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<segment>62E1CE6C-EFB0-651A-3253-932FB2524E90</segment>
+<tableSpace>E33104A6-A75B-472D-55A4-C941B195A6A0</tableSpace>
+<existingIndex>3324478D-36D2-C090-6A40-EA15D1C80DC5</existingIndex>
+<indexSegment>62E1CE6C-EFB0-651A-3253-932FB2524E90</indexSegment>
+<indexSort>SORTED</indexSort>
+<usingIndex>BY INDEX NAME</usingIndex>
+</PrimaryKey>
+</primaryKeys>
+</TableProxyOraclev20c>

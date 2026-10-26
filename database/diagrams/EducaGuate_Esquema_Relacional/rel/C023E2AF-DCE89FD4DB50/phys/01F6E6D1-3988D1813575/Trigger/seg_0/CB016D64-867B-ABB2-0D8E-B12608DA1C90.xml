@@ -1,0 +1,74 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<TriggerOraclev10g class="oracle.dbtools.crest.model.design.storage.oracle.v10g.TriggerOraclev10g" name="TRG_ACTA_CIERRE_DEFINITIVO" directorySegmentName="seg_0" id="CB016D64-867B-ABB2-0D8E-B12608DA1C90">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>EDUCAGUATE</sourceObjSchema>
+<sourceObjName>TRG_ACTA_CIERRE_DEFINITIVO</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<actions>INSERT, UPDATE, DELETE</actions>
+<body><![CDATA[DECLARE
+    v_total_ponderacion NUMBER(7,2);
+    v_asignaciones      NUMBER;
+    v_detalles          NUMBER;
+BEGIN
+    IF INSERTING THEN
+        IF :NEW.estado = 'CERRADA' THEN
+            RAISE_APPLICATION_ERROR(
+                -20009,
+                'El acta debe crearse ABIERTA y cerrarse despues de registrar sus detalles.'
+            );
+        END IF;
+
+    ELSIF DELETING THEN
+        IF :OLD.estado = 'CERRADA' THEN
+            RAISE_APPLICATION_ERROR(-20010, 'Un acta cerrada no puede eliminarse.');
+        END IF;
+
+    ELSIF UPDATING THEN
+        IF :OLD.estado = 'CERRADA' THEN
+            RAISE_APPLICATION_ERROR(-20011, 'Un acta cerrada es definitiva y no puede modificarse.');
+        END IF;
+
+        IF :NEW.estado = 'CERRADA' THEN
+            SELECT NVL(SUM(ponderacion), 0)
+              INTO v_total_ponderacion
+              FROM ACTIVIDAD_EVALUATIVA
+             WHERE id_seccion = :NEW.id_seccion;
+
+            IF ABS(v_total_ponderacion - 100) > 0.001 THEN
+                RAISE_APPLICATION_ERROR(
+                    -20012,
+                    'No se puede cerrar el acta: las ponderaciones de la seccion deben sumar 100 puntos.'
+                );
+            END IF;
+
+            SELECT COUNT(*)
+              INTO v_asignaciones
+              FROM ASIGNACION
+             WHERE id_seccion = :NEW.id_seccion
+               AND estado <> 'ANULADA';
+
+            SELECT COUNT(*)
+              INTO v_detalles
+              FROM DETALLE_ACTA
+             WHERE id_acta = :NEW.id_acta;
+
+            IF v_asignaciones <> v_detalles THEN
+                RAISE_APPLICATION_ERROR(
+                    -20013,
+                    'No se puede cerrar el acta: debe existir un detalle por cada asignacion no anulada.'
+                );
+            END IF;
+
+            IF :NEW.fecha_cierre IS NULL THEN
+                :NEW.fecha_cierre := SYSTIMESTAMP;
+            END IF;
+        END IF;
+    END IF;
+END;
+]]></body>
+<triggerTime>BEFORE</triggerTime>
+<owner>77B57410-8F2D-69DC-9E85-6A42E5FAA187</owner>
+<table>C6AED5B3-21C4-6497-A118-C2C9C0C41C15</table>
+</TriggerOraclev10g>

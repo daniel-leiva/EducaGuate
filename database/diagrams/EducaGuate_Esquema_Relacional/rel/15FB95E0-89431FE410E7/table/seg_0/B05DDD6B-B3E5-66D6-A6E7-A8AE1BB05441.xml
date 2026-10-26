@@ -1,0 +1,140 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="B05DDD6B-B3E5-66D6-A6E7-A8AE1BB05441" schemaObject="4A84690D-C427-CBF1-A253-AB3509FEB7EC" name="SECCION_DOCENTE">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>EDUCAGUATE</sourceObjSchema>
+<sourceObjName>SECCION_DOCENTE</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:55:42 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="ID_SECCION" id="312CC72B-1FF4-8D39-BD29-831A0E36F8F9">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>SECCION_DOCENTE</sourceObjSchema>
+<sourceObjName>ID_SECCION</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:55:42 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="53081FE8-45BB-A10F-A783-E129B9F972BA" referredColumn="15843D0E-F2DC-1CD4-A8EA-08C728B44A55"/>
+</associations>
+</Column>
+<Column name="ID_DOCENTE" id="E5B4CF99-20BE-A78D-F771-F249E1D9B9D4">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>SECCION_DOCENTE</sourceObjSchema>
+<sourceObjName>ID_DOCENTE</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:55:42 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="ED9D0BB8-6765-5741-6B51-4A0379845ECD" referredColumn="6D207BE3-BF91-7BC5-148F-EE4B6825A735"/>
+</associations>
+</Column>
+<Column name="ROL" id="FB32729C-8CED-662B-3E33-DC158A9617A0">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>SECCION_DOCENTE</sourceObjSchema>
+<sourceObjName>ROL</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:55:42 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<constraintName>CK_SEC_DOC_ROL</constraintName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>20 BYTE</dataTypeSize>
+<listOfValues>
+<valueDef value="&apos;CATEDRATICO&apos;" description=""/>
+<valueDef value="&apos;INSTRUCTOR&apos;" description=""/>
+<valueDef value="&apos;TITULAR&apos;" description=""/>
+</listOfValues>
+<ownDataTypeParameters>20 BYTE,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="F9684838-60D6-0CA4-4EAF-16CD81B10C33" name="PK_SECCION_DOCENTE">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>EDUCAGUATE</sourceObjSchema>
+<sourceObjName>PK_SECCION_DOCENTE</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:55:43 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="312CC72B-1FF4-8D39-BD29-831A0E36F8F9"/>
+<colUsage columnID="E5B4CF99-20BE-A78D-F771-F249E1D9B9D4"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="2916DC62-CDC4-2E79-6333-F9A5FA2A1887" schemaObject="4A84690D-C427-CBF1-A253-AB3509FEB7EC" name="IX_SD_DOCENTE">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>EDUCAGUATE</sourceObjSchema>
+<sourceObjName>IX_SD_DOCENTE</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:55:43 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="E5B4CF99-20BE-A78D-F771-F249E1D9B9D4"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="3D9DF5B8-94D3-8D5D-824B-AA03BA1A097B" schemaObject="4A84690D-C427-CBF1-A253-AB3509FEB7EC" name="PK_SECCION_DOCENTE">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>EDUCAGUATE</sourceObjSchema>
+<sourceObjName>PK_SECCION_DOCENTE</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:55:43 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<indexState>Unique Plain Index</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="312CC72B-1FF4-8D39-BD29-831A0E36F8F9"/>
+<colUsage columnID="E5B4CF99-20BE-A78D-F771-F249E1D9B9D4"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="B5C6C2A2-B853-39EA-7959-AE49C463613D" schemaObject="4A84690D-C427-CBF1-A253-AB3509FEB7EC" name="UQ_SEC_UN_TITULAR">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>EDUCAGUATE</sourceObjSchema>
+<sourceObjName>UQ_SEC_UN_TITULAR</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:55:43 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<indexExpression>CASE &quot;ROL&quot; WHEN &apos;TITULAR&apos; THEN &quot;ID_SECCION&quot; END</indexExpression>
+<indexState>Unique Plain Index</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+</ind_PK_UK>
+<ind_PK_UK id="40FC0D37-A222-BD91-57C0-00C93D498B8C" name="FK_SECCION_DOCENTE_DOCENTE">
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:55:44 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="E5B4CF99-20BE-A78D-F771-F249E1D9B9D4"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="6E3ECA3B-6480-5E8D-C737-9FE0D0302895" name="FK_SECCION_DOCENTE_SECCION">
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:55:44 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="312CC72B-1FF4-8D39-BD29-831A0E36F8F9"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

@@ -1,0 +1,183 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="9F4FFE74-0AB5-E796-D977-FE60A878289B" schemaObject="EA5C60B7-6DD7-2D15-8415-03032D640E76" name="PENSUM">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>EDUCAGUATE</sourceObjSchema>
+<sourceObjName>PENSUM</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="ID_PENSUM" id="B52B3A5C-12F8-1FCE-631B-733F3B325930">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>PENSUM</sourceObjSchema>
+<sourceObjName>ID_PENSUM</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementColumn>true</autoIncrementColumn>
+<identityColumn>true</identityColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<autoIncrementDisableCache>false</autoIncrementDisableCache>
+<autoIncrementCache>20</autoIncrementCache>
+<autoIncrementOrder>false</autoIncrementOrder>
+</Column>
+<Column name="ID_PROGRAMA" id="8B1D65A2-DF4E-F2CA-1C06-B743231F121C">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>PENSUM</sourceObjSchema>
+<sourceObjName>ID_PROGRAMA</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="0400C073-8F1A-1723-C548-F1D68055A1DB" referredColumn="186FA13C-088B-3158-A6CD-FF0626120467"/>
+</associations>
+</Column>
+<Column name="VERSION" id="CC599684-B29D-9B42-32F1-7E79B2A1201D">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>PENSUM</sourceObjSchema>
+<sourceObjName>VERSION</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>30 BYTE</dataTypeSize>
+<ownDataTypeParameters>30 BYTE,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="ANIO_VIGENCIA" id="F71048B2-3313-0BAE-6644-E32074D843C4">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>PENSUM</sourceObjSchema>
+<sourceObjName>ANIO_VIGENCIA</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<constraintName>CK_PENSUM_ANIO</constraintName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>4</dataTypePrecision>
+<dataTypeScale>0</dataTypeScale>
+<ownDataTypeParameters>,4,0</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<listOfRanges>
+<rangeDef class="oracle.dbtools.crest.model.design.constraint.AVT">
+<beginValue>2000</beginValue>
+<endValue>2100</endValue>
+</rangeDef>
+</listOfRanges>
+</Column>
+<Column name="ESTADO" id="37A2BA7A-64D7-8A39-3F3D-EE71E8D5EB2D">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>PENSUM</sourceObjSchema>
+<sourceObjName>ESTADO</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<constraintName>CK_PENSUM_ESTADO</constraintName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>15 BYTE</dataTypeSize>
+<listOfValues>
+<valueDef value="&apos;INACTIVO&apos;" description=""/>
+<valueDef value="&apos;VIGENTE&apos;" description=""/>
+</listOfValues>
+<defaultValue>&apos;VIGENTE&apos;</defaultValue>
+<ownDataTypeParameters>15 BYTE,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="C2CCBC5D-4875-5E16-91AC-B9DBDAF25CD9" name="PK_PENSUM">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>EDUCAGUATE</sourceObjSchema>
+<sourceObjName>PK_PENSUM</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="B52B3A5C-12F8-1FCE-631B-733F3B325930"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="5E7BEE61-1FE9-A778-E224-C036432A98DC" name="UQ_PENSUM_PROG_VERSION">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>EDUCAGUATE</sourceObjSchema>
+<sourceObjName>UQ_PENSUM_PROG_VERSION</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<indexState>Unique Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="8B1D65A2-DF4E-F2CA-1C06-B743231F121C"/>
+<colUsage columnID="CC599684-B29D-9B42-32F1-7E79B2A1201D"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="17FE32AC-1470-23B8-A462-9214AC7C5FA9" schemaObject="EA5C60B7-6DD7-2D15-8415-03032D640E76" name="IX_PENSUM_PROGRAMA">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>EDUCAGUATE</sourceObjSchema>
+<sourceObjName>IX_PENSUM_PROGRAMA</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="8B1D65A2-DF4E-F2CA-1C06-B743231F121C"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="42D5570D-A5CA-49AA-7B88-FD627B94B77F" schemaObject="EA5C60B7-6DD7-2D15-8415-03032D640E76" name="PK_PENSUM">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>EDUCAGUATE</sourceObjSchema>
+<sourceObjName>PK_PENSUM</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<indexState>Unique Plain Index</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="B52B3A5C-12F8-1FCE-631B-733F3B325930"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="BE45D082-8F0E-8F7C-6ECB-445A05D98B16" schemaObject="EA5C60B7-6DD7-2D15-8415-03032D640E76" name="UQ_PENSUM_PROG_VERSION">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>EDUCAGUATE</sourceObjSchema>
+<sourceObjName>UQ_PENSUM_PROG_VERSION</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<indexState>Unique Plain Index</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="8B1D65A2-DF4E-F2CA-1C06-B743231F121C"/>
+<colUsage columnID="CC599684-B29D-9B42-32F1-7E79B2A1201D"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="B0DBF3BA-6F82-0874-39AB-3F4A6C52C32E" name="FK_PENSUM_PROGRAMA">
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="8B1D65A2-DF4E-F2CA-1C06-B743231F121C"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

@@ -1,0 +1,44 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<TriggerOraclev10g class="oracle.dbtools.crest.model.design.storage.oracle.v10g.TriggerOraclev10g" name="TRG_NOTA_VALIDA_CONTEXTO" directorySegmentName="seg_0" id="D3B702C1-520B-3252-9C2E-CC09622176BB">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>EDUCAGUATE</sourceObjSchema>
+<sourceObjName>TRG_NOTA_VALIDA_CONTEXTO</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<actions>INSERT, UPDATE</actions>
+<body><![CDATA[DECLARE
+    v_sec_asig    ASIGNACION.id_seccion%TYPE;
+    v_sec_activ   ACTIVIDAD_EVALUATIVA.id_seccion%TYPE;
+    v_ponderacion ACTIVIDAD_EVALUATIVA.ponderacion%TYPE;
+BEGIN
+    SELECT id_seccion
+      INTO v_sec_asig
+      FROM ASIGNACION
+     WHERE id_asignacion = :NEW.id_asignacion;
+
+    SELECT id_seccion, ponderacion
+      INTO v_sec_activ, v_ponderacion
+      FROM ACTIVIDAD_EVALUATIVA
+     WHERE id_actividad = :NEW.id_actividad;
+
+    IF v_sec_asig <> v_sec_activ THEN
+        RAISE_APPLICATION_ERROR(
+            -20003,
+            'La actividad y la asignacion deben pertenecer a la misma seccion.'
+        );
+    END IF;
+
+    IF :NEW.nota_obtenida > v_ponderacion THEN
+        RAISE_APPLICATION_ERROR(
+            -20004,
+            'La nota obtenida no puede superar la ponderacion de la actividad.'
+        );
+    END IF;
+END;
+]]></body>
+<triggerTime>BEFORE</triggerTime>
+<columns>D28A502B-A82A-A332-F45F-B2B9C4992560, 3AB1FCE6-95E5-4E8C-20AF-F7F1F61299BE, 401D3C33-F681-A2D5-3C99-D3599D31C6C1</columns>
+<owner>77B57410-8F2D-69DC-9E85-6A42E5FAA187</owner>
+<table>63337046-9701-B77E-3AF8-24EC37015655</table>
+</TriggerOraclev10g>

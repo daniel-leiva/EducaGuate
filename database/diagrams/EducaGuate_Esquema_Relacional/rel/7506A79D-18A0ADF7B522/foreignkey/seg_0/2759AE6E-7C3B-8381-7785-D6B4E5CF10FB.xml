@@ -1,0 +1,19 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="2759AE6E-7C3B-8381-7785-D6B4E5CF10FB" containerWithKeyObject="59FA6714-E3CE-D12D-FF9D-9A6489039F53" localFKIndex="6063910D-036E-5116-2911-F1CE1BAD76E1" name="FK_PRERREQ_OBJETIVO">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>EDUCAGUATE</sourceObjSchema>
+<sourceObjName>FK_PRERREQ_OBJETIVO</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:54:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<referredTableLongName>EDUCAGUATE.PENSUM_CURSO</referredTableLongName>
+<deleteRule>NO ACTION</deleteRule>
+<referredTableID>BBCEE7CA-FC05-5A17-0E9E-ACEDB613CFF7</referredTableID>
+<keyObject>A5C708F7-3733-08C9-7D03-D3A0B39FB797</keyObject>
+<referredKeyID>A5C708F7-3733-08C9-7D03-D3A0B39FB797</referredKeyID>
+<mandatory>true</mandatory>
+<refColNames>ID_PENSUM,ID_CURSO</refColNames>
+<transferable>true</transferable>
+<rely>false</rely>
+<columnDependencyConstraintGenerateInDDL>true</columnDependencyConstraintGenerateInDDL>
+</FKIndexAssociation>

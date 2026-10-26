@@ -1,0 +1,149 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="BBCEE7CA-FC05-5A17-0E9E-ACEDB613CFF7" schemaObject="8E57BBFE-A189-B8AD-A57F-ED4580AFAB96" name="PENSUM_CURSO">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>EDUCAGUATE</sourceObjSchema>
+<sourceObjName>PENSUM_CURSO</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:54:00 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="ID_PENSUM" id="E01AF133-9F94-CF6E-9F5A-6F7B1219F859">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>PENSUM_CURSO</sourceObjSchema>
+<sourceObjName>ID_PENSUM</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:54:00 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="C9978563-C36D-35CC-231E-336A5CADDF23" referredColumn="8B8AA19E-F8E0-4B83-C239-4A0231A0FDAD"/>
+</associations>
+</Column>
+<Column name="ID_CURSO" id="4E32833D-44E8-386C-8A8C-D8A2B96B1BAB">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>PENSUM_CURSO</sourceObjSchema>
+<sourceObjName>ID_CURSO</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:54:00 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="C380ABEF-4ABF-9102-0E24-3050D76FCFB9" referredColumn="31B2611D-F1CD-3284-6FD7-DCEAB6DD6AD4"/>
+</associations>
+</Column>
+<Column name="NIVEL_CICLO_SUGERIDO" id="4F8D1C18-99B9-F0B9-BCAB-C88D5BCAC930">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>PENSUM_CURSO</sourceObjSchema>
+<sourceObjName>NIVEL_CICLO_SUGERIDO</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:54:00 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<constraintName>CK_PC_NIVEL</constraintName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>2</dataTypePrecision>
+<dataTypeScale>0</dataTypeScale>
+<checkConstraint>
+<implementationDef dbType="Generic Constraint" definition="nivel_ciclo_sugerido &gt; 0"/>
+<implementationDef dbType="Oracle Database 21c" definition="nivel_ciclo_sugerido &gt; 0"/>
+</checkConstraint>
+<ownDataTypeParameters>,2,0</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="OBLIGATORIO" id="4800DCEA-616A-525B-4917-AD9CBFF18BF5">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>PENSUM_CURSO</sourceObjSchema>
+<sourceObjName>OBLIGATORIO</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:54:00 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<constraintName>CK_PC_OBLIGATORIO</constraintName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT025</logicalDatatype>
+<dataTypeSize>1 BYTE</dataTypeSize>
+<listOfValues>
+<valueDef value="&apos;N&apos;" description=""/>
+<valueDef value="&apos;S&apos;" description=""/>
+</listOfValues>
+<defaultValue>&apos;S&apos;</defaultValue>
+<ownDataTypeParameters>1 BYTE,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="A5C708F7-3733-08C9-7D03-D3A0B39FB797" name="PK_PENSUM_CURSO">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>EDUCAGUATE</sourceObjSchema>
+<sourceObjName>PK_PENSUM_CURSO</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:54:00 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="E01AF133-9F94-CF6E-9F5A-6F7B1219F859"/>
+<colUsage columnID="4E32833D-44E8-386C-8A8C-D8A2B96B1BAB"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="D631CF33-105B-4F45-9BF2-D7B0327B4A2F" schemaObject="8E57BBFE-A189-B8AD-A57F-ED4580AFAB96" name="IX_PC_CURSO">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>EDUCAGUATE</sourceObjSchema>
+<sourceObjName>IX_PC_CURSO</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:54:00 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="4E32833D-44E8-386C-8A8C-D8A2B96B1BAB"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="A43618B5-BCD4-6E1A-CD65-76A51E79DF86" schemaObject="8E57BBFE-A189-B8AD-A57F-ED4580AFAB96" name="PK_PENSUM_CURSO">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>EDUCAGUATE</sourceObjSchema>
+<sourceObjName>PK_PENSUM_CURSO</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:54:00 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<indexState>Unique Plain Index</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="E01AF133-9F94-CF6E-9F5A-6F7B1219F859"/>
+<colUsage columnID="4E32833D-44E8-386C-8A8C-D8A2B96B1BAB"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="9F404A47-75E7-B763-9051-45C97937865E" name="FK_PENSUM_CURSO_CURSO">
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:54:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="4E32833D-44E8-386C-8A8C-D8A2B96B1BAB"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="FC03DC6B-9510-CEA3-1875-FFDD08AE0AAE" name="FK_PENSUM_CURSO_PENSUM">
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:54:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="E01AF133-9F94-CF6E-9F5A-6F7B1219F859"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

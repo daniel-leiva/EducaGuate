@@ -1,0 +1,197 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="72C0390E-A702-F73E-3FB7-91F921F89648" schemaObject="EA5C60B7-6DD7-2D15-8415-03032D640E76" name="ACTIVIDAD_EVALUATIVA">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>EDUCAGUATE</sourceObjSchema>
+<sourceObjName>ACTIVIDAD_EVALUATIVA</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="ID_ACTIVIDAD" id="706F5023-5EF4-E3D3-D7BD-8D80A6991ED8">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>ACTIVIDAD_EVALUATIVA</sourceObjSchema>
+<sourceObjName>ID_ACTIVIDAD</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementColumn>true</autoIncrementColumn>
+<identityColumn>true</identityColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<autoIncrementDisableCache>false</autoIncrementDisableCache>
+<autoIncrementCache>20</autoIncrementCache>
+<autoIncrementOrder>false</autoIncrementOrder>
+</Column>
+<Column name="ID_SECCION" id="06CEE145-EE1F-D486-0A34-07258F370112">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>ACTIVIDAD_EVALUATIVA</sourceObjSchema>
+<sourceObjName>ID_SECCION</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="73254460-07D3-EE4B-BF9A-BC7310A0611B" referredColumn="F45DAC64-6B2A-CB3D-393B-7A5EEF15417D"/>
+</associations>
+</Column>
+<Column name="TIPO" id="404D403B-A9AF-A883-06ED-75FBF585EFF0">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>ACTIVIDAD_EVALUATIVA</sourceObjSchema>
+<sourceObjName>TIPO</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<constraintName>CK_ACTIVIDAD_TIPO</constraintName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>25 BYTE</dataTypeSize>
+<listOfValues>
+<valueDef value="&apos;EXAMEN_PARCIAL&apos;" description=""/>
+<valueDef value="&apos;FORO&apos;" description=""/>
+<valueDef value="&apos;LABORATORIO&apos;" description=""/>
+<valueDef value="&apos;OTRA&apos;" description=""/>
+<valueDef value="&apos;PROYECTO_FINAL&apos;" description=""/>
+<valueDef value="&apos;TAREA&apos;" description=""/>
+</listOfValues>
+<ownDataTypeParameters>25 BYTE,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="NOMBRE" id="B254CEC0-4082-4556-D8A7-E5C11218D5BA">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>ACTIVIDAD_EVALUATIVA</sourceObjSchema>
+<sourceObjName>NOMBRE</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>150 BYTE</dataTypeSize>
+<ownDataTypeParameters>150 BYTE,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="PONDERACION" id="67D93B88-BECA-D084-97FE-827AC9AFCB54">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>ACTIVIDAD_EVALUATIVA</sourceObjSchema>
+<sourceObjName>PONDERACION</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<commentInRDBMS><![CDATA[Cantidad maxima de puntos de la actividad. Las actividades de una seccion deben sumar 100.]]></commentInRDBMS>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<constraintName>CK_ACTIVIDAD_PONDERA</constraintName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>5</dataTypePrecision>
+<dataTypeScale>2</dataTypeScale>
+<checkConstraint>
+<implementationDef dbType="Generic Constraint" definition="ponderacion &gt; 0 AND ponderacion &lt;= 100"/>
+<implementationDef dbType="Oracle Database 21c" definition="ponderacion &gt; 0 AND ponderacion &lt;= 100"/>
+</checkConstraint>
+<ownDataTypeParameters>,5,2</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="FECHA_PUBLICACION" id="2888C7C9-95EE-5821-017C-0A07C4120A9E">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>ACTIVIDAD_EVALUATIVA</sourceObjSchema>
+<sourceObjName>FECHA_PUBLICACION</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT015</logicalDatatype>
+<dataTypePrecision>0</dataTypePrecision>
+<defaultValue>SYSTIMESTAMP</defaultValue>
+<ownDataTypeParameters>,0,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="FECHA_ENTREGA" id="86B6A951-D861-D9E1-D4C8-505D96AD38AF">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>ACTIVIDAD_EVALUATIVA</sourceObjSchema>
+<sourceObjName>FECHA_ENTREGA</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT015</logicalDatatype>
+<dataTypePrecision>0</dataTypePrecision>
+<ownDataTypeParameters>,0,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="FB7FB57B-81BD-AE65-E1C1-0F50CF7DFE21" name="PK_ACTIVIDAD_EVALUATIVA">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>EDUCAGUATE</sourceObjSchema>
+<sourceObjName>PK_ACTIVIDAD_EVALUATIVA</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="706F5023-5EF4-E3D3-D7BD-8D80A6991ED8"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="BE8644CA-FEC4-3CC9-7FDD-BBDC2AF20C15" schemaObject="EA5C60B7-6DD7-2D15-8415-03032D640E76" name="IX_ACTIVIDAD_SECCION">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>EDUCAGUATE</sourceObjSchema>
+<sourceObjName>IX_ACTIVIDAD_SECCION</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="06CEE145-EE1F-D486-0A34-07258F370112"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="573FCF87-879E-B5BD-2E11-8A50667903D2" schemaObject="EA5C60B7-6DD7-2D15-8415-03032D640E76" name="PK_ACTIVIDAD_EVALUATIVA">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>EDUCAGUATE</sourceObjSchema>
+<sourceObjName>PK_ACTIVIDAD_EVALUATIVA</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<indexState>Unique Plain Index</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="706F5023-5EF4-E3D3-D7BD-8D80A6991ED8"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="A9604E04-4D4E-F34E-092B-29E3218EB024" name="FK_ACTIVIDAD_SECCION">
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="06CEE145-EE1F-D486-0A34-07258F370112"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+<tableCheckConstraints itemClass="oracle.dbtools.crest.model.design.constraint.TableLevelConstraint">
+<tableCheckConstraint name="CK_ACTIVIDAD_FECHAS" directorySegmentName="seg_0" id="A4AE3D6A-2E2F-5C35-70D2-358DFB10181C">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>EDUCAGUATE</sourceObjSchema>
+<sourceObjName>CK_ACTIVIDAD_FECHAS</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:46:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<rule><![CDATA[fecha_publicacion <= fecha_entrega]]></rule>
+</tableCheckConstraint>
+</tableCheckConstraints>
+</Table>

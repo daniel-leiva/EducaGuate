@@ -1,0 +1,37 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<TriggerOraclev10g class="oracle.dbtools.crest.model.design.storage.oracle.v10g.TriggerOraclev10g" name="TRG_ASIG_VALIDA_INTENTO" directorySegmentName="seg_0" id="5FF63138-6772-4F41-AC04-D49256866548">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>EDUCAGUATE</sourceObjSchema>
+<sourceObjName>TRG_ASIG_VALIDA_INTENTO</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:57:27 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<actions>INSERT, UPDATE</actions>
+<body><![CDATA[DECLARE
+    v_estudiante INTENTO_ASIGNACION.id_estudiante%TYPE;
+    v_seccion    INTENTO_ASIGNACION.id_seccion%TYPE;
+    v_resultado  INTENTO_ASIGNACION.resultado%TYPE;
+BEGIN
+    SELECT id_estudiante, id_seccion, resultado
+      INTO v_estudiante, v_seccion, v_resultado
+      FROM INTENTO_ASIGNACION
+     WHERE id_intento = :NEW.id_intento;
+
+    IF v_estudiante <> :NEW.id_estudiante
+       OR v_seccion <> :NEW.id_seccion
+       OR v_resultado <> 'ACEPTADO' THEN
+        RAISE_APPLICATION_ERROR(
+            -20001,
+            'La asignacion debe corresponder a un intento ACEPTADO del mismo estudiante y seccion.'
+        );
+    END IF;
+EXCEPTION
+    WHEN NO_DATA_FOUND THEN
+        RAISE_APPLICATION_ERROR(-20002, 'El intento de asignacion indicado no existe.');
+END;
+]]></body>
+<triggerTime>BEFORE</triggerTime>
+<columns>6A84A005-3170-9E1A-F9FE-4E19277F06CF, 08D2D039-520B-3C77-EAA6-F85E7900AB29, 12D8ABD3-BE62-43A9-261C-7D074E37831D</columns>
+<owner>32F124DE-0960-7B69-BF11-13D5C5D1BD3E</owner>
+<table>BBCEDCC6-E507-2B11-9C28-715608A9048F</table>
+</TriggerOraclev10g>

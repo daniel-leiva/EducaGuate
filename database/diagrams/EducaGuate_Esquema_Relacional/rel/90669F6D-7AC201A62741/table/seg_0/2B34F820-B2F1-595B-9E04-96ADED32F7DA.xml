@@ -1,0 +1,128 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="2B34F820-B2F1-595B-9E04-96ADED32F7DA" schemaObject="0E8824D2-044A-72F7-937E-293561AFA680" name="SESION_CLASE">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>EDUCAGUATE</sourceObjSchema>
+<sourceObjName>SESION_CLASE</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:57:25 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="ID_SESION" id="4595F100-29C3-E3A6-7BAE-2FBF085A07C2">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>SESION_CLASE</sourceObjSchema>
+<sourceObjName>ID_SESION</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:57:25 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementColumn>true</autoIncrementColumn>
+<identityColumn>true</identityColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<autoIncrementDisableCache>false</autoIncrementDisableCache>
+<autoIncrementCache>20</autoIncrementCache>
+<autoIncrementOrder>false</autoIncrementOrder>
+</Column>
+<Column name="ID_SECCION" id="7AC6C800-F3BA-D599-DB59-827D85D3C356">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>SESION_CLASE</sourceObjSchema>
+<sourceObjName>ID_SECCION</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:57:25 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="F04AE5E3-829D-030D-937E-655149E78035" referredColumn="432C4B4E-B1EA-E284-CA33-947F99EA1281"/>
+</associations>
+</Column>
+<Column name="FECHA" id="05E81BA3-2742-16C3-6CA8-A24504F8B2CD">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>SESION_CLASE</sourceObjSchema>
+<sourceObjName>FECHA</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:57:25 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT015</logicalDatatype>
+<dataTypePrecision>0</dataTypePrecision>
+<ownDataTypeParameters>,0,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="TEMA" id="84BC362F-07F8-C3F1-A8A8-708F32278FB1">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>SESION_CLASE</sourceObjSchema>
+<sourceObjName>TEMA</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:57:25 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>250 BYTE</dataTypeSize>
+<ownDataTypeParameters>250 BYTE,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="B3B097BE-C574-3B57-ED81-3DEAC221F22A" name="PK_SESION_CLASE">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>EDUCAGUATE</sourceObjSchema>
+<sourceObjName>PK_SESION_CLASE</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:57:26 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="4595F100-29C3-E3A6-7BAE-2FBF085A07C2"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="413EA373-5F40-6B92-04DF-D1E839ED50F6" schemaObject="0E8824D2-044A-72F7-937E-293561AFA680" name="IX_SESION_SECCION">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>EDUCAGUATE</sourceObjSchema>
+<sourceObjName>IX_SESION_SECCION</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:57:26 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="7AC6C800-F3BA-D599-DB59-827D85D3C356"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="5B038FF8-08FF-134E-9463-595B43B3E306" schemaObject="0E8824D2-044A-72F7-937E-293561AFA680" name="PK_SESION_CLASE">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>EDUCAGUATE</sourceObjSchema>
+<sourceObjName>PK_SESION_CLASE</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:57:26 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<indexState>Unique Plain Index</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="4595F100-29C3-E3A6-7BAE-2FBF085A07C2"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="97514573-8432-259B-47B4-6CF0000F525E" name="FK_SESION_SECCION">
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:57:27 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="7AC6C800-F3BA-D599-DB59-827D85D3C356"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

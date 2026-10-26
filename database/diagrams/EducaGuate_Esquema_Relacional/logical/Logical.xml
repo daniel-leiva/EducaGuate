@@ -1,0 +1,7 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<LogicalDesign class="oracle.dbtools.crest.model.design.logical.LogicalDesign" name="Logical" id="87E220C5-E4E4-DE4A-ECF1-2AE53F8D9BDB" mainViewID="CF140674-133A-9F35-DB3C-E0F35D1B051F">
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:44:40 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<shouldBeOpen>false</shouldBeOpen>
+</LogicalDesign>

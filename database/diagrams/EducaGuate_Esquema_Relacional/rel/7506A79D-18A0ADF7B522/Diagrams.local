@@ -1,0 +1,4 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<oracle.dbtools.crest.model.design.relational.RelationalDesign>
+   <object objectType="main_view" objectID="A8986EBB-F848-3F9F-9454-7817649F72C2" name="01_Academico" visible="false"/>
+</oracle.dbtools.crest.model.design.relational.RelationalDesign>

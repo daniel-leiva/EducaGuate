@@ -1,0 +1,75 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<TableProxyOraclev20c class="oracle.dbtools.crest.model.design.storage.oracle.v20c.TableProxyOraclev20c" name="ASISTENCIA" directorySegmentName="seg_0" id="600344D2-39A7-57F8-C8A7-BA5E8CB8B6E4">
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:57:25 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<schemaObject>0E8824D2-044A-72F7-937E-293561AFA680</schemaObject>
+<logging>YES</logging>
+<partitionedRowMovement>DISABLE</partitionedRowMovement>
+<segment>CE862160-9241-D087-26FB-59ACF815F814</segment>
+<tableSpace>59432327-B9C1-26E1-A9DA-9E7D506B2AD4</tableSpace>
+<temporaryChanged>false</temporaryChanged>
+<accessDriverType>oracle_loader</accessDriverType>
+<rejectLimit></rejectLimit>
+<inMemory>NO</inMemory>
+<columnProxies itemClass="oracle.dbtools.crest.model.design.storage.oracle.v12c.ColumnProxyOraclev12c">
+<ColumnProxy name="ID_ASIGNACION" id="19E26D8F-1BEF-A449-1E88-BAA120C75D52">
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:57:25 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="ESTADO" id="B32DC0F0-B44B-37CA-8E1A-1B24EFCA0003">
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:57:25 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="ID_SESION" id="EE57FC2E-4F26-8985-0209-15ED54F02237">
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:57:25 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+</ColumnProxy>
+</columnProxies>
+<indexProxies>
+<IndexProxy class="oracle.dbtools.crest.model.design.storage.oracle.v10g.IndexProxyOraclev10g" name="IX_ASIST_SESION" id="1D3286B8-1A11-FA04-DD63-55F399FA8505">
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:57:26 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<schemaObject>0E8824D2-044A-72F7-937E-293561AFA680</schemaObject>
+<segment>31892EC3-429A-E591-7E6D-CB5C6BF3788E</segment>
+<tableSpace>59432327-B9C1-26E1-A9DA-9E7D506B2AD4</tableSpace>
+</IndexProxy>
+<IndexProxy class="oracle.dbtools.crest.model.design.storage.oracle.v10g.IndexProxyOraclev10g" name="PK_ASISTENCIA" id="2202C2A9-49B7-8980-494E-F640A7416ECD">
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:57:26 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<schemaObject>0E8824D2-044A-72F7-937E-293561AFA680</schemaObject>
+<segment>31892EC3-429A-E591-7E6D-CB5C6BF3788E</segment>
+<tableSpace>59432327-B9C1-26E1-A9DA-9E7D506B2AD4</tableSpace>
+</IndexProxy>
+</indexProxies>
+<foreignKeys>
+<ForeignKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.FKProxyOraclev10g" name="FK_ASISTENCIA_SESION" id="0BB38446-C3AA-780D-5A17-916FA64E000D">
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:57:27 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+</ForeignKey>
+<ForeignKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.FKProxyOraclev10g" name="FK_ASISTENCIA_ASIGNACION" id="9776585A-E1B3-0C01-EFA5-B4B4A1549405">
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:57:27 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+</ForeignKey>
+</foreignKeys>
+<primaryKeys>
+<PrimaryKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.PKProxyOraclev10g" name="PK_ASISTENCIA" id="9184271B-07DE-9E4B-CB29-2822B948D28F">
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:57:26 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<segment>31892EC3-429A-E591-7E6D-CB5C6BF3788E</segment>
+<tableSpace>59432327-B9C1-26E1-A9DA-9E7D506B2AD4</tableSpace>
+<existingIndex>2202C2A9-49B7-8980-494E-F640A7416ECD</existingIndex>
+<indexSegment>31892EC3-429A-E591-7E6D-CB5C6BF3788E</indexSegment>
+<indexSort>SORTED</indexSort>
+<usingIndex>BY INDEX NAME</usingIndex>
+</PrimaryKey>
+</primaryKeys>
+</TableProxyOraclev20c>

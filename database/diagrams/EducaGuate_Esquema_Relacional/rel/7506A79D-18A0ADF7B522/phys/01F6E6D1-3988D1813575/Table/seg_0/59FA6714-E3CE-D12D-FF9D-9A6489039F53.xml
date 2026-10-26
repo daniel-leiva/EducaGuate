@@ -1,0 +1,82 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<TableProxyOraclev20c class="oracle.dbtools.crest.model.design.storage.oracle.v20c.TableProxyOraclev20c" name="PRERREQUISITO" directorySegmentName="seg_0" id="59FA6714-E3CE-D12D-FF9D-9A6489039F53">
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:54:00 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<schemaObject>8E57BBFE-A189-B8AD-A57F-ED4580AFAB96</schemaObject>
+<logging>YES</logging>
+<partitionedRowMovement>DISABLE</partitionedRowMovement>
+<segment>73CA5674-641B-653E-6B8A-B4BC7227628B</segment>
+<tableSpace>E33104A6-A75B-472D-55A4-C941B195A6A0</tableSpace>
+<temporaryChanged>false</temporaryChanged>
+<accessDriverType>oracle_loader</accessDriverType>
+<rejectLimit></rejectLimit>
+<inMemory>NO</inMemory>
+<columnProxies itemClass="oracle.dbtools.crest.model.design.storage.oracle.v12c.ColumnProxyOraclev12c">
+<ColumnProxy name="ID_CURSO_OBJETIVO" id="832E4E62-EC5A-39FF-3CB8-34D4136E6E56">
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:54:00 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="ID_PENSUM" id="98341FF2-23D6-EFC1-7D37-55703E922ACC">
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:54:00 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="ID_CURSO_REQUERIDO" id="C380F8A2-CE65-A36C-A0AD-043F3D5F5BC4">
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:54:00 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+</ColumnProxy>
+</columnProxies>
+<indexProxies>
+<IndexProxy class="oracle.dbtools.crest.model.design.storage.oracle.v10g.IndexProxyOraclev10g" name="PK_PRERREQUISITO" id="5B6B331E-A9CE-0418-A806-9164E1F4CDE3">
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:54:00 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<schemaObject>8E57BBFE-A189-B8AD-A57F-ED4580AFAB96</schemaObject>
+<segment>62E1CE6C-EFB0-651A-3253-932FB2524E90</segment>
+<tableSpace>E33104A6-A75B-472D-55A4-C941B195A6A0</tableSpace>
+</IndexProxy>
+<IndexProxy class="oracle.dbtools.crest.model.design.storage.oracle.v10g.IndexProxyOraclev10g" name="IX_PRERREQ_REQUERIDO" id="980B7AB7-DEDA-0440-A0A4-A84081FE8F31">
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:54:00 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<schemaObject>8E57BBFE-A189-B8AD-A57F-ED4580AFAB96</schemaObject>
+<segment>62E1CE6C-EFB0-651A-3253-932FB2524E90</segment>
+<tableSpace>E33104A6-A75B-472D-55A4-C941B195A6A0</tableSpace>
+</IndexProxy>
+</indexProxies>
+<foreignKeys>
+<ForeignKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.FKProxyOraclev10g" name="FK_PRERREQ_REQUERIDO" id="39E2C1D1-DF90-C63F-1D95-40DADA3E0C84">
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:54:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+</ForeignKey>
+<ForeignKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.FKProxyOraclev10g" name="FK_PRERREQ_OBJETIVO" id="6063910D-036E-5116-2911-F1CE1BAD76E1">
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:54:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+</ForeignKey>
+</foreignKeys>
+<primaryKeys>
+<PrimaryKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.PKProxyOraclev10g" name="PK_PRERREQUISITO" id="50EF9D48-490A-7160-9141-1B54B2694AE6">
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:54:00 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<segment>62E1CE6C-EFB0-651A-3253-932FB2524E90</segment>
+<tableSpace>E33104A6-A75B-472D-55A4-C941B195A6A0</tableSpace>
+<existingIndex>5B6B331E-A9CE-0418-A806-9164E1F4CDE3</existingIndex>
+<indexSegment>62E1CE6C-EFB0-651A-3253-932FB2524E90</indexSegment>
+<indexSort>SORTED</indexSort>
+<usingIndex>BY INDEX NAME</usingIndex>
+</PrimaryKey>
+</primaryKeys>
+<tableCheckConstraints itemClass="oracle.dbtools.crest.model.design.storage.oracle.TableCheckConstraintOracle">
+<TableCheckConstraint name="CK_PRERREQ_DISTINTO" id="A0F97D0C-AF16-3A5D-6390-CD5D0817D64B">
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:54:01 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+</TableCheckConstraint>
+</tableCheckConstraints>
+</TableProxyOraclev20c>

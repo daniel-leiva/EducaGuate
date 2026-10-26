@@ -1,0 +1,4 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<oracle.dbtools.crest.model.design.relational.RelationalDesign>
+   <object objectType="main_view" objectID="8525C010-9B82-96AB-B151-AFBF343C7025" name="02_Programacion_Asignaciones" visible="false"/>
+</oracle.dbtools.crest.model.design.relational.RelationalDesign>

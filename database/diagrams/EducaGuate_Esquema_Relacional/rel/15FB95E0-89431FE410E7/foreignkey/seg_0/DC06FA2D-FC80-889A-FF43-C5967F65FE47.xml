@@ -1,0 +1,19 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="DC06FA2D-FC80-889A-FF43-C5967F65FE47" containerWithKeyObject="1B3E6509-6C89-0C1F-A631-CB9882F1A57D" localFKIndex="1F262D1D-F673-A534-4805-E383340EFE7C" name="FK_ASIGNACION_INTENTO">
+<sourceConnName>EducaGuate_Local</sourceConnName>
+<sourceObjSchema>EDUCAGUATE</sourceObjSchema>
+<sourceObjName>FK_ASIGNACION_INTENTO</sourceObjName>
+<createdBy>danie</createdBy>
+<createdTime>2026-10-26 01:55:44 UTC</createdTime>
+<ownerDesignName>EducaGuate_Esquema_Relacional</ownerDesignName>
+<referredTableLongName>EDUCAGUATE.INTENTO_ASIGNACION</referredTableLongName>
+<deleteRule>NO ACTION</deleteRule>
+<referredTableID>7F100052-C25D-9C84-A3F3-939FCBDC36B5</referredTableID>
+<keyObject>12455931-910A-5006-31BC-829939528877</keyObject>
+<referredKeyID>12455931-910A-5006-31BC-829939528877</referredKeyID>
+<mandatory>true</mandatory>
+<refColNames>ID_INTENTO</refColNames>
+<transferable>true</transferable>
+<rely>false</rely>
+<columnDependencyConstraintGenerateInDDL>true</columnDependencyConstraintGenerateInDDL>
+</FKIndexAssociation>
