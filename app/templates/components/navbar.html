@@ -60,6 +60,13 @@
               <span class="font-semibold block">Secciones</span>
               <span class="text-gray-500 text-[11px]">Cupos, horarios y personal docente</span>
             </a>
+            <div class="px-4 py-2 border-t border-gray-100 text-xs font-semibold text-gray-500 uppercase tracking-wider">
+              Operaciones Académicas
+            </div>
+            <a href="{{ url_for('operations.create_assignment') }}" class="block px-4 py-2.5 text-xs text-gray-700 hover:bg-blue-50 hover:text-blue-900 transition-colors">
+              <span class="font-semibold block">Asignaciones de estudiantes</span>
+              <span class="text-gray-500 text-[11px]">Inscribir estudiantes en secciones</span>
+            </a>
             <div class="px-4 py-2 border-t border-gray-100 text-[11px] text-gray-500 leading-snug">
               Abra el detalle de una sección para gestionar
               <span class="font-medium text-gray-700">actividades, notas y asistencia</span>.
@@ -183,6 +190,10 @@
       </a>
       <a href="{{ url_for('operations.secciones') }}" class="block px-3 py-1.5 text-sm text-blue-200 hover:text-white">
         Secciones
+      </a>
+      <div class="px-3 py-1 text-xs font-semibold text-amber-400 uppercase">Operaciones Académicas</div>
+      <a href="{{ url_for('operations.create_assignment') }}" class="block px-3 py-1.5 text-sm text-blue-200 hover:text-white">
+        Asignaciones de estudiantes
       </a>
     </div>
     <div class="pt-2 border-t border-blue-800">
